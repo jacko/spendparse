@@ -7,6 +7,7 @@ use alloc::vec::Vec;
 use crate::Error;
 use crate::examples::Same;
 use crate::model::Reader;
+use crate::normalize::currency_code;
 
 /// A sorted word set.
 #[derive(Default)]
@@ -226,11 +227,8 @@ impl Words {
             eur: l.set("eur")?,
             gbp: l.set("gbp").unwrap_or_default(),
             default_currency: match l.ordered("default_currency").ok().and_then(|v| v.into_iter().next()).as_deref() {
-                None | Some("UAH") => "UAH",
-                Some("USD") => "USD",
-                Some("EUR") => "EUR",
-                Some("GBP") => "GBP",
-                Some(_) => return Err(Error::Format("unknown default currency")),
+                None => "UAH",
+                Some(code) => currency_code(code).ok_or(Error::Format("unknown default currency"))?,
             },
             month_num: l.map("month_num")?,
             weekday_num: l.map("weekday_num")?,

@@ -8,6 +8,11 @@ use crate::features::{is_digit, lower};
 use crate::math::round2;
 use crate::words::Words;
 
+/// Of the ISO codes the ones the models know.
+pub fn currency_code(code: &str) -> Option<&'static str> {
+    ["UAH", "USD", "EUR", "GBP"].into_iter().find(|&c| c == code)
+}
+
 pub fn currency_of(ws: &Words, word: &str) -> Option<&'static str> {
     let w = lower(word);
     if ws.uah.has(&w) {

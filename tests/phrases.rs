@@ -78,4 +78,10 @@ fn default_currency() {
     assert_eq!(currencies(&model), ["UAH", "EUR"]);
     assert_eq!(currencies(&with_list(&model, "default_currency", "USD")), ["USD", "EUR"]);
     assert!(Parser::load(&with_list(&model, "default_currency", "XXX")).is_err());
+
+    let mut p = Parser::load(&model).unwrap();
+    assert!(p.set_default_currency("GBP"));
+    assert!(!p.set_default_currency("XXX"));
+    let items = p.parse("кофе 85 и такси 20 евро", today).items;
+    assert_eq!(items.iter().map(|i| i.currency).collect::<Vec<_>>(), ["GBP", "EUR"]);
 }

@@ -46,6 +46,9 @@ for item in parser.parse("cat food 22", today).items {
     println!("{:?} {} {:?}", item.amount, item.currency, item.category);
 }
 
+// Where your user is, "lunch 12" means pounds.
+parser.set_default_currency("GBP");
+
 // Teach it a category of your own. No training needed.
 parser.add_example("glazing clay", "Pottery");
 ```
@@ -118,7 +121,7 @@ Some have subcategories, such as `auto/fuel_gasoline` or `housing/rent`.
 
 ## Limits
 
-- Currencies: US dollar, pound, euro and hryvnia. If none is named, it is dollars in English and hryvnias in Russian.
+- Currencies: US dollar, pound, euro and hryvnia. If none is named, it is dollars in English and hryvnias in Russian, unless you set another one.
 - It expects expenses. Income and debts come out as expenses too.
 - A side remark, or a number that is not a price, is sometimes taken for one more expense.
 - English: "two fifty" is always 2.50, "3/5" is March 5, and holidays ("on Christmas") are not understood as dates.

@@ -78,7 +78,7 @@ impl std::error::Error for Error {}
 #[derive(Clone, Debug)]
 pub struct Item {
     pub amount: Option<f64>,
-    /// "UAH", "USD", "EUR" or "GBP"; the default of the model's language when none was said.
+    /// "UAH", "USD", "EUR" or "GBP"; the default one when none was said ([`Parser::set_default_currency`]).
     pub currency: &'static str,
     pub date: Date,
     /// The description as said (None if there is none).
@@ -132,6 +132,13 @@ impl Parser {
     /// The version of the model, like "ru-1".
     pub fn version(&self) -> &str {
         &self.model.words.version
+    }
+
+    /// The currency of an amount said without one: "UAH", "USD", "EUR" or "GBP". False (and no change) for any other.
+    pub fn set_default_currency(&mut self, code: &str) -> bool {
+        let known = normalize::currency_code(code);
+        self.model.words.default_currency = known.unwrap_or(self.model.words.default_currency);
+        known.is_some()
     }
 
     pub fn tag_names(&self) -> &[String] {

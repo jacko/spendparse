@@ -43,6 +43,15 @@ pub unsafe extern "C" fn spendparse_version(p: *const Parser) -> *mut c_char {
     CString::new(p.version()).map_or(ptr::null_mut(), CString::into_raw)
 }
 
+/// The currency of an amount said without one: "UAH", "USD", "EUR" or "GBP". 1 if set, 0 for any other.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn spendparse_set_default_currency(p: *mut Parser, code: *const c_char) -> i32 {
+    match (unsafe { p.as_mut() }, unsafe { text(code) }) {
+        (Some(p), Some(c)) => p.set_default_currency(c) as i32,
+        _ => 0,
+    }
+}
+
 /// Parses one phrase; today is "YYYY-MM-DD". Returns JSON (free it with spendparse_string_free), NULL on bad input.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn spendparse_parse(
@@ -75,7 +84,7 @@ pub unsafe extern "C" fn spendparse_add_example(p: *mut Parser, phrase: *const c
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn spendparse_same_words(a: *const c_char, b: *const c_char) -> i32 {
     match (unsafe { text(a) }, unsafe { text(b) }) {
-        (Some(a), Some(b)) => crate::examples::Same::russian().words(a, b) as i32,
+        (Some(a), Some(b)) => crate::examples::Same::words_of_any_language(a, b) as i32,
         _ => 0,
     }
 }

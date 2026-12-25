@@ -98,6 +98,14 @@ impl Same {
         Same::new(list(LINKS), list(VERBS), Vec::new(), list(ALIKE))
     }
 
+    /// Only the forms of the words: the verbs and the letters that sound alike come with a model.
+    #[cfg(feature = "c-api")]
+    fn english() -> Same {
+        const LINKS: &str = "a an and at by for from in it my new of on our that the their this to up with your";
+        let list = |s: &str| s.split(' ').map(String::from).collect();
+        Same::new(list(LINKS), Vec::new(), list("ies ie es s y e"), Vec::new())
+    }
+
     /// A word without its ending: «ресница», «ресницы» and «ресниц» are one, so are «подстригся» and «подстриг».
     fn stem<'a>(&self, word: &'a str) -> &'a str {
         if self.endings.is_empty() {
@@ -129,6 +137,12 @@ impl Same {
     pub fn words(&self, a: &str, b: &str) -> bool {
         let (x, y) = (self.keys(a).0, self.keys(b).0);
         if x.is_empty() { full_lower(a.trim()) == full_lower(b.trim()) } else { x == y }
+    }
+
+    /// The same in any language there is a model for: their alphabets differ, so the endings of one do not touch the other.
+    #[cfg(feature = "c-api")]
+    pub fn words_of_any_language(a: &str, b: &str) -> bool {
+        Same::russian().words(a, b) || Same::english().words(a, b)
     }
 
     /// Whether the speech recognition could hear one for the other: «касметолог», «стришка», «рестница». Short words must
@@ -419,6 +433,14 @@ impl Examples {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(feature = "c-api")]
+    #[test]
+    fn words_in_any_form() {
+        let same = Same::words_of_any_language;
+        assert!(same("работа", "Работы") && same("Hobby", "hobbies") && same("The cars", "car"));
+        assert!(same("Pets", "pet") && !same("car", "cat") && !same("кафе", "cafe"));
+    }
 
     #[test]
     fn own_label_is_the_last_correction() {

@@ -25,6 +25,10 @@ char *spendparse_version(const SpendParse *p);
 /* The format of the model files this library reads. Compare it with "format" in models/models.json before a download. */
 uint32_t spendparse_format(void);
 
+/* The currency of an amount said without one: "UAH", "USD", "EUR" or "GBP". A new parser has the usual one of its
+ * language. 1 if set, 0 for any other code. */
+int32_t spendparse_set_default_currency(SpendParse *p, const char *code);
+
 /* One phrase; today is "YYYY-MM-DD". Free the result with spendparse_string_free. NULL on bad input. */
 char *spendparse_parse(const SpendParse *p, const char *phrase, const char *today);
 
@@ -32,7 +36,7 @@ char *spendparse_parse(const SpendParse *p, const char *phrase, const char *toda
  * from then on; similar ones lean to it. 1 if added. */
 int32_t spendparse_add_example(SpendParse *p, const char *phrase, const char *label);
 
-/* 1 if two names are the same words in any form («работа», «работы»), else 0. */
+/* 1 if two names are the same words in any form ("cars" and "car", «работа» and «работы»), else 0. */
 int32_t spendparse_same_words(const char *a, const char *b);
 
 void spendparse_string_free(char *s);
