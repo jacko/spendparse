@@ -64,7 +64,7 @@ cargo rustc --release --lib --features c-api --crate-type staticlib
 | Size | 19 M parameters, 4 layers |
 | Weights | INT8 |
 | File | `ru.model`, 24 MB |
-| Speed | about 30 ms per phrase on an Apple M1 Pro, one thread |
+| Speed | about 5 ms per phrase on an Apple M1 Pro, one thread |
 
 The transformer finds the amounts, dates and descriptions in a phrase. The file also holds 41,556 examples: short descriptions with their categories. A new description gets the category of the closest ones. That is why a new category needs only examples, not training.
 

@@ -8,7 +8,42 @@ use crate::words::Words;
 
 /// Full Unicode lowercase.
 pub fn full_lower(s: &str) -> String {
-    s.chars().flat_map(char::to_lowercase).collect()
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        match c {
+            'a'..='z' | '0'..='9' | ' ' | 'а'..='я' | 'ё' => out.push(c),
+            'A'..='Z' | 'А'..='Я' => out.push(char::from_u32(c as u32 + 0x20).unwrap_or(c)),
+            _ => out.extend(c.to_lowercase()),
+        }
+    }
+    out
+}
+
+/// Whether the text, lowercased, is `lower` (no allocation).
+pub fn lower_eq(text: &str, lower: &str) -> bool {
+    let mut want = lower.chars();
+    for c in text.chars() {
+        match c {
+            'a'..='z' | '0'..='9' | ' ' | 'а'..='я' | 'ё' => {
+                if want.next() != Some(c) {
+                    return false;
+                }
+            }
+            _ => {
+                for l in c.to_lowercase() {
+                    if want.next() != Some(l) {
+                        return false;
+                    }
+                }
+            }
+        }
+    }
+    want.next().is_none()
+}
+
+/// `char::is_alphanumeric`, without the table lookup for the common letters.
+pub fn is_alnum(c: char) -> bool {
+    matches!(c, 'a'..='z' | '0'..='9' | 'а'..='я' | 'ё' | 'A'..='Z' | 'А'..='Я') || c.is_alphanumeric()
 }
 
 fn not_preps<'a>(w: &Words, words: &'a [String]) -> Vec<&'a str> {

@@ -113,20 +113,49 @@ impl Table {
 }
 
 struct Linear {
-    n_in: usize,
-    w: Vec<f32>, // [n_out, n_in]
+    n_out: usize,
+    w: Vec<f32>, // [n_in, n_out]: one column of the matrix after another
     b: Vec<f32>,
 }
 
 impl Linear {
-    fn apply(&self, x: &[f32], y: &mut [f32]) {
-        for (o, yo) in y.iter_mut().enumerate() {
-            let row = &self.w[o * self.n_in..(o + 1) * self.n_in];
-            let mut s = 0.0f32;
-            for (a, b) in row.iter().zip(x) {
-                s += a * b;
+    /// [n_out, n_in] as in the file -> columns.
+    fn new(rows: Vec<f32>, b: Vec<f32>, n_in: usize, n_out: usize) -> Linear {
+        let mut w = vec![0.0f32; rows.len()];
+        for o in 0..n_out {
+            for i in 0..n_in {
+                w[i * n_out + o] = rows[o * n_in + i];
             }
-            *yo = s + self.b[o];
+        }
+        Linear { n_out, w, b }
+    }
+
+    /// Every output is the sum over the inputs in their order, then the bias: the same additions in the same order
+    /// as a row at a time, but the loop over the outputs has no chain, so it runs in SIMD.
+    fn apply(&self, x: &[f32], y: &mut [f32]) {
+        let n = self.n_out;
+        let y = &mut y[..n];
+        y.fill(0.0);
+        let mut cols = self.w.chunks_exact(4 * n);
+        let mut xs = x.chunks_exact(4);
+        for (c, x) in (&mut cols).zip(&mut xs) {
+            let (c0, c1, c2, c3) = (&c[..n], &c[n..2 * n], &c[2 * n..3 * n], &c[3 * n..4 * n]);
+            for o in 0..n {
+                let mut s = y[o];
+                s += c0[o] * x[0];
+                s += c1[o] * x[1];
+                s += c2[o] * x[2];
+                s += c3[o] * x[3];
+                y[o] = s;
+            }
+        }
+        for (c, &x) in cols.remainder().chunks_exact(n).zip(xs.remainder()) {
+            for o in 0..n {
+                y[o] += c[o] * x;
+            }
+        }
+        for o in 0..n {
+            y[o] += self.b[o];
         }
     }
 }
@@ -229,11 +258,12 @@ impl Tensors {
         Ok(self.take(name, dims)?.f32())
     }
     fn linear(&mut self, name: &str, n_in: usize, n_out: usize) -> Result<Linear, Error> {
-        Ok(Linear {
+        Ok(Linear::new(
+            self.f32(&alloc::format!("{name}.weight"), &[n_out, n_in])?,
+            self.f32(&alloc::format!("{name}.bias"), &[n_out])?,
             n_in,
-            w: self.f32(&alloc::format!("{name}.weight"), &[n_out, n_in])?,
-            b: self.f32(&alloc::format!("{name}.bias"), &[n_out])?,
-        })
+            n_out,
+        ))
     }
     fn norm(&mut self, name: &str, d: usize) -> Result<Norm, Error> {
         Ok(Norm {

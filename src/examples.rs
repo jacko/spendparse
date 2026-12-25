@@ -7,7 +7,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use crate::Error;
-use crate::categories::full_lower;
+use crate::categories::{full_lower, is_alnum, lower_eq};
 use crate::model::Reader;
 
 pub const K: usize = 5;
@@ -21,7 +21,7 @@ fn pieces(text: &str) -> Vec<u64> {
     for c in full_lower(text).chars() {
         let c = if c == 'ё' {
             'е'
-        } else if c.is_alphanumeric() {
+        } else if is_alnum(c) {
             c
         } else {
             ' '
@@ -39,10 +39,9 @@ fn pieces(text: &str) -> Vec<u64> {
     p
 }
 
-/// The share of common pieces, 0 to 1 (Dice).
-fn likeness(a: &[u64], b: &[u64]) -> f32 {
-    let common = a.iter().filter(|x| b.binary_search(x).is_ok()).count();
-    2.0 * common as f32 / (a.len() + b.len()).max(1) as f32
+/// The share of common pieces, 0 to 1 (Dice), of two texts with so many pieces each.
+fn likeness(common: usize, a: usize, b: usize) -> f32 {
+    2.0 * common as f32 / (a + b).max(1) as f32
 }
 
 /// Words that say nothing about the category: «сделал причёску» is «причёска», «сходил к врачу» is «врач».
@@ -89,12 +88,8 @@ fn stem(word: &str) -> &str {
 /// The words of a description without endings, sorted: (all but the links, those without the common verbs too).
 fn keys(text: &str) -> (String, String) {
     let text = full_lower(text).replace('ё', "е");
-    let mut words: Vec<&str> = text
-        .split(|c: char| !c.is_alphanumeric())
-        .filter(|w| !w.is_empty())
-        .map(stem)
-        .filter(|w| !LINKS.contains(w))
-        .collect();
+    let mut words: Vec<&str> =
+        text.split(|c: char| !is_alnum(c)).filter(|w| !w.is_empty()).map(stem).filter(|w| !LINKS.contains(w)).collect();
     words.sort_unstable();
     let all = words.join(" ");
     words.retain(|w| !VERBS.contains(w));
@@ -115,10 +110,11 @@ fn sounds_like(a: &str, b: &str) -> bool {
         if a == b {
             return true;
         }
-        let (a, b): (Vec<char>, Vec<char>) = (a.chars().collect(), b.chars().collect());
-        if a.len().min(b.len()) < 6 || a.len().abs_diff(b.len()) > 1 {
+        let (la, lb) = (a.chars().count(), b.chars().count());
+        if la.min(lb) < 6 || la.abs_diff(lb) > 1 {
             return false;
         }
+        let (a, b): (Vec<char>, Vec<char>) = (a.chars().collect(), b.chars().collect());
         let i = a.iter().zip(&b).take_while(|(x, y)| x == y).count();
         if a.len() == b.len() {
             return a[i + 1..] == b[i + 1..] && ALIKE.iter().any(|s| s.contains(a[i]) && s.contains(b[i]));
@@ -136,14 +132,67 @@ fn sounds_like(a: &str, b: &str) -> bool {
     }
 }
 
+/// Piece -> the examples that hold it, in their order. A hash table with open addressing (alloc has no HashMap);
+/// a slot is free while its list number is 0.
+#[derive(Default)]
+struct Holders {
+    keys: Vec<u64>,
+    list: Vec<u32>,
+    lists: Vec<Vec<u32>>,
+}
+
+impl Holders {
+    fn slot(&self, piece: u64) -> usize {
+        let mask = self.keys.len() - 1;
+        let mut i = (piece.wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 40) as usize & mask;
+        while self.list[i] != 0 && self.keys[i] != piece {
+            i = (i + 1) & mask;
+        }
+        i
+    }
+
+    fn get(&self, piece: u64) -> &[u32] {
+        if self.keys.is_empty() {
+            return &[];
+        }
+        match self.list[self.slot(piece)] {
+            0 => &[],
+            l => &self.lists[l as usize - 1],
+        }
+    }
+
+    fn push(&mut self, piece: u64, example: u32) {
+        if self.lists.len() * 2 >= self.keys.len() {
+            let n = (self.keys.len() * 2).max(1024);
+            let keys = core::mem::replace(&mut self.keys, vec![0; n]);
+            let list = core::mem::replace(&mut self.list, vec![0; n]);
+            for (k, l) in keys.into_iter().zip(list).filter(|x| x.1 != 0) {
+                let i = self.slot(k);
+                (self.keys[i], self.list[i]) = (k, l);
+            }
+        }
+        let i = self.slot(piece);
+        if self.list[i] == 0 {
+            self.lists.push(Vec::new());
+            (self.keys[i], self.list[i]) = (piece, self.lists.len() as u32);
+        }
+        self.lists[self.list[i] as usize - 1].push(example);
+    }
+}
+
 pub struct Examples {
     pub dim: usize,
     /// Label names: the model's labels first, then any the app added.
     pub labels: Vec<String>,
     pub entry_label: Vec<u16>,
     pub texts: Vec<String>,
-    pub vecs: Vec<f32>,
-    pieces: Vec<Vec<u64>>,
+    /// The vectors of the examples of the model file as they are in it (value = q * scale), then the user's own.
+    shipped_vecs: Vec<i8>,
+    scale: f32,
+    own_vecs: Vec<f32>,
+    /// The examples that hold each piece, and how many pieces each example has.
+    holders: Holders,
+    n_pieces: Vec<u32>,
     keys: Vec<(String, String)>,
     /// How many entries came with the model file; those after them are the user's own.
     shipped: usize,
@@ -156,8 +205,11 @@ impl Examples {
             labels: labels.to_vec(),
             entry_label: Vec::new(),
             texts: Vec::new(),
-            vecs: Vec::new(),
-            pieces: Vec::new(),
+            shipped_vecs: Vec::new(),
+            scale: 1.0,
+            own_vecs: Vec::new(),
+            holders: Holders::default(),
+            n_pieces: Vec::new(),
             keys: Vec::new(),
             shipped: 0,
         }
@@ -169,6 +221,7 @@ impl Examples {
         }
         let n = r.u32()? as usize;
         let mut e = Examples { shipped: n, ..Examples::empty(dim, labels) };
+        (e.entry_label, e.texts, e.n_pieces, e.keys) = (r.room(n), r.room(n), r.room(n), r.room(n));
         for _ in 0..n {
             let label = r.u16()?;
             if label as usize >= labels.len() {
@@ -176,14 +229,14 @@ impl Examples {
             }
             let len = r.u16()? as usize;
             let text = r.str(len)?;
-            e.pieces.push(pieces(&text));
+            e.add_pieces(&text);
             e.keys.push(keys(&text));
             e.texts.push(text);
             e.entry_label.push(label);
         }
-        let scale = r.f32s(1)?[0];
+        e.scale = r.f32s(1)?[0];
         let q = r.take(n.checked_mul(dim).ok_or(Error::Format("bad size"))?)?;
-        e.vecs = q.iter().map(|&b| b as i8 as f32 * scale).collect();
+        e.shipped_vecs = q.iter().map(|&b| b as i8).collect();
         Ok(e)
     }
 
@@ -207,18 +260,27 @@ impl Examples {
     pub fn push(&mut self, label: usize, text: &str, vec: &[f32]) {
         self.entry_label.push(label as u16);
         self.texts.push(String::from(text));
-        self.vecs.extend_from_slice(vec);
-        self.pieces.push(pieces(text));
+        self.own_vecs.extend_from_slice(vec);
+        self.add_pieces(text);
         self.keys.push(keys(text));
+    }
+
+    fn add_pieces(&mut self, text: &str) {
+        let p = pieces(text);
+        let i = self.n_pieces.len() as u32;
+        for &piece in &p {
+            self.holders.push(piece, i);
+        }
+        self.n_pieces.push(p.len() as u32);
     }
 
     /// The examples that name the same thing as the text: the very text, else the same words in any form, else those
     /// without the common verbs, else those that sound like them.
-    fn same(&self, text: &str, among: core::ops::Range<usize>) -> Vec<usize> {
+    fn same(&self, text: &str, among: impl Iterator<Item = usize> + Clone) -> Vec<usize> {
         let lower = full_lower(text.trim());
         let (all, content) = keys(text);
         let pick = |f: &dyn Fn(usize) -> bool| among.clone().filter(|&i| f(i)).collect::<Vec<usize>>();
-        let mut found = pick(&|i| full_lower(self.texts[i].trim()) == lower);
+        let mut found = pick(&|i| lower_eq(self.texts[i].trim(), &lower));
         if found.is_empty() && !all.is_empty() {
             found = pick(&|i| self.keys[i].0 == all);
         }
@@ -259,17 +321,47 @@ impl Examples {
             return (Vec::new(), 0.0);
         }
         let p = pieces(text);
-        let sims: Vec<f32> = (0..n)
-            .map(|i| {
-                let cos: f32 = self.vecs[i * self.dim..(i + 1) * self.dim].iter().zip(q).map(|(a, b)| a * b).sum();
-                cos + LETTERS * likeness(&self.pieces[i], &p)
-            })
-            .collect();
-        // top-k by similarity, highest first
-        let mut voters = self.same(text, 0..n);
+        // Eight examples at a time: each sum adds its products in order, but the eight do not wait for one another.
+        const ROWS: usize = 8;
+        let dim = self.dim;
+        let (q, scale) = (&q[..dim], self.scale);
+        let mut sims = vec![0.0f32; n];
+        let (shipped, own) = sims.split_at_mut(self.shipped);
+        for (rows, out) in self.shipped_vecs.chunks(ROWS * dim).zip(shipped.chunks_mut(ROWS)) {
+            let mut sum = [-0.0f32; ROWS];
+            if out.len() == ROWS {
+                for j in 0..dim {
+                    for k in 0..ROWS {
+                        sum[k] += rows[k * dim + j] as f32 * scale * q[j];
+                    }
+                }
+            } else {
+                for (k, row) in rows.chunks(dim).enumerate() {
+                    sum[k] = row.iter().zip(q).map(|(&a, b)| a as f32 * scale * b).sum();
+                }
+            }
+            out.copy_from_slice(&sum[..out.len()]);
+        }
+        for (row, out) in self.own_vecs.chunks(dim).zip(own) {
+            *out = row.iter().zip(q).map(|(a, b)| a * b).sum();
+        }
+        let mut common = vec![0u32; n];
+        for piece in &p {
+            for &i in self.holders.get(*piece) {
+                common[i as usize] += 1;
+            }
+        }
+        for (i, s) in sims.iter_mut().enumerate() {
+            *s += LETTERS * likeness(common[i] as usize, self.n_pieces[i] as usize, p.len());
+        }
+        // An example that names the same thing shares a piece with the text: the start of a word or, if the first
+        // letters were misheard, a later part of it (such words have six letters or more).
+        let mut voters =
+            if p.is_empty() { self.same(text, 0..n) } else { self.same(text, (0..n).filter(|&i| common[i] > 0)) };
         if voters.is_empty() {
             voters = (0..n).collect();
         }
+        // top-k by similarity, highest first
         let mut top: Vec<usize> = Vec::with_capacity(K + 1);
         for i in voters {
             let pos = top.iter().position(|&j| sims[i] > sims[j]).unwrap_or(top.len());
@@ -393,7 +485,23 @@ mod tests {
             ix.push(label, text, &[1.0]);
         }
         assert_eq!(ix.knn("Стрижка", &[1.0]).0, [1, 0]);
-        assert_eq!(likeness(&pieces("Ёлка!"), &pieces("елка")), 1.0);
-        assert_eq!(likeness(&pieces(""), &pieces("елка")), 0.0);
+        assert_eq!(pieces("Ёлка!"), pieces("елка"));
+    }
+
+    #[test]
+    fn the_same_thing_shares_a_piece() {
+        for (a, b) in [
+            ("У", "у"),
+            ("ТВ", "тв"),
+            ("ёж", "еж"),
+            ("сделал причёску", "прическа"),
+            ("фетеринар", "ветеринар"),
+            ("етеринар", "ветеринар"),
+            ("атопление", "отопление"),
+            ("билеты кино", "кина билет"),
+        ] {
+            assert!(same_words(a, b) || sounds_like(&keys(a).1, &keys(b).1), "{a} {b}");
+            assert!(pieces(a).iter().any(|p| pieces(b).contains(p)), "{a} {b}");
+        }
     }
 }
