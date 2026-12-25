@@ -1,0 +1,1761 @@
+# category, description
+groceries	гречка и подсолнечное масло
+groceries	десяток яиц
+groceries	бутыль воды для кулера
+groceries	куриные бедра
+groceries	картошка лук морковка
+groceries	пельмени в морозилку
+groceries	хлеб и батон
+groceries	арбуз
+groceries	минералка моршинская
+groceries	авокадо и креветки в салат
+groceries	забежала в атб после работы
+groceries	закупились в сильпо на неделю
+groceries	взял у бабушки на рынке зелень
+groceries	заказала доставку из ашана на дом
+groceries	набрал мяса на шашлык
+groceries	зашел за молоком вышел с полным пакетом
+groceries	докупила чего не хватало на борщ
+groceries	взял сыра и колбасы на бутерброды
+groceries	на базаре взяла кусок сала
+groceries	взяла печенье и зефир к чаю
+groceries	съездили в оптовый за крупами и сахаром
+groceries	взяла свежую рыбу запечь на ужин
+groceries	заехал в фору за кефиром
+groceries	набрали мандаринов и орехов
+groceries	кофе в зернах домой
+groceries	холодильник пустой пришлось скупиться
+groceries	мивина и сосиски в общагу
+groceries	молочная смесь грудничку
+groceries	фруктовые пюрешки малому в баночках
+groceries	еда на неделю из новуса
+dining_fastfood	капучино на вынос
+dining_fastfood	бизнес ланч
+dining_fastfood	шаурма
+dining_fastfood	суши с доставкой
+dining_fastfood	чаевые официантке
+dining_fastfood	комплексный обед в столовой
+dining_fastfood	круассан и латте
+dining_fastfood	бургер с картошкой фри
+dining_fastfood	счет за ужин на двоих
+dining_fastfood	пицца в офис
+dining_fastfood	посидели с девочками в кафешке
+dining_fastfood	заказали роллы на вечер
+dining_fastfood	перекусил в макдаке между парами
+dining_fastfood	позавтракала в кофейне возле дома
+dining_fastfood	взял кофе по дороге на работу
+dining_fastfood	глово привез вок с курицей
+dining_fastfood	сводил жену в ресторан
+dining_fastfood	пообедал с коллегами в грузинском
+dining_fastfood	зашли в пузату хату поесть
+dining_fastfood	поели хинкали в центре
+dining_fastfood	лень было готовить заказала еду
+dining_fastfood	съели по пирожному в кондитерской
+dining_fastfood	пила чай с чизкейком ждала подругу
+dining_fastfood	поел борща в придорожном кафе
+dining_fastfood	взяли рамен в новом азиатском заведении
+dining_fastfood	ведро крылышек в кфс
+dining_fastfood	болт фуд опять
+dining_fastfood	донер возле метро
+dining_fastfood	флэт уайт на кокосовом
+dining_fastfood	схватил хот дог на окко
+alcohol_tobacco	бутылка красного сухого
+alcohol_tobacco	пачка мальборо
+alcohol_tobacco	стики для айкоса
+alcohol_tobacco	ящик пива
+alcohol_tobacco	коньяк
+alcohol_tobacco	жижа для вейпа
+alcohol_tobacco	вишневый сидр
+alcohol_tobacco	сигареты
+alcohol_tobacco	вермут
+alcohol_tobacco	табак для самокруток
+alcohol_tobacco	посидели с мужиками в пабе
+alcohol_tobacco	взял пару баночек светлого после работы
+alcohol_tobacco	зашли в бар после концерта
+alcohol_tobacco	взяла игристое на праздничный стол
+alcohol_tobacco	купил сразу блок винстона
+alcohol_tobacco	выпили по коктейлю в баре
+alcohol_tobacco	взял сушеной рыбки и чипсов к пиву
+alcohol_tobacco	набрал разливного в пластиковую бутылку
+alcohol_tobacco	пропустил пару кружек с коллегами
+alcohol_tobacco	взяла просекко для девичника
+alcohol_tobacco	угощал друзей шотами
+alcohol_tobacco	зашла в винный за шардоне
+alcohol_tobacco	покурили кальян с друзьями
+alcohol_tobacco	взял джин и к нему тоник
+alcohol_tobacco	купил ром для коктейлей домой
+alcohol_tobacco	одноразка со вкусом манго
+alcohol_tobacco	опять сорвался купил курево
+alcohol_tobacco	сменный испаритель на вейп
+alcohol_tobacco	хитсы бирюзовые две пачки
+alcohol_tobacco	дома отметили бутылочкой немирова
+transport_taxi	такси
+transport_taxi	проездной на месяц
+transport_taxi	маршрутка
+transport_taxi	билетик в трамвае
+transport_taxi	поездка на метро
+transport_taxi	прокат самоката
+transport_taxi	убер домой
+transport_taxi	проезд в городском автобусе
+transport_taxi	талоны на троллейбус
+transport_taxi	студенческий проездной
+transport_taxi	электричка утром на работу
+transport_taxi	пополнила транспортную карту
+transport_taxi	опоздала на троллейбус пришлось вызвать машину
+transport_taxi	ночью добирался на уклоне
+transport_taxi	взял самокат от метро до офиса
+transport_taxi	ехала двумя автобусами через весь город
+transport_taxi	взяли каршеринг на пару часов
+transport_taxi	взял в прокат велосипед на час
+transport_taxi	доплатил таксисту за ожидание под подъездом
+transport_taxi	отправил маму на такси в поликлинику
+transport_taxi	передала водителю за двоих в маршрутке
+transport_taxi	съездил на метро туда и обратно
+transport_taxi	после корпоратива развозило такси
+transport_taxi	подвез частник до дома ночью
+transport_taxi	взяла такси из ирпеня в киев
+transport_taxi	болт до работы потому что проспал
+transport_taxi	приложила карту к турникету
+transport_taxi	поймал тачку под дождем
+transport_taxi	фуникулер на подол
+transport_taxi	поздно вышла от подруги уехала на болте
+auto	бензин девяносто пятый
+auto	замена масла
+auto	зимняя резина
+auto	омывайка
+auto	дворники на ланос
+auto	тормозные колодки
+auto	аккумулятор для машины
+auto	коврики в салон
+auto	антифриз
+auto	пропан
+auto	залил полный бак на окко
+auto	отдала машину на сто стучит подвеска
+auto	заправился газом на трассе
+auto	помыл машину на самомойке
+auto	оставил машину на ночь на платной стоянке
+auto	заплатил за аренду гаража
+auto	вызвал эвакуатор заглох на мосту
+auto	заплатила инструктору за уроки вождения
+auto	переобулся на летнюю в шиномонтаже
+auto	купил видеорегистратор на лобовое
+auto	отдал автоэлектрику за генератор
+auto	сделали развал схождение
+auto	пробил колесо латали на обочине
+auto	покрасили бампер после дтп
+auto	солярка для буса
+auto	заехал на вог долил до полного
+auto	парковка возле торгового центра
+auto	зарядил лиф на быстрой станции
+auto	елочка вонючка на зеркало
+auto	взяли подержанный гольф с пробегом
+housing	коммуналка
+housing	аренда квартиры
+housing	взносы в осбб
+housing	отопление
+housing	услуги риелтора
+housing	домофон
+housing	вывоз мусора
+housing	охрана подъезда
+housing	поверка счетчика воды
+housing	место в общежитии
+housing	перевел хозяйке за квартиру
+housing	отдала залог за новое жилье
+housing	скинулись с соседями на уборку подъезда
+housing	оплатила платежку за электричество
+housing	передал показания и заплатил за горячую воду
+housing	сняли комнату возле универа
+housing	заплатил водоканалу за два месяца
+housing	отдала консьержке за месяц
+housing	отдали агенту комиссию за поиск квартиры
+housing	пришла платежка за тепло
+housing	сдали деньги на ремонт лифта
+housing	снимаем двушку заплатили вперед
+housing	оформила прописку
+housing	делим с соседкой квартплату пополам
+housing	заплатила за распределение газа
+housing	закинул ясно за электроэнергию
+housing	нафтогаз прислал счет
+housing	скидывались всем двором на шлагбаум
+housing	содержание дома и придомовой территории
+housing	арендодатель поднял цену за однушку
+home	сковородка
+home	постельное белье
+home	стиральный порошок
+home	кресло в гостиную
+home	лампочки
+home	мешки для мусора
+home	утюг
+home	обои в спальню
+home	шуруповерт
+home	фикус в горшке
+home	вызвали сантехника потек кран
+home	отдали сборщику за шкаф купе
+home	набрал в эпицентре шпаклевки и валиков
+home	заказали клининг после ремонта
+home	мастер починил стиралку
+home	заказала шторы в зал
+home	взяла в юске подушки и плед
+home	поменяли унитаз вместе с установкой
+home	порвался шланг в душе купил новый
+home	рассчитались с плиточником за ванную
+home	купили новый холодильник вместо старого
+home	заплатил электрику за розетки в кухне
+home	повесили кондиционер в спальне
+home	взяла набор кастрюль на новую кухню
+home	привезли ламинат с подложкой
+home	фейри и губки
+home	доместос и перчатки для уборки
+home	муж на час повесил полки
+home	робот пылесос
+home	дрель и набор сверл
+telecom	домашний интернет
+telecom	пополнение мобильного
+telecom	подписка на нетфликс
+telecom	спотифай
+telecom	домен для сайта
+telecom	сим карта
+telecom	роуминг в польше
+telecom	ютуб премиум
+telecom	хостинг
+telecom	телеграм премиум
+telecom	закинул на киевстар
+telecom	заплатила воле за вайфай
+telecom	пополнила маме лайфселл
+telecom	продлил впн
+telecom	опять списали за мегого
+telecom	арендовал сервер в хетцнере
+telecom	заплатили провайдеру за подключение оптики
+telecom	перешла на тариф где больше гигабайтов
+telecom	оплатила кабельное телевидение бабушке
+telecom	расширила хранилище на гугл диске
+telecom	купил есимку на второй номер
+telecom	продлила место в айклауде
+telecom	оформили семейную подписку на музыку
+telecom	списалась абонплата водафона
+telecom	забыл отменить пробный период списали подписку
+telecom	чат джипити на месяц
+telecom	облако амазона для проекта
+telecom	адоби списал за фотошоп
+telecom	кончились деньги на телефоне закинул
+telecom	старлинк абонплата
+health_pharmacy	нурофен
+health_pharmacy	прием терапевта
+health_pharmacy	общий анализ крови
+health_pharmacy	пломба
+health_pharmacy	линзы на месяц
+health_pharmacy	витамин д
+health_pharmacy	капли от насморка
+health_pharmacy	мрт колена
+health_pharmacy	бинт и перекись
+health_pharmacy	прививка от гриппа
+health_pharmacy	заскочила в аптеку за таблетками от головы
+health_pharmacy	удалил зуб мудрости
+health_pharmacy	сделала узи щитовидки
+health_pharmacy	сдали кровь в синэво
+health_pharmacy	забрала очки из оптики
+health_pharmacy	заплатили маме за капельницы
+health_pharmacy	прописали антибиотики выкупил рецепт
+health_pharmacy	прошел курс массажа от невролога
+health_pharmacy	подтянули брекеты у ортодонта
+health_pharmacy	простыла взяла сироп от кашля
+health_pharmacy	взял бабушке мазь для суставов
+health_pharmacy	сходила платно к дерматологу
+health_pharmacy	вызвали частную скорую
+health_pharmacy	поговорил с психологом онлайн
+health_pharmacy	сняли камень у стоматолога
+health_pharmacy	спина отваливается сходил к остеопату
+health_pharmacy	консультация в добробуте
+health_pharmacy	омега и магний
+health_pharmacy	костыли напрокат
+health_pharmacy	тонометр для папы
+personal_care	стрижка
+personal_care	маникюр с покрытием
+personal_care	шампунь и бальзам
+personal_care	тушь для ресниц
+personal_care	духи
+personal_care	кассеты для бритвы
+personal_care	крем для лица
+personal_care	дезодорант
+personal_care	педикюр
+personal_care	гель для душа и мочалка
+personal_care	сходил в барбершоп
+personal_care	покрасила корни у мастера
+personal_care	сделала брови и ресницы
+personal_care	косметолог почистила лицо
+personal_care	зашла в еву за тональником
+personal_care	подровняли бороду
+personal_care	подстригла мужа в парикмахерской
+personal_care	отдыхали с подругой в спа
+personal_care	заказала на мейкапе помаду и пудру
+personal_care	сделала лазерную эпиляцию подмышек
+personal_care	нарастила волосы
+personal_care	визажистка накрасила на вечер
+personal_care	сходила в солярий
+personal_care	сделали укладку перед свадьбой подруги
+personal_care	побрился опасной бритвой у мастера
+personal_care	ботокс в лоб
+personal_care	губы подколола гиалуронкой
+personal_care	шугаринг ног
+personal_care	сыворотка с ретинолом
+personal_care	патчи под глаза
+sport	абонемент в зал
+sport	протеин
+sport	персональная тренировка
+sport	гантели
+sport	коврик для йоги
+sport	беговые лыжи
+sport	теннисная ракетка
+sport	велошлем
+sport	скалодром
+sport	перчатки для бокса
+sport	продлила карту в спортлайфе
+sport	зарегистрировался на полумарафон
+sport	арендовали корт на час
+sport	скинулись с мужиками на футбольное поле
+sport	отдал велик на ремонт перед сезоном
+sport	сходила на разовое занятие пилатесом
+sport	наточили коньки
+sport	поплавала в бассейне час
+sport	взял сноуборд напрокат
+sport	пошла на растяжку в студию
+sport	хожу качаться оплатил до весны
+sport	внесла за групповые занятия зумбой
+sport	взял скакалку и резинки для тренировок
+sport	заказал коробку протеиновых батончиков
+sport	заплатил тренеру за блок занятий
+sport	новая камера на велик
+sport	бцаа закончились взял банку
+sport	падел с коллегами
+sport	креатин
+sport	кроссфит
+clothing	джинсы
+clothing	зимняя куртка
+clothing	носки
+clothing	кроссовки для бега
+clothing	кожаный ремень
+clothing	пальто
+clothing	колготки
+clothing	кожаная сумка
+clothing	перчатки и шапка
+clothing	спортивный костюм
+clothing	отнесла сапоги сапожнику поставить набойки
+clothing	подшила брюки в ателье
+clothing	сдал костюм в химчистку
+clothing	нашла платье на распродаже в заре
+clothing	обновил гардероб к осени
+clothing	взял худи в пулл энд бир
+clothing	откопала на секонде классный свитер
+clothing	взял себе наручные часы
+clothing	поменяли молнию на пуховике
+clothing	порвались ботинки срочно искал новые
+clothing	купила себе золотые сережки
+clothing	взял рубашку на собеседование
+clothing	выбрала купальник к морю
+clothing	взяла маме теплый халат
+clothing	купила лифчик и пижаму
+clothing	найки по скидке
+clothing	берцы на зиму
+clothing	приоделась в синсее
+clothing	домашние тапочки
+clothing	шнурки и стельки
+electronics	наушники
+electronics	чехол и стекло на телефон
+electronics	павербанк
+electronics	зарядка на айфон
+electronics	монитор
+electronics	мышка и клавиатура
+electronics	картридж для принтера
+electronics	флешка
+electronics	кабель тайп си
+electronics	телевизор в спальню
+electronics	поменяли экран на самсунге
+electronics	отнес ноут в сервис греется
+electronics	купил айфон с рук
+electronics	заказала на розетке планшет
+electronics	взял в комфи блютуз колонку
+electronics	утопила телефон чинили плату
+electronics	видеокарту нашел на олх
+electronics	прикупил ссд на терабайт
+electronics	купила веб камеру для созвонов
+electronics	заменил батарею в макбуке
+electronics	заправили картридж и почистили принтер
+electronics	собираю комп взял блок питания
+electronics	взяла ксяоми вместо разбитого
+electronics	купил микрофон для записи подкаста
+electronics	выбрал объектив для зеркалки
+electronics	пятая плойка с двумя джойстиками
+electronics	эйрподсы
+electronics	карта памяти в фотоаппарат
+electronics	переходник с юсб на хдми
+electronics	оперативка
+leisure	билеты в кино
+leisure	боулинг
+leisure	театр
+leisure	музей
+leisure	лотерейный билет
+leisure	квест комната
+leisure	новая настолка
+leisure	парк аттракционов
+hobby	холст и масляные краски
+leisure	выставка ван гога
+leisure	сходили на концерт океана эльзы
+leisure	купил игру в стиме
+leisure	катались на колесе обозрения
+hobby	набрал наживки и крючков на рыбалку
+leisure	пошла на стендап с подругами
+leisure	поиграли в бильярд
+leisure	взяла детектив почитать на выходные
+leisure	заплатили за вход в ночной клуб
+leisure	смотрели матч динамо на стадионе
+leisure	погонял на картинге
+hobby	набрала пряжи вяжу по вечерам
+leisure	попели в караоке
+leisure	провели целый день в аквапарке
+hobby	сходила слепить кружку на гончарном круге
+leisure	послушали оперу
+leisure	задонатил в танках
+leisure	скины в кс
+leisure	боевой пропуск в фортнайте
+hobby	моделька танка для склейки
+hobby	редкая монета в коллекцию
+travel	билет на поезд до львова
+travel	отель на две ночи
+travel	чемодан
+travel	авиабилеты
+travel	виза в сша
+travel	туристическая страховка
+travel	хостел в кракове
+travel	путевка в санаторий
+travel	экскурсия по замку
+travel	плацкарт
+travel	забронировал номер через букинг
+travel	сняли домик в карпатах на выходные
+travel	взяла купе до одессы
+travel	доплатил за багаж в райанэйр
+travel	внесли предоплату за отдых у моря
+travel	заказали трансфер из аэропорта в гостиницу
+travel	сняли квартиру посуточно в одессе
+travel	гид водил по старому риму
+travel	летим в турцию все включено
+travel	ночевали в мотеле по дороге
+travel	перенесла дату вылета с доплатой
+travel	поехала автобусом в варшаву
+travel	поставили палатку в платном кемпинге
+travel	переплыли на остров на пароме
+travel	урвали горящий тур в египет
+travel	блаблакар до житомира
+travel	фликсбус до праги
+travel	туристический сбор в гостинице
+travel	интерсити туда и обратно
+travel	аирбнб в лиссабоне
+children	подгузники
+children	лего сыну
+children	коляска
+children	садик за месяц
+children	сандалики малышу
+children	школьный рюкзак
+children	кукла с домиком
+children	бутылочка и соска
+children	ползунки и бодики
+children	школьная форма
+children	записала сына на карате
+children	дала дочке карманных на неделю
+children	взяла малой комбинезон на зиму
+children	сдали в садике на утренник
+children	отвели малышню в игровую комнату
+children	памперсы закончились бегал ночью в магазин
+children	взяла раскраски и фломастеры малому
+children	отдали няне за вечер
+children	сын вырос из ботинок купили новые
+children	малой выпросил машинку на пульте
+children	заказали аниматора на праздник дочке
+children	вызывали педиатра на дом
+children	отвела малую к детскому стоматологу
+children	купили кроватку с маятником новорожденному
+children	оплатил дочке танцы
+children	радионяня
+children	футбольная секция младшему
+children	детское автокресло
+children	робототехника для сына
+children	сменка в садик
+pets	корм для кошки
+pets	наполнитель в лоток
+pets	ветеринар
+pets	поводок
+pets	капли от блох
+pets	аквариумные рыбки
+pets	когтеточка
+pets	лежанка для пса
+pets	зоомагазин
+pets	паучки вискаса
+pets	возила кота на прививку
+pets	собаку постригли перед летом
+pets	оставили кота в зоогостинице
+pets	заплатил кинологу за занятия со щенком
+pets	стерилизовали кошку
+pets	взял попугаю зерно и клетку
+pets	сломался фильтр в аквариуме купил новый
+pets	взяла собаке косточку и пищалку
+pets	подстригли когти коту
+pets	купила переноску для кота
+pets	дал псу таблетку от глистов
+pets	взяла сено и опилки хомяку
+pets	плачу девочке за выгул собаки
+pets	сделали собаке чип и паспорт
+pets	грумер вычесал хаски
+pets	пес сожрал носок делали рентген
+pets	комбез таксе на зиму
+pets	пеленки для щенка
+pets	роял канин
+pets	лампа для черепахи
+education	репетитор по математике
+education	контракт за универ
+education	курсы английского
+education	учебник по биологии
+education	вебинар
+education	экзамен айелтс
+education	магистратура
+education	пробное нмт
+education	методичка на кафедре
+education	тренинг по продажам
+education	оплатил второй семестр
+education	взяли сыну репетитора по физике
+education	внесли за частную школу дочке
+education	заплатил за пересдачу сессии
+education	взял билет на айти конференцию
+education	позанималась с носителем языка
+education	записалась на курсы бровисток
+education	прошел курс на прометеусе с сертификатом
+education	купил на юдеми уроки по дизайну
+education	учу немецкий заплатил за месяц
+education	хожу на подготовительные в политех
+education	взяла словарь и грамматику польского
+education	набрал тетрадей и ручек на пары
+education	заплатили за лицей за полугодие
+education	пошла учиться на бухгалтера
+education	препод подтягивает химию перед экзаменом
+education	буткамп по фронтенду
+education	циркуль и миллиметровка на черчение
+education	повышение квалификации для медсестер
+education	онлайн курс по питону
+gifts	букет роз
+gifts	подарок маме
+gifts	донат на зсу
+gifts	открытка
+gifts	конверт на свадьбу
+gifts	венок на похороны
+gifts	подарочная упаковка и бант
+gifts	сбор на тепловизор
+gifts	помощь погорельцам
+gifts	свечки в церкви
+gifts	скинул ребятам на фронт на дрон
+gifts	помог родителям деньгами
+gifts	взял жене духи в подарок
+gifts	закинул на банку волонтерам
+gifts	скинулись на подарок начальнице
+gifts	купила тюльпаны учительнице
+gifts	подала бабушке у перехода
+gifts	отправила приюту для собак
+gifts	положили крестнику в конверт на крестины
+gifts	подарила подруге сертификат в спа
+gifts	пожертвовал на лечение чужому ребенку
+gifts	перевожу бабушке помощь каждый месяц
+gifts	отвезла хризантемы на кладбище
+gifts	сделала мужу сюрприз на годовщину
+gifts	отблагодарила врача коробкой конфет
+gifts	виски шефу в подарок
+gifts	тайный санта на работе
+gifts	батюшке за освящение машины
+gifts	поминки по дедушке
+gifts	задонатила на маскировочные сетки
+finance	комиссия банка
+finance	ипотека
+finance	осаго
+finance	единый налог
+finance	каско
+finance	алименты
+finance	есв за квартал
+finance	госпошлина
+finance	полис страхования жизни
+finance	пеня за просрочку
+finance	внес платеж по кредиту
+finance	поменял валюту в обменнике
+finance	вернул долг другу
+finance	закинула на депозит
+finance	отдал бухгалтеру за отчетность
+finance	погасила рассрочку за телефон
+finance	заплатил налоги за фоп
+finance	застраховал квартиру от потопа
+finance	контролеры выписали штраф в трамвае
+finance	занимала у сестры до зарплаты отдала
+finance	погасил микрозайм
+finance	сдал декларацию доплатил государству
+finance	пополнил накопительный счет
+finance	оформила медицинскую страховку на год
+finance	внес очередной платеж за машину банку
+finance	превысил скорость пришло постановление
+finance	автогражданка на год
+finance	проценты набежали по кредитке
+finance	оплата частями от монобанка
+finance	снял наличку в чужом банкомате комиссия
+dacha	семена огурцов
+dacha	рассада помидоров
+dacha	удобрение
+dacha	пленка на теплицу
+dacha	газонокосилка
+dacha	саженцы яблони
+dacha	секатор
+dacha	шланг для полива
+dacha	сетка рабица
+dacha	мешок торфа
+dacha	вспахали огород
+dacha	мужики покосили траву на участке
+dacha	взяла краску для дачного забора
+dacha	почистили колодец
+dacha	взял на дачу мангал
+dacha	привезли чернозем под грядки
+dacha	купил чем опрыскать деревья от тли
+dacha	нанял соседа скосить бурьян
+dacha	купили тяпку и грабли
+dacha	поставили насос в скважину
+dacha	взяли доски на беседку на участке
+dacha	строители подняли сарай на даче
+dacha	заплатили чтоб вывезли ветки с участка
+dacha	взяла картошку на посадку
+dacha	сделали капельный полив в парнике
+dacha	шашлыки на даче мясо и уголь
+dacha	взносы в садовое товарищество
+dacha	отрава от колорадского жука
+dacha	бензин в мотоблок
+dacha	электричество на даче
+other_misc	нотариус
+other_misc	ксерокс
+other_misc	доставка новой почтой
+other_misc	юрист
+other_misc	покупки
+other_misc	разное
+other_misc	всякая мелочь
+other_misc	фото на документы
+other_misc	справка о несудимости
+other_misc	прочее
+other_misc	потерял деньги
+other_misc	распечатала документы
+other_misc	отправил посылку брату
+other_misc	вытащили кошелек в автобусе
+other_misc	скинулись на работе
+other_misc	не помню на что потратил
+other_misc	оформила доверенность на машину
+other_misc	забрала посылку с укрпочты
+other_misc	набрала всякой всячины на temu
+other_misc	заплатила адвокату за консультацию
+other_misc	отдал курьеру за доставку
+other_misc	восстановила потерянный паспорт
+other_misc	выронил купюру где то на улице
+other_misc	заказала что то на алиэкспресс
+other_misc	заламинировал и отсканировал бумаги
+other_misc	развели мошенники по телефону
+other_misc	апостиль на свидетельство о рождении
+other_misc	наложенный платеж на почте
+other_misc	посылка с прома
+other_misc	что то взяла на олх
+groceries	молоко и хлеб
+groceries	продукты на неделю
+groceries	овощи на рынке
+groceries	курица и гречка
+groceries	закупились в атб
+groceries	сыр и колбаса
+groceries	вода в бутылях домой
+groceries	яйца и сливочное масло
+groceries	рыба к ужину
+groceries	яблоки и бананы
+groceries	мёд с пасеки
+groceries	детская смесь
+groceries	банка красной икры
+groceries	специи для плова
+groceries	заказали доставку из сильпо
+groceries	кофе в зёрнах домой
+groceries	пельмени в морозилку
+groceries	мука и дрожжи для пирога
+groceries	безлактозное молоко
+groceries	мясо на шашлык
+dining_fastfood	кофе с собой
+dining_fastfood	обед в столовой
+dining_fastfood	макдональдс
+dining_fastfood	пицца с доставкой
+dining_fastfood	бизнес-ланч
+dining_fastfood	позавтракали в кафе
+dining_fastfood	суши на дом
+dining_fastfood	чаевые официанту
+dining_fastfood	капучино и круассан
+dining_fastfood	ужин в ресторане
+dining_fastfood	рамен в азиатской забегаловке
+dining_fastfood	хачапури в грузинском ресторане
+dining_fastfood	чебурек на вокзале
+dining_fastfood	бабл-ти
+dining_fastfood	поке с лососем
+dining_fastfood	вафли на фудкорте
+dining_fastfood	хот-дог на заправке
+dining_fastfood	заказали роллы на весь офис
+dining_fastfood	комплексный обед на работе
+dining_fastfood	хинкали с друзьями
+alcohol_tobacco	пиво
+alcohol_tobacco	бутылка красного вина
+alcohol_tobacco	сигареты
+alcohol_tobacco	посидели в баре
+alcohol_tobacco	стики для айкоса
+alcohol_tobacco	кальян с друзьями
+alcohol_tobacco	водка и коньяк
+alcohol_tobacco	чипсы и сухарики к пиву
+alcohol_tobacco	вейп
+alcohol_tobacco	пачка мальборо
+alcohol_tobacco	картридж для электронки
+alcohol_tobacco	жидкость для вейпа
+alcohol_tobacco	табак и бумага для самокруток
+alcohol_tobacco	крафтовый эль
+alcohol_tobacco	виски из дьюти-фри
+alcohol_tobacco	ящик просекко
+alcohol_tobacco	табак для трубки
+alcohol_tobacco	шоты в пабе
+alcohol_tobacco	домашнее вино у деда
+alcohol_tobacco	сигариллы с вишней
+transport_taxi	такси до дома
+transport_taxi	метро
+transport_taxi	маршрутка на работу
+transport_taxi	проездной на месяц
+transport_taxi	автобус до центра
+transport_taxi	убер
+transport_taxi	вызвал болт
+transport_taxi	электричка
+transport_taxi	трамвай
+transport_taxi	пополнил карту для метро
+transport_taxi	взял самокат на полчаса
+transport_taxi	каршеринг
+transport_taxi	прокат велосипеда на час
+transport_taxi	ночное такси после корпоратива
+transport_taxi	такси в область
+transport_taxi	фуникулёр
+transport_taxi	такси с детским креслом
+transport_taxi	талон на троллейбус
+transport_taxi	доплатил таксисту за ожидание
+transport_taxi	речной трамвайчик на работу
+auto	бензин
+auto	заправил полный бак
+auto	мойка машины
+auto	замена масла в двигателе
+auto	зимняя резина
+auto	парковка в центре
+auto	газ для машины
+auto	омывайка
+auto	шиномонтаж
+auto	ремонт машины на сто
+auto	аренда гаража
+auto	эвакуатор
+auto	тормозные колодки
+auto	зарядил теслу на станции
+auto	видеорегистратор в машину
+auto	уроки вождения в автошколе
+auto	полировка кузова
+auto	развал-схождение
+auto	чехлы на сиденья
+auto	аккумулятор для ланоса
+housing	аренда квартиры
+housing	коммуналка
+housing	за свет
+housing	вода и отопление
+housing	хозяйке за квартиру
+housing	взнос в осбб
+housing	вывоз мусора из дома
+housing	счёт за газ
+housing	зарплата консьержке
+housing	обслуживание домофона
+housing	залог за новую квартиру
+housing	комиссия риелтору
+housing	поверка счётчика воды
+housing	уборка подъезда
+housing	охрана дома
+housing	оформил прописку
+housing	снял комнату у метро
+housing	взнос на ремонт лифта
+housing	доплата за отопление
+housing	съём квартиры с другом
+home	диван
+home	стиральный порошок
+home	кастрюля
+home	постельное бельё
+home	лампочки
+home	электрический чайник
+home	холодильник
+home	вызвали сантехника
+home	краска для стен
+home	полотенца
+home	перфоратор
+home	натяжные потолки в зал
+home	клининг после ремонта
+home	фикус в горшке
+home	робот-пылесос
+home	герметик для ванны
+home	карниз и шторы
+home	поклеили обои
+home	смеситель на кухню
+home	сборка шкафа
+telecom	домашний интернет
+telecom	пополнил мобильный
+telecom	подписка на нетфликс
+telecom	спотифай
+telecom	место в айклауде
+telecom	ютуб премиум
+telecom	кабельное телевидение
+telecom	тариф киевстар
+telecom	chatgpt plus
+telecom	роуминг в польше
+telecom	домен для сайта
+telecom	хостинг
+telecom	новая сим-карта
+telecom	подписка на фотошоп
+telecom	продлил vpn
+telecom	облачный сервер
+telecom	абонплата за старлинк
+telecom	роутер в аренду у провайдера
+telecom	телеграм премиум
+telecom	виртуальный номер телефона
+health_pharmacy	аптека
+health_pharmacy	таблетки от головы
+health_pharmacy	стоматолог
+health_pharmacy	витамины
+health_pharmacy	анализ крови
+health_pharmacy	приём у терапевта
+health_pharmacy	капли в нос
+health_pharmacy	контактные линзы
+health_pharmacy	поставил пломбу
+health_pharmacy	сироп от кашля
+health_pharmacy	мрт колена
+health_pharmacy	сеанс у психотерапевта
+health_pharmacy	ортопедические стельки
+health_pharmacy	ингалятор
+health_pharmacy	гастроскопия
+health_pharmacy	прививка от гриппа
+health_pharmacy	очки для чтения
+health_pharmacy	лечебный массаж спины
+health_pharmacy	тонометр маме
+health_pharmacy	инсулин для папы
+personal_care	стрижка
+personal_care	маникюр
+personal_care	шампунь
+personal_care	крем для лица
+personal_care	духи
+personal_care	покрасила волосы
+personal_care	гель для душа
+personal_care	помада
+personal_care	брови и ресницы
+personal_care	станки для бритья
+personal_care	лазерная эпиляция
+personal_care	ботокс
+personal_care	педикюр
+personal_care	подровнял бороду у барбера
+personal_care	спа-процедуры
+personal_care	чистка лица у косметолога
+personal_care	кератиновое выпрямление волос
+personal_care	сыворотка с ретинолом
+personal_care	шугаринг
+personal_care	солярий
+sport	абонемент в зал
+sport	персональная тренировка
+sport	бассейн
+sport	занятие йогой
+sport	протеин
+sport	гантели
+sport	фитнес-клуб
+sport	скинулись за футбольное поле
+sport	коврик для йоги
+sport	хожу на бокс
+sport	починил велосипед
+sport	ракетка для падела
+sport	лыжи и крепления
+sport	слот на полумарафон
+sport	скалодром
+sport	боксёрские перчатки
+sport	эспандер
+sport	аренда теннисного корта
+sport	заточка коньков
+sport	креатин
+clothing	джинсы
+clothing	зимняя куртка
+clothing	кроссовки
+clothing	футболки
+clothing	носки и трусы
+clothing	вечернее платье
+clothing	кожаная сумка
+clothing	химчистка костюма
+clothing	ботинки на зиму
+clothing	свитер
+clothing	подшить брюки в ателье
+clothing	набойки на каблуки
+clothing	серебряное кольцо себе
+clothing	часы касио себе
+clothing	кожаный ремень
+clothing	купальник
+clothing	термобельё
+clothing	рубашка мужу
+clothing	шапка и шарф
+clothing	поменяли молнию на пуховике
+electronics	наушники
+electronics	зарядка для телефона
+electronics	новый айфон
+electronics	ноутбук
+electronics	телевизор
+electronics	чехол на телефон
+electronics	кабель usb
+electronics	ремонт экрана телефона
+electronics	мышка и клавиатура
+electronics	флешка
+electronics	видеокарта
+electronics	картридж для принтера
+electronics	павербанк
+electronics	плейстейшн
+electronics	объектив для камеры
+electronics	заменили батарею в макбуке
+electronics	ssd диск
+electronics	микрофон для стримов
+electronics	умная колонка
+electronics	монитор брату
+leisure	кино
+leisure	билеты на концерт
+leisure	театр
+leisure	музей
+leisure	боулинг
+leisure	игра в стиме
+leisure	взяла детектив почитать
+leisure	парк аттракционов
+leisure	ночной клуб
+leisure	квест с друзьями
+leisure	донат в танки
+hobby	снасти для рыбалки
+leisure	настолка
+leisure	лотерейный билет
+hobby	набор для вышивания
+leisure	стендап
+hobby	краски и холст для хобби
+leisure	билеты на футбол
+leisure	караоке
+leisure	сходили в планетарий
+travel	билеты на самолёт
+travel	отель
+travel	поезд до львова
+travel	летим в отпуск
+travel	тур в египет
+travel	виза в штаты
+travel	хостел
+travel	автобус до варшавы
+travel	чемодан
+travel	туристическая страховка
+travel	экскурсия по старому городу
+travel	трансфер из аэропорта
+travel	санаторий в трускавце
+travel	доплата за багаж
+travel	сняли домик в карпатах
+travel	круиз по норвегии
+travel	место в кемпинге
+travel	airbnb в лиссабоне
+travel	плацкарт до ужгорода
+travel	поменяли билеты на другой рейс
+children	подгузники
+children	игрушки детям
+children	садик
+children	няня
+children	коляска
+children	куртка сыну
+children	ботинки дочке
+children	карманные деньги ребёнку
+children	кружок танцев дочке
+children	приём у педиатра
+children	лего сыну
+children	автокресло для малыша
+children	секция карате для сына
+children	радионяня
+children	ранец первокласснику
+children	утренник в садике
+children	бутылочка и соска
+children	слинг для малыша
+children	логопед для ребёнка
+children	кроватка для новорождённого
+pets	корм коту
+pets	наполнитель для лотка
+pets	ветеринар
+pets	корм для собаки
+pets	прививка щенку
+pets	груминг
+pets	поводок
+pets	таблетки от блох коту
+pets	игрушка для кошки
+pets	лакомства псу
+pets	когтеточка
+pets	аквариум и рыбки
+pets	передержка собаки
+pets	занятие с кинологом
+pets	клетка для хомяка
+pets	сено для кролика
+pets	стерилизация кошки
+pets	чипировали собаку
+pets	террариум черепахе
+pets	комбинезон для таксы
+education	репетитор по математике
+education	курсы английского
+education	оплата за университет
+education	учебники
+education	школа
+education	тетради и ручки для учёбы
+education	онлайн-курс по программированию
+education	контракт за семестр
+education	вебинар
+education	экзамен айелтс
+education	разговорный клуб немецкого
+education	конференция для врачей
+education	вступительные экзамены
+education	репетитор сыну по физике
+education	магистратура
+education	сборник тестов к зно
+education	курсы бухгалтеров
+education	пересдача экзамена
+education	подготовка к тоефл
+education	частная школа дочке
+gifts	букет роз
+gifts	подарок маме
+gifts	донат на всу
+gifts	деньги на свадьбу
+gifts	открытка и конверт
+gifts	цветы учительнице
+gifts	помощь родителям
+gifts	сбор на дроны
+gifts	пожертвование в церковь
+gifts	подарочный сертификат сестре
+gifts	венок на похороны
+gifts	серёжки жене в подарок
+gifts	конфеты врачу в благодарность
+gifts	благотворительный фонд
+gifts	вино начальнику в подарок
+gifts	поставила свечки в храме
+gifts	помощь приюту для животных
+gifts	духи подруге на день рождения
+gifts	поминки
+gifts	подарки племянникам под ёлку
+finance	кредит
+finance	ипотека
+finance	комиссия банка
+finance	налоги
+finance	страховка на машину
+finance	штраф за скорость
+finance	рассрочка за телефон
+finance	единый налог фоп
+finance	обслуживание карты
+finance	вернул долг другу
+finance	алименты
+finance	пеня за просрочку
+finance	страхование жизни
+finance	каско
+finance	услуги бухгалтера
+finance	пополнил вклад
+finance	обмен валюты
+finance	госпошлина
+finance	проценты по кредитке
+finance	заплатил есв
+dacha	рассада перца
+dacha	удобрения для огорода
+dacha	всё на дачу
+dacha	семена огурцов
+dacha	теплица
+dacha	забор на даче
+dacha	лопата и грабли
+dacha	вскопали огород
+dacha	саженцы яблони
+dacha	покос травы на участке
+dacha	чистка колодца
+dacha	бочка для полива
+dacha	газонокосилка
+dacha	секатор
+dacha	плёнка для парника
+dacha	опрыскиватель от колорадского жука
+dacha	насос для скважины
+dacha	спилили старое дерево на участке
+dacha	машина навоза
+dacha	строим беседку на даче
+other_misc	нотариус
+other_misc	посылка новой почтой
+other_misc	ксерокопии
+other_misc	потерял деньги
+other_misc	разные покупки
+other_misc	заказ с алиэкспресс
+other_misc	юрист
+other_misc	распечатал документы
+other_misc	скинулись на работе
+other_misc	фото на паспорт
+other_misc	украли кошелёк
+other_misc	апостиль на диплом
+other_misc	заверенный перевод документов
+other_misc	консультация адвоката
+other_misc	доставка укрпочтой
+other_misc	справка о несудимости
+other_misc	сам не помню на что
+other_misc	ушло на всякую ерунду
+other_misc	заказ с олх
+other_misc	восстановление паспорта
+groceries	артишоки в масле
+groceries	мраморная говядина
+groceries	топинамбур
+groceries	рисовая бумага и нори
+groceries	пармезан куском
+groceries	бастурма
+groceries	маскарпоне и савоярди
+groceries	лисички с рынка
+groceries	кимчи в банке
+groceries	тахини
+groceries	печень трески
+groceries	перепелиные яйца
+groceries	агар-агар для зефира
+groceries	утка в духовку
+groceries	головка камамбера
+groceries	булгур и киноа
+groceries	фейхоа
+groceries	ржаной солод для хлеба
+groceries	сгущёнка и вафельные коржи
+groceries	взяли полтуши свинины у фермера
+groceries	набрала ведро клубники на варенье
+groceries	докупила уксус и укроп для засолки
+groceries	заказали домашний творог у молочницы
+groceries	взяли мешок картошки на зиму
+groceries	купил живого карпа
+groceries	запаслись тушёнкой и крупами
+groceries	взяла малышу пюре в баночках
+groceries	набрал кураги и грецких орехов
+groceries	взяла на пробу сыр дорблю
+groceries	накупили мидий и креветок домой
+dining_fastfood	лагман в узбекском кафе
+dining_fastfood	суп фо бо навынос
+dining_fastfood	люля-кебаб из мангальной с доставкой
+dining_fastfood	тако в мексиканском кафе
+dining_fastfood	сет филадельфия с доставкой
+dining_fastfood	матча латте на овсяном
+dining_fastfood	раф с лавандой
+dining_fastfood	яйца бенедикт на бранче
+dining_fastfood	дегустационное меню в мишленовском ресторане
+dining_fastfood	бэнто на обед в офис
+dining_fastfood	фондю в швейцарском ресторане
+dining_fastfood	фалафель в пите с уличной лавки
+dining_fastfood	сырники в кофейне
+dining_fastfood	самса из тандыра у метро
+dining_fastfood	флэт уайт навынос
+dining_fastfood	боул с тунцом в кафе
+dining_fastfood	паста карбонара в траттории
+dining_fastfood	донер у вокзала
+dining_fastfood	отметили повышение в стейк-хаусе
+dining_fastfood	заказали вок с курицей в офис
+dining_fastfood	перекусили беляшом на автостанции
+dining_fastfood	взяли ведёрко крылышек в kfc
+dining_fastfood	поели плова в чайхане
+dining_fastfood	заказал бургеры через глово
+dining_fastfood	оставили официантке на чай
+dining_fastfood	распробовали дим-самы в китайском ресторане
+dining_fastfood	зашли в корейское кафе на пибимпап
+dining_fastfood	наелись мантов в татарском кафе
+dining_fastfood	посидели в рыбном ресторане над морем
+dining_fastfood	взяла сэндвич в сабвее
+alcohol_tobacco	егермейстер
+alcohol_tobacco	бутылка джемесона
+alcohol_tobacco	саперави из грузии
+alcohol_tobacco	полусухой рислинг
+alcohol_tobacco	айпиэй в банках
+alcohol_tobacco	абсент
+alcohol_tobacco	текила ольмека
+alcohol_tobacco	табак адалия для кальяна
+alcohol_tobacco	кокосовые угли для кальяна
+alcohol_tobacco	испаритель для вейпа
+alcohol_tobacco	одноразка эльф бар
+alcohol_tobacco	под-система вапорессо
+alcohol_tobacco	кубинские сигары
+alcohol_tobacco	снюс
+alcohol_tobacco	самбука
+alcohol_tobacco	кальвадос
+alcohol_tobacco	ликёр лимончелло
+alcohol_tobacco	вермут для негрони
+alcohol_tobacco	вобла к пиву
+alcohol_tobacco	взяли кег светлого на вечеринку
+alcohol_tobacco	перешёл на самокрутки, взял табак
+alcohol_tobacco	купил блок винстона
+alcohol_tobacco	сменил вейп на айкос илюма
+alcohol_tobacco	взяли ящик каберне на винодельне
+alcohol_tobacco	проставился пивом в пабе
+alcohol_tobacco	выпили по апероль-шпритцу в баре
+alcohol_tobacco	покурили кальян в лаунже
+alcohol_tobacco	попробовали хреновуху в рюмочной
+alcohol_tobacco	докупил никобустер для жижи
+alcohol_tobacco	прошлись по барам в центре
+transport_taxi	болт икс эль на всю компанию
+transport_taxi	уклон бизнес-класса
+transport_taxi	минивэн-такси до роддома
+transport_taxi	прокат электровелосипеда по городу
+transport_taxi	пересадочный билет на трамвай
+transport_taxi	студенческий проездной
+transport_taxi	годовой проездной на троллейбус
+transport_taxi	дизель-поезд до пригородной станции
+transport_taxi	ночной автобус по городу
+transport_taxi	ожидание в уклоне у подъезда
+transport_taxi	поминутный каршеринг гетманкар
+transport_taxi	велошеринг некстбайк
+transport_taxi	надбавка в такси за час пик
+transport_taxi	абонемент на городские самокаты
+transport_taxi	городской паром на другой берег
+transport_taxi	маршрутка до пригородного посёлка
+transport_taxi	транспортная карта киев смарт сити
+transport_taxi	водное такси по каналу
+transport_taxi	доплатил водителю болта за простой
+transport_taxi	взял каршеринг на вечер
+transport_taxi	сменил адрес, такси пересчитало цену
+transport_taxi	подбросил частник до микрорайона
+transport_taxi	успели на последнюю электричку
+transport_taxi	оформила льготный проездной
+transport_taxi	потеряла карту метро, взяла новую
+transport_taxi	разблокировал самокат лайм
+transport_taxi	возвращались из клуба на убере
+transport_taxi	бросил самокат вне зоны парковки
+transport_taxi	взяли велосипеды напрокат на набережной
+transport_taxi	автобус сломался, доехал на уклоне
+auto	ремень грм с роликами
+auto	наружный шрус
+auto	сайлентблоки
+auto	свечи зажигания
+auto	ступичный подшипник
+auto	лямбда-зонд
+auto	термостат на пассат
+auto	комплект сцепления
+auto	трансмиссионное масло в автомат
+auto	рулевая рейка
+auto	бескаркасные дворники
+auto	секретки на колёса
+auto	ксеноновые лампы в фары
+auto	брызговики
+auto	домкрат в багажник
+auto	редуктор для гбо
+auto	стойки стабилизатора
+auto	прокачали тормоза
+auto	заменили помпу и антифриз
+auto	заправил кондиционер в машине
+auto	вытянули вмятину на двери машины
+auto	перетянули руль кожей
+auto	затонировали задние стёкла
+auto	поставили фаркоп
+auto	сделали химчистку салона
+auto	заварили глушитель
+auto	проточили тормозные диски
+auto	отбалансировали колёса
+auto	сдал на категорию бэ
+auto	промыли инжектор
+housing	опломбировка водяного счётчика
+housing	взнос в фонд капремонта дома
+housing	депозит хозяину за два месяца
+housing	комната в коммуналке у хозяйки
+housing	койко-место в рабочем общежитии
+housing	абонплата за распределение газа
+housing	ночной тариф на электричество
+housing	магнитный ключ от подъезда
+housing	пульт от дворового шлагбаума
+housing	сбор с жильцов на дворника
+housing	услуги управляющей компании
+housing	видеонаблюдение в подъезде
+housing	долгосрочная аренда студии
+housing	аванс риелтору за просмотры квартир
+housing	сбор осбб на генератор
+housing	новая входная дверь в подъезд
+housing	охрана жилого комплекса
+housing	поверили газовый счётчик
+housing	опрессовали отопление в доме, сбор осбб
+housing	сняли гостинку на окраине
+housing	продлили договор найма квартиры
+housing	подключили свет после неуплаты
+housing	покрасили стены в парадном
+housing	вставили стекло в подъезде
+housing	меняли трос лифта, сбор осбб
+housing	травили крыс в подвале многоэтажки
+housing	осбб меняло стояк, скинулись
+housing	оформили временную регистрацию по адресу
+housing	чистили снег во дворе, сбор осбб
+housing	хозяин поднял аренду квартиры, доплатили
+home	сифон под раковину
+home	арматура для сливного бачка
+home	затирка для швов
+home	шуруповёрт макита
+home	коронка по бетону
+home	биметаллический радиатор
+home	автоматы в электрощиток
+home	чугунный казан
+home	точилка для кухонных ножей
+home	пароочиститель
+home	средство от накипи
+home	средство крот от засоров
+home	орхидея в кашпо
+home	москитная сетка на окно
+home	бра в прихожую
+home	топпер на матрас
+home	полипропиленовые трубы и муфты
+home	анкеры и дюбели
+home	отреставрировали бабушкин комод
+home	вскрыли заклинивший замок в квартире
+home	поменяли уплотнитель на окнах
+home	отциклевали паркет
+home	залили стяжку на кухне
+home	заменили тэн в бойлере
+home	повесили кондиционер в спальне
+home	травили тараканов в квартире
+home	пересадила монстеру, взяла грунт
+home	переложили плитку в ванной
+home	врезали мойку в столешницу
+home	починили компрессор в холодильнике
+telecom	ssl-сертификат для сайта
+telecom	виртуальный сервер в hetzner
+telecom	домен в зоне com
+telecom	подписка на figma
+telecom	платный тариф notion
+telecom	подписка на midjourney
+telecom	github copilot
+telecom	apple music
+telecom	платный zoom
+telecom	майкрософт офис по подписке
+telecom	красивый номер от водафона
+telecom	статический айпи от провайдера
+telecom	спутниковое тв, карта доступа
+telecom	canva про
+telecom	подписка на дизер
+telecom	резервные копии сайта в облаке
+telecom	подписка на hbo max
+telecom	adobe lightroom
+telecom	протянули оптику в квартиру
+telecom	перешёл к другому оператору с номером
+telecom	восстановил потерянную симку
+telecom	перенёс сайт на новый хостинг
+telecom	расширил хранилище в дропбоксе
+telecom	подключил гигабитный интернет
+telecom	забыл отменить пробный период диснея
+telecom	докупил минуты на звонки за границу
+telecom	завёл почту на своём домене
+telecom	взяли семейный тариф ютуба
+telecom	докупил гигабайты в роуминге
+telecom	провайдер починил обрыв кабеля
+health_pharmacy	нурофен
+health_pharmacy	омепразол
+health_pharmacy	мирамистин
+health_pharmacy	эутирокс
+health_pharmacy	мазь левомеколь
+health_pharmacy	но-шпа
+health_pharmacy	регидрон
+health_pharmacy	бандаж после операции
+health_pharmacy	компрессионные чулки от варикоза
+health_pharmacy	глюкометр и тест-полоски
+health_pharmacy	костыли
+health_pharmacy	холтер сердца
+health_pharmacy	узи щитовидки
+health_pharmacy	колоноскопия под наркозом
+health_pharmacy	мазок на флору
+health_pharmacy	капли от глаукомы
+health_pharmacy	ночная капа от бруксизма
+health_pharmacy	имплант зуба
+health_pharmacy	вырвали зуб мудрости
+health_pharmacy	проверил родинки у дерматолога
+health_pharmacy	наложили гипс
+health_pharmacy	сделал флюорографию
+health_pharmacy	прокололи курс мильгаммы
+health_pharmacy	остеопат вправил шею
+health_pharmacy	прошёл физиотерапию на колено
+health_pharmacy	сдала ттг и пролактин
+health_pharmacy	вскрыли абсцесс у хирурга
+health_pharmacy	прокапали железо в клинике
+health_pharmacy	пролечили каналы, поставили коронку
+health_pharmacy	сделала лазерную коррекцию зрения
+personal_care	биоревитализация лица
+personal_care	мезотерапия для волос
+personal_care	патчи под глаза
+personal_care	тональный крем
+personal_care	хна для бровей
+personal_care	масло для кутикулы
+personal_care	бальзам для бороды
+personal_care	пенка для умывания
+personal_care	солнцезащитный крем для лица
+personal_care	тушь мейбелин
+personal_care	хайлайтер
+personal_care	скраб с кофейной гущей для тела
+personal_care	туалетная вода диор
+personal_care	дезодорант рексона
+personal_care	помазок и пена для бритья
+personal_care	тканевые маски
+personal_care	восковые полоски
+personal_care	распив нишевого парфюма
+personal_care	нарастила ресницы
+personal_care	сделала ламинирование бровей
+personal_care	покрыла ногти гель-лаком
+personal_care	сделала шатуш в салоне
+personal_care	сделала химическую завивку
+personal_care	сходила на водорослевое обёртывание
+personal_care	уколола губы филлером
+personal_care	заплела афрокосы
+personal_care	сделала перманент губ
+personal_care	закамуфлировал седину у барбера
+personal_care	сделала японский маникюр
+personal_care	сняла наращённые ногти у мастера
+sport	складная беговая дорожка
+sport	грипсы на руль велосипеда
+sport	камера для велосипеда
+sport	аминокислоты bcaa
+sport	турник в дверной проём
+sport	гиря
+sport	блины для штанги
+sport	очки для плавания
+sport	надувной сапборд
+sport	воланы для бадминтона
+sport	магнезия для скалолазания
+sport	боксёрская капа
+sport	хоккейная клюшка
+sport	накладки на теннисную ракетку
+sport	фитнес-резинки
+sport	пояс для становой тяги
+sport	крепления для сноуборда
+sport	энергетические гели для марафона
+sport	петли trx
+sport	перебрали втулку на велосипеде
+sport	поменяли цепь и кассету на велосипеде
+sport	перетянули струны на ракетке
+sport	зарегистрировался на триатлон
+sport	отпарафинили и наточили лыжи
+sport	сходила на стретчинг
+sport	арендовали лёд для хоккейной команды
+sport	поиграли в сквош
+sport	записался на кроссфит
+sport	заплатил стартовый взнос за трейл
+sport	взяла тренера, учусь плавать кролем
+clothing	замшевые лоферы
+clothing	бежевый тренч
+clothing	ботинки челси
+clothing	чиносы
+clothing	бомбер
+clothing	кардиган из мериноса
+clothing	туфли на шпильке
+clothing	резиновые сапоги
+clothing	угги
+clothing	запонки для рубашки
+clothing	подтяжки для брюк
+clothing	бюстгальтер без косточек
+clothing	капроновые колготки
+clothing	шёлковая пижама
+clothing	водолазка
+clothing	клатч под платье
+clothing	кожаное портмоне
+clothing	браслет пандора себе
+clothing	вышиванка
+clothing	поменяли подкладку в пальто
+clothing	поставили профилактику на подошву
+clothing	растянули туфли у сапожника
+clothing	укоротили рукава пиджака
+clothing	почистили дублёнку в химчистке
+clothing	сузили джинсы в ателье
+clothing	поменяли батарейку в наручных часах
+clothing	сменили бегунок на куртке
+clothing	подкрасили замшевые ботинки в ремонте
+clothing	сшила юбку на заказ
+clothing	раскатали тесное кольцо у ювелира
+electronics	термопаста
+electronics	блок питания для компьютера
+electronics	материнская плата
+electronics	кулер на процессор
+electronics	хаб usb-c для макбука
+electronics	кабель hdmi
+electronics	стилус для айпада
+electronics	веб-камера logitech
+electronics	карта памяти sandisk
+electronics	защитное стекло на смартфон
+electronics	механическая клавиатура
+electronics	геймпад к приставке
+electronics	виниловый проигрыватель
+electronics	саундбар к телевизору
+electronics	проектор
+electronics	экшн-камера гоупро
+electronics	светофильтр на объектив
+electronics	кронштейн для монитора
+electronics	сменные амбушюры
+electronics	перепаяли разъём зарядки на телефоне
+electronics	поменяли матрицу на ноутбуке
+electronics	почистили ноутбук от пыли
+electronics	восстановили данные с жёсткого диска
+electronics	утопил телефон, чистили плату
+electronics	заправили лазерный картридж
+electronics	добавил оперативки в компьютер
+electronics	сдал старый айфон, доплатил
+electronics	поменяли стекло на эпл вотч
+electronics	мастер переустановил виндовс
+electronics	собрал игровой компьютер
+leisure	билет на оперетту
+leisure	кубики для днд
+hobby	спиннинг шимано
+hobby	воблеры и блёсны
+hobby	алмазная мозаика
+hobby	пряжа для вязания
+hobby	пазл с маяком себе
+hobby	модель танка для склейки
+leisure	боевой пропуск в фортнайт
+leisure	скины в контру
+leisure	дополнение к ведьмаку
+leisure	том манги берсерк
+hobby	струны для гитары
+leisure	абонемент в филармонию
+hobby	эпоксидная смола для хобби
+leisure	покерный набор
+hobby	монета в коллекцию
+leisure	покатались на картинге
+leisure	сыграли в пейнтбол
+leisure	сходили на иммерсивный спектакль
+leisure	прыгнул с парашютом
+leisure	полетали на воздушном шаре
+leisure	прокатились на колесе обозрения
+leisure	поиграли с друзьями в лазертаг
+leisure	сходили в дельфинарий
+hobby	слепила кружку в гончарной мастерской
+leisure	постреляли в тире
+leisure	погоняли в бильярд
+leisure	прошли зеркальный лабиринт
+leisure	проиграл в игровых автоматах
+travel	сбор визового центра за шенген
+travel	капсульный отель в токио
+travel	ночной паром до стокгольма
+travel	купе до ивано-франковска
+travel	фликсбас до праги
+travel	бронь на букинге
+travel	ручная кладь в визэйр
+travel	выбор места в самолёте
+travel	бизнес-зал в аэропорту
+travel	камера хранения на вокзале
+travel	туристический сбор в отеле
+travel	сафари в кении
+travel	гид по лувру
+travel	горящая путёвка в анталью
+travel	страховой полис для шенгена
+travel	глэмпинг в закарпатье
+travel	проездной интеррейл по европе
+travel	электронное разрешение на въезд
+travel	арендовали яхту в хорватии
+travel	исправили фамилию в авиабилете
+travel	доплатили за перевес чемодана
+travel	поднялись на эйфелеву башню
+travel	слетали лоукостером в краков
+travel	сняли шале в альпах
+travel	сдали отпечатки на визу
+travel	продлили номер в гостинице
+travel	взяли автобусный тур по замкам
+travel	сплавали на экскурсию к острову
+travel	опоздали на рейс, взяли новый
+travel	замотали чемодан в плёнку
+children	прорезыватель для зубов малышу
+children	стерилизатор для бутылочек
+children	эргорюкзак для малыша
+children	молокоотсос
+children	слюнявчики
+children	детская присыпка
+children	ходунки
+children	манеж для ребёнка
+children	стульчик для кормления
+children	беговел для малыша
+children	кукла лол
+children	деревянная железная дорога сыну
+children	сортер с фигурками
+children	мобиль на детскую кроватку
+children	костюм снежинки на утренник
+children	чешки дочке на танцы
+children	конверт на выписку из роддома
+children	горшок для малыша
+children	пенал и дневник первокласснику
+children	сводили детей в батутный центр
+children	позвали аниматора на детский праздник
+children	скинулись на выпускной в садике
+children	записали дочку на гимнастику
+children	вызвали малышу грудничкового массажиста
+children	сводили сына к детскому ортодонту
+children	отправили сына в скаутский лагерь
+children	подстригли сына в детской парикмахерской
+children	выкупили фотографии дочки из садика
+children	поменяли колесо на коляске
+children	взяли напрокат весы для новорождённого
+pets	бравекто от клещей для собаки
+pets	ошейник форесто от блох
+pets	роял канин для стерилизованных
+pets	кормовые мыши для удава
+pets	ультрафиолетовая лампа для черепахи
+pets	фильтр для аквариума
+pets	гуппи и неоны
+pets	паста для вывода шерсти коту
+pets	пелёнки для щенка
+pets	намордник
+pets	шлейка для мопса
+pets	переноска для кота
+pets	фурминатор
+pets	песок для шиншиллы
+pets	зерносмесь для волнистого попугая
+pets	щенок корги
+pets	ветпаспорт собаке
+pets	кошачья мята
+pets	автокормушка для кота
+pets	кастрировали кота
+pets	почистили псу зубы ультразвуком
+pets	подстригли когти кошке
+pets	вытащили клеща у собаки
+pets	сделали кошке узи
+pets	прокапали кота от почек
+pets	постригли шпица
+pets	отвезли собаку в зоогостиницу
+pets	нанял выгульщика для лабрадора
+pets	сделали псу рентген лапы
+pets	взяли котёнка мейн-куна в питомнике
+education	пробное зно
+education	экзамен дельф по французскому
+education	контурные карты и атлас
+education	учебник мерфи
+education	курс по эксель
+education	курсы тестировщиков
+education	буткемп по аналитике данных
+education	курсы бариста с сертификатом
+education	курсы маникюра с дипломом
+education	репетитор по сольфеджио
+education	программа мба
+education	аспирантура
+education	циркуль и транспортир для геометрии
+education	проверка курсовой на антиплагиат
+education	курсы сварщиков
+education	вступительный взнос в лицей
+education	курсы повышения квалификации
+education	летняя школа по биологии
+education	сдала на гёте-сертификат
+education	пересдал сессию платно
+education	записалась на интенсив по польскому
+education	прошёл курс по питону
+education	ликвидировал академразницу в универе
+education	заплатил за рецензию на диплом
+education	восстановился в институте
+education	участвовал в олимпиаде по математике
+education	купил конспекты у старшекурсника
+education	поступил на заочку
+education	взяла урок с носителем английского
+education	подтянули химию с репетитором
+gifts	корзина пионов жене
+gifts	коробка ферреро секретарше в благодарность
+gifts	сорокоуст в храме
+gifts	памятник на могилу деда
+gifts	искусственные цветы на кладбище
+gifts	подарочный набор виски для шефа
+gifts	подарок коллеге на тайного санту
+gifts	турникеты для военных
+gifts	маскировочная сетка для бойцов
+gifts	сбор на пикап для фронта
+gifts	сбор на операцию чужому ребёнку
+gifts	фонд вернись живым
+gifts	упаковка подарка с бантом
+gifts	гелиевые шары имениннице
+gifts	кольцо любимой на помолвку
+gifts	милостыня у церкви
+gifts	взнос на ремонт храма
+gifts	пасхальная корзинка крёстной в подарок
+gifts	заказали отпевание
+gifts	скинулись на юбилей тёще
+gifts	отправил розы жене курьером
+gifts	помогли погорельцам
+gifts	собрали передачу бойцам
+gifts	отправил денег бабушке в село
+gifts	исполнила желание из вишлиста подруги
+gifts	подарили молодожёнам сервиз
+gifts	подарил крестнице серебряную ложечку
+gifts	заказал гравировку на подарок отцу
+gifts	накрыли поминальный стол
+gifts	перевёл волонтёрам на аптечки
+finance	комиссия за свифт-перевод
+finance	комиссия чужого банкомата
+finance	овердрафт по карте
+finance	зелёная карта на авто, страховка
+finance	полис дмс
+finance	военный сбор
+finance	налог на недвижимость
+finance	земельный налог
+finance	проценты в ломбарде
+finance	микрозайм до зарплаты
+finance	аренда банковской ячейки
+finance	комиссия брокера
+finance	штраф за безбилетный проезд
+finance	штраф от налоговой
+finance	оценка квартиры для ипотеки
+finance	подоходный налог
+finance	франшиза по страховке
+finance	закрыл льготный период по кредитке
+finance	просрочил платёж, начислили пеню
+finance	подала декларацию через бухгалтера
+finance	рефинансировали ипотеку
+finance	вернула соседке долг
+finance	застраховали квартиру от затопления
+finance	продлил автогражданку на мотоцикл
+finance	закрыл рассрочку за холодильник
+finance	поменял доллары в обменнике
+finance	списали за смс-банкинг
+finance	получил письмо счастья с камеры
+finance	выкупил заложенное кольцо из ломбарда
+finance	перевыпустил банковскую карту
+dacha	агроволокно для грядок
+dacha	суперфосфат
+dacha	биогумус для рассады
+dacha	медный купорос для деревьев
+dacha	лук-севок
+dacha	семенной картофель
+dacha	саженец голубики
+dacha	туи для живой изгороди
+dacha	черенки винограда
+dacha	капельная лента для полива
+dacha	мотоблок
+dacha	леска для газонного триммера
+dacha	поликарбонат на теплицу
+dacha	садовая тачка
+dacha	садовый компостер
+dacha	дачный умывальник
+dacha	биотуалет на дачу
+dacha	рулонный газон
+dacha	сетка-рабица для участка
+dacha	отпугиватель кротов
+dacha	пробурили скважину на даче
+dacha	опрыскали виноград от милдью
+dacha	обрезали старые яблони
+dacha	выкорчевали пни на участке
+dacha	залили фундамент под дачную баню
+dacha	перекрыли крышу дачного дома
+dacha	поставили столбы под забор
+dacha	завезли перегной
+dacha	заплатили взнос в садовое товарищество
+dacha	провели свет в дачный домик
+other_misc	дубликат свидетельства о рождении
+other_misc	справка из бти
+other_misc	завещание у нотариуса
+other_misc	составление искового заявления
+other_misc	адвокат по разводу
+other_misc	экспресс-доставка документов дхл
+other_misc	посылка в польшу через мист
+other_misc	абонентский ящик на почте
+other_misc	заказное письмо с уведомлением
+other_misc	почтовые марки и конверты
+other_misc	сканирование документов
+other_misc	визитки в типографии
+other_misc	изготовление печати для фирмы
+other_misc	продвижение объявления на олх
+other_misc	бюро переводов
+other_misc	платный туалет на вокзале
+other_misc	сборная посылка с ибэй
+other_misc	обсчитали на кассе
+other_misc	развели мошенники по телефону
+other_misc	вытащили деньги в маршрутке
+other_misc	оформили доверенность на брата
+other_misc	заверила подпись у нотариуса
+other_misc	скинулись в офисе на кофемашину
+other_misc	распечатала чертежи на плоттере
+other_misc	поменяла фамилию в паспорте
+other_misc	доплатил за хранение посылки
+other_misc	потеряла конверт с наличкой
+other_misc	проиграл спор коллеге
+other_misc	отблагодарил нашедшего мои документы
+other_misc	сходила к гадалке

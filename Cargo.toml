@@ -1,0 +1,33 @@
+[package]
+name = "spendparse"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "On-device parser of spoken expenses for mobile apps: a phrase in, items with amount, currency, date, description and category out"
+repository = "https://github.com/jacko/spendparse"
+readme = "README.md"
+publish = false
+
+[lib]
+crate-type = ["rlib"]  # C libraries: cargo rustc --release --features c-api --crate-type staticlib (or cdylib)
+
+[features]
+default = ["std"]
+std = []
+c-api = []
+
+[dependencies]
+
+[[example]]
+name = "parse"
+required-features = ["std"]
+
+[[example]]
+name = "eval"
+required-features = ["std"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
