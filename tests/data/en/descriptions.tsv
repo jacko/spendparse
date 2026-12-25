@@ -525,7 +525,7 @@ alcohol_tobacco	Prosecco
 alcohol_tobacco	sake
 alcohol_tobacco	soju
 alcohol_tobacco	absinthe
-alcohol_tobacco	beer flight at a brewery
+alcohol_tobacco	a bottle of grappa
 alcohol_tobacco	JUUL pods
 alcohol_tobacco	nicotine pouches
 alcohol_tobacco	a tin of snus
@@ -720,7 +720,7 @@ health_pharmacy	an inhaler
 health_pharmacy	amoxicillin
 health_pharmacy	blood pressure monitor
 health_pharmacy	COVID tests
-health_pharmacy	hearing aid batteries
+health_pharmacy	a wrist splint
 health_pharmacy	crutches
 health_pharmacy	knee brace
 health_pharmacy	physio for my shoulder
@@ -728,7 +728,7 @@ health_pharmacy	Specsavers
 health_pharmacy	fish oil capsules
 health_pharmacy	cold sore cream
 health_pharmacy	psychiatrist
-health_pharmacy	orthotic insoles
+health_pharmacy	hearing test at the audiologist
 personal_care	balayage
 personal_care	keratin treatment
 personal_care	hair extensions
@@ -817,7 +817,7 @@ clothing	new strap for my watch
 clothing	broken zipper on my coat
 clothing	Uniqlo
 clothing	Old Navy
-clothing	cobbler
+clothing	boots resoled at the cobbler's
 clothing	service wash at the launderette
 electronics	an SSD
 electronics	motherboard
@@ -929,7 +929,7 @@ travel	safari
 travel	snorkeling trip on vacation
 travel	whale watching
 travel	ski holiday in the Alps
-travel	Inca Trail permit
+travel	guided trek to Machu Picchu
 travel	cabin on the ferry to France
 travel	Interrail pass
 travel	packing cubes
