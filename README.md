@@ -66,22 +66,30 @@ The transformer finds the amounts, dates and descriptions in a phrase. The file 
 
 ## Quality
 
-The test phrases were written separately from the training data. Some descriptions turned out to be in both, so the last row counts only the new ones. Run it yourself: `cargo run --release --example eval`.
+Measured with the metrics usual for spoken language understanding, as in [MASSIVE](https://arxiv.org/abs/2204.08582) and [MTOP](https://arxiv.org/abs/2008.09335). The range is the 95% confidence interval. Run it yourself: `cargo run --release --example eval`.
 
-| Test | Correct |
-|---|---|
-| Whole phrase: every amount, currency and date | 95.3% |
-| Whole phrase: the same, and every category | 91.3% |
-| Category of a description | 95.5% |
-| Category of a description that is not among the examples | 92.8% |
+| Metric | Result | Range | Tested on |
+|---|---|---|---|
+| Exact match: every amount, currency, date and category is right | 91.3% | 87.6–94.0 | 300 phrases |
+| Exact match without the categories | 95.3% | 92.3–97.2 | 300 phrases |
+| F1 of the amounts | 97.6 | | 369 expenses |
+| Category accuracy | 92.8% | 91.1–94.2 | 1,100 new descriptions |
+| Category accuracy, first three guesses | 96.4% | 95.1–97.3 | 1,100 new descriptions |
+| Category macro F1, 23 categories | 92.5 | | 1,100 new descriptions |
 
-The test phrases are written, not recorded. With real speech, expect recognition mistakes on top.
+"New" means the description is not among the examples in the model. In the 300 phrases the model never missed an expense, but in 10 of them it added one that was not there.
+
+What these numbers do not show:
+
+- The phrases are written, not recorded, and an AI assistant helped to write both them and the training data. Expect lower results on real speech.
+- Every phrase has an expense in it. How often the model finds one in other talk is not measured.
+- With 300 phrases, a difference of a point or two between models means nothing.
 
 ## Versions
 
 Every language has its own count: `ru-1`, `ru-2`, `en-1`. The file in `models/` is always the newest, older ones stay in the releases.
 
-| Model | Date | Whole phrases correct | What changed |
+| Model | Date | Exact match | What changed |
 |---|---|---|---|
 | `ru-1` | 2026-12-25 | 91.3% | First release |
 
@@ -107,7 +115,7 @@ Some have subcategories, such as `auto/fuel_gasoline` or `housing/rent`.
 
 - Currencies: hryvnia, US dollar and euro. If none is named, it is hryvnia.
 - It expects expenses. Income and debts come out as expenses too.
-- A side remark with a number in it is sometimes taken for one more expense.
+- A side remark, or a number that is not a price, is sometimes taken for one more expense.
 
 ## How it was trained
 
