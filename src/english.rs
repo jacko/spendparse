@@ -293,7 +293,9 @@ pub fn parse_date(w: &Words, mut ws: Vec<String>, today: Date) -> Option<Date> {
     }
     match (day, month, year) {
         (None, Some(month), _) => {
-            let y = year.unwrap_or(today.y - (month > today.m) as i32);
+            // "last December" in December is the one a year ago
+            let last = ws.windows(2).any(|p| is_prev(&p[0]) && w.month_num.get(&p[1]) == Some(today.m));
+            let y = year.unwrap_or(today.y - (month > today.m || last) as i32);
             if (y, month) == (today.y, today.m) { Some(today) } else { Date::new(y, month, 1) }
         }
         (None, None, Some(y)) => same_day(y, today.m, today.d),
