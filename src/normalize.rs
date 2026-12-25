@@ -3,6 +3,7 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
+use crate::english;
 use crate::features::{is_digit, lower};
 use crate::math::round2;
 use crate::words::Words;
@@ -22,7 +23,7 @@ pub fn currency_of(ws: &Words, word: &str) -> Option<&'static str> {
     }
 }
 
-fn all_digits(s: &str) -> bool {
+pub fn all_digits(s: &str) -> bool {
     !s.is_empty() && s.chars().all(is_digit)
 }
 
@@ -46,7 +47,15 @@ pub fn split_number(w: &str) -> (Option<f64>, String) {
         let joined: String = parts.concat();
         return (joined.parse::<f64>().ok(), suffix); // 1.500 / 1,500,000: thousands separators
     }
-    if parts.len() > 2 {
+    if let [first, middle @ .., cents] = &parts[..]
+        && !middle.is_empty()
+    {
+        // 1,250.50: the last mark is another one than those before it
+        let mut marks = num.chars().rev().filter(|c| !is_digit(*c));
+        let mark = marks.next();
+        if middle.iter().all(|p| p.chars().count() == 3) && marks.all(|c| Some(c) != mark) {
+            return (alloc::format!("{first}{}.{cents}", middle.concat()).parse::<f64>().ok(), suffix);
+        }
         return (None, String::from(w));
     }
     (dotted.parse::<f64>().ok(), suffix)
@@ -55,6 +64,9 @@ pub fn split_number(w: &str) -> (Option<f64>, String) {
 /// Amount of an AMOUNT span, or None.
 /// With cents the span holds the currency too: «9 долларов 99 центов».
 pub fn parse_amount(ws: &Words, tokens: &[&str]) -> Option<f64> {
+    if ws.english {
+        return english::parse_amount(ws, &tokens.iter().map(|t| lower(t)).collect::<Vec<_>>());
+    }
     if let Some(i) = tokens.iter().position(|t| ws.cents.has(&lower(t))) {
         let k = tokens[..i].iter().rposition(|t| currency_of(ws, t).is_some()).map_or(0, |j| j + 1);
         let whole = parse_amount(ws, &tokens[..k]).unwrap_or(0.0);
@@ -202,12 +214,12 @@ impl Date {
     }
 }
 
-fn prev_month(y: i32, m: u32) -> (i32, u32) {
+pub fn prev_month(y: i32, m: u32) -> (i32, u32) {
     if m == 1 { (y - 1, 12) } else { (y, m - 1) }
 }
 
 /// Day d of the month, or its last day.
-fn same_day(y: i32, m: u32, d: u32) -> Option<Date> {
+pub fn same_day(y: i32, m: u32, d: u32) -> Option<Date> {
     Date::new(y, m, d.min(days_in_month(y, m)))
 }
 
@@ -254,11 +266,14 @@ fn said_year(words: &Words, ws: &[String], this_year: i32) -> Option<(i32, usize
 }
 
 /// The most days, weeks, months or years a number before «назад» can mean.
-const MAX_AGO: f64 = 40_000.0;
+pub const MAX_AGO: f64 = 40_000.0;
 
 /// Date of a DATE span relative to today, or None (the caller falls back to today).
 pub fn parse_date(words: &Words, tokens: &[&str], today: Date) -> Option<Date> {
     let mut ws: Vec<String> = tokens.iter().map(|t| lower(t)).collect();
+    if words.english {
+        return english::parse_date(words, ws, today);
+    }
     if let Some(back) = ws.iter().filter_map(|w| words.days_back.get(w)).max() {
         return Some(today.add_days(-(back as i64)));
     }

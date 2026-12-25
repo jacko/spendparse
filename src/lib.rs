@@ -27,6 +27,7 @@ extern crate alloc;
 
 pub mod assemble;
 pub mod categories;
+mod english;
 pub mod examples;
 pub mod features;
 #[cfg(feature = "c-api")]
@@ -121,7 +122,7 @@ impl Parser {
     pub fn load(model: &[u8]) -> Result<Parser, Error> {
         let mut r = Reader { b: model, p: 0 };
         let model = Model::read(&mut r)?;
-        let examples = Examples::read(&mut r, model.config.vec, &model.words.labels)?;
+        let examples = Examples::read(&mut r, model.config.vec, &model.words.labels, &model.words.same)?;
         if r.p != r.b.len() {
             return Err(Error::Format("something after the end of the model"));
         }

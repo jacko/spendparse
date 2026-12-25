@@ -5,6 +5,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use crate::Error;
+use crate::examples::Same;
 use crate::model::Reader;
 
 /// A sorted word set.
@@ -38,6 +39,8 @@ pub struct Words {
     /// Category labels; a label id is its position (also in the examples).
     pub labels: Vec<String>,
     pub hash_space: u32,
+    /// Whether amounts and dates are read the English way, not the Russian one.
+    pub english: bool,
     pub stem_len: usize,
     pub spaces: Vec<char>,
     pub apostrophes: Vec<char>,
@@ -77,6 +80,14 @@ pub struct Words {
     pub prev_prefixes: Set,
     pub tens: Set,
     pub today: Set,
+    // only in English
+    pub article: Set,
+    pub oh: Set,
+    pub hundred: Set,
+    pub night: Set,
+    pub day_ends: Set,
+    /// When two descriptions name the same thing.
+    pub same: Same,
     // spoken category names
     /// By three: a name in the nominative, the accusative and the genitive. Empty in older model files.
     pub names: Vec<String>,
@@ -187,6 +198,11 @@ impl Words {
             labels: l.ordered("labels")?,
             hash_space: consts.get("hash_space").ok_or(Error::Format("no hash_space"))?,
             stem_len: consts.get("stem_len").ok_or(Error::Format("no stem_len"))? as usize,
+            english: match consts.get("grammar") {
+                None => false,
+                Some(1) => true,
+                Some(_) => return Err(Error::Format("unknown grammar")),
+            },
             spaces: l.chars("spaces")?,
             apostrophes: l.chars("apostrophes")?,
             number_words: l.set("number_words")?,
@@ -226,6 +242,15 @@ impl Words {
             prev_prefixes: l.set("prev_prefixes")?,
             tens: l.set("tens")?,
             today: l.set("today")?,
+            article: l.set("article").unwrap_or_default(),
+            oh: l.set("oh").unwrap_or_default(),
+            hundred: l.set("hundred").unwrap_or_default(),
+            night: l.set("night").unwrap_or_default(),
+            day_ends: l.set("day_ends").unwrap_or_default(),
+            same: match (l.ordered("links"), l.ordered("verbs"), l.ordered("endings"), l.ordered("alike")) {
+                (Ok(links), Ok(verbs), Ok(endings), Ok(alike)) => Same::new(links, verbs, endings, alike),
+                _ => Same::russian(),
+            },
             names: l.ordered("names").unwrap_or_default(),
             name_forms: l.map("name_forms")?,
             name_stems: l.multi("name_stems")?,

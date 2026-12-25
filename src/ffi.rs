@@ -75,7 +75,7 @@ pub unsafe extern "C" fn spendparse_add_example(p: *mut Parser, phrase: *const c
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn spendparse_same_words(a: *const c_char, b: *const c_char) -> i32 {
     match (unsafe { text(a) }, unsafe { text(b) }) {
-        (Some(a), Some(b)) => crate::examples::same_words(a, b) as i32,
+        (Some(a), Some(b)) => crate::examples::Same::russian().words(a, b) as i32,
         _ => 0,
     }
 }

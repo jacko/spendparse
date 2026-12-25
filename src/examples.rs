@@ -44,90 +44,103 @@ fn likeness(common: usize, a: usize, b: usize) -> f32 {
     2.0 * common as f32 / (a + b).max(1) as f32
 }
 
-/// Words that say nothing about the category: «сделал причёску» is «причёска», «сходил к врачу» is «врач».
-const LINKS: [&str; 25] = [
-    "а", "в", "во", "для", "до", "еще", "за", "и", "из", "к", "ко", "мне", "на", "нам", "о", "от", "по", "про", "с",
-    "себ", "со", "там", "тут", "у", "же",
-];
-const VERBS: [&str; 25] = [
-    "брал",
-    "был",
-    "взял",
-    "делал",
-    "ездил",
-    "заехал",
-    "заказал",
-    "заплатил",
-    "заскочил",
-    "зашел",
-    "зашл",
-    "купил",
-    "оплат",
-    "оплатил",
-    "покупал",
-    "покупк",
-    "потратил",
-    "пошел",
-    "пошл",
-    "приобрел",
-    "сбегал",
-    "сделал",
-    "сходил",
-    "съездил",
-    "ходил",
-];
+/// The rules by which two descriptions name the same thing in one language.
+#[derive(Clone)]
+pub struct Same {
+    /// Words that say nothing about the category: «сделал причёску» is «причёска», «сходил к врачу» is «врач».
+    links: Vec<String>,
+    verbs: Vec<String>,
+    /// The first of these that leaves three letters is cut. Empty: the Russian endings.
+    endings: Vec<String>,
+    /// Groups of letters that sound alike.
+    alike: Vec<String>,
+}
 
-/// A word without its ending: «ресница», «ресницы» and «ресниц» are one, so are «подстригся» and «подстриг».
-fn stem(word: &str) -> &str {
+fn cut_russian(word: &str) -> &str {
     let cut = |w: &str, n: usize| w.chars().count() >= n;
     let w = word.strip_suffix("ся").or(word.strip_suffix("сь")).filter(|w| cut(w, 4)).unwrap_or(word);
     let s = w.trim_end_matches(|c| "аеиоуыэюяйь".contains(c));
     if cut(s, 3) { s } else { w }
 }
 
-/// The words of a description without endings, sorted: (all but the links, those without the common verbs too).
-fn keys(text: &str) -> (String, String) {
-    let text = full_lower(text).replace('ё', "е");
-    let mut words: Vec<&str> =
-        text.split(|c: char| !is_alnum(c)).filter(|w| !w.is_empty()).map(stem).filter(|w| !LINKS.contains(w)).collect();
-    words.sort_unstable();
-    let all = words.join(" ");
-    words.retain(|w| !VERBS.contains(w));
-    (all, words.join(" "))
-}
-
-/// Whether two names are the same words in any form: «работа» and «Работы».
-pub fn same_words(a: &str, b: &str) -> bool {
-    let (x, y) = (keys(a).0, keys(b).0);
-    if x.is_empty() { full_lower(a.trim()) == full_lower(b.trim()) } else { x == y }
-}
-
-/// Whether the speech recognition could hear one for the other: every word is the same or differs in one letter, which
-/// is lost, added or sounds alike («касметолог», «стришка», «рестница»). Short words must be the same.
-fn sounds_like(a: &str, b: &str) -> bool {
-    const ALIKE: [&str; 11] = ["аеиоуыэюяй", "бп", "вф", "гк", "дт", "жш", "зс", "шщ", "чщ", "цс", "тц"];
-    fn word(a: &str, b: &str) -> bool {
-        if a == b {
-            return true;
-        }
-        let (la, lb) = (a.chars().count(), b.chars().count());
-        if la.min(lb) < 6 || la.abs_diff(lb) > 1 {
-            return false;
-        }
-        let (a, b): (Vec<char>, Vec<char>) = (a.chars().collect(), b.chars().collect());
-        let i = a.iter().zip(&b).take_while(|(x, y)| x == y).count();
-        if a.len() == b.len() {
-            return a[i + 1..] == b[i + 1..] && ALIKE.iter().any(|s| s.contains(a[i]) && s.contains(b[i]));
-        }
-        let (long, short) = if a.len() > b.len() { (a, b) } else { (b, a) };
-        long[i + 1..] == short[i..]
+/// Whether the words are the same or differ in one letter, which is lost, added or sounds alike.
+fn word_sounds_like(alike: &[String], a: &str, b: &str) -> bool {
+    if a == b {
+        return true;
     }
-    let (mut x, mut y) = (a.split(' '), b.split(' '));
-    loop {
-        match (x.next(), y.next()) {
-            (None, None) => return true,
-            (Some(a), Some(b)) if word(a, b) => (),
-            _ => return false,
+    let (la, lb) = (a.chars().count(), b.chars().count());
+    if la.min(lb) < 6 || la.abs_diff(lb) > 1 {
+        return false;
+    }
+    let (a, b): (Vec<char>, Vec<char>) = (a.chars().collect(), b.chars().collect());
+    let i = a.iter().zip(&b).take_while(|(x, y)| x == y).count();
+    if a.len() == b.len() {
+        return a[i + 1..] == b[i + 1..] && alike.iter().any(|s| s.contains(a[i]) && s.contains(b[i]));
+    }
+    let (long, short) = if a.len() > b.len() { (a, b) } else { (b, a) };
+    long[i + 1..] == short[i..]
+}
+
+impl Same {
+    pub fn new(links: Vec<String>, verbs: Vec<String>, endings: Vec<String>, alike: Vec<String>) -> Same {
+        let mut s = Same { links, verbs, endings, alike };
+        s.links = s.links.iter().map(|w| String::from(s.stem(w))).collect();
+        s.verbs = s.verbs.iter().map(|w| String::from(s.stem(w))).collect();
+        s
+    }
+
+    /// For the models whose file does not bring these lists.
+    pub fn russian() -> Same {
+        const LINKS: &str = "а в во для до еще за и из к ко мне на нам о от по про с себ со там тут у же";
+        const VERBS: &str = "брал был взял делал ездил заехал заказал заплатил заскочил зашел зашл купил оплат оплатил покупал покупк потратил пошел пошл приобрел сбегал сделал сходил съездил ходил";
+        const ALIKE: &str = "аеиоуыэюяй бп вф гк дт жш зс шщ чщ цс тц";
+        let list = |s: &str| s.split(' ').map(String::from).collect();
+        Same::new(list(LINKS), list(VERBS), Vec::new(), list(ALIKE))
+    }
+
+    /// A word without its ending: «ресница», «ресницы» and «ресниц» are one, so are «подстригся» and «подстриг».
+    fn stem<'a>(&self, word: &'a str) -> &'a str {
+        if self.endings.is_empty() {
+            return cut_russian(word);
+        }
+        if word.ends_with("ss") {
+            return word; // «dress»
+        }
+        let cut = |e: &String| word.strip_suffix(e.as_str()).filter(|s| s.chars().count() >= 3);
+        self.endings.iter().find_map(cut).unwrap_or(word)
+    }
+
+    /// The words of a description without endings, sorted: (all but the links, those without the common verbs too).
+    fn keys(&self, text: &str) -> (String, String) {
+        let text = full_lower(text).replace('ё', "е");
+        let mut words: Vec<&str> = text
+            .split(|c: char| !is_alnum(c))
+            .filter(|w| !w.is_empty())
+            .map(|w| self.stem(w))
+            .filter(|w| !self.links.iter().any(|l| l == w))
+            .collect();
+        words.sort_unstable();
+        let all = words.join(" ");
+        words.retain(|w| !self.verbs.iter().any(|v| v == w));
+        (all, words.join(" "))
+    }
+
+    /// Whether two names are the same words in any form: «работа» and «Работы».
+    pub fn words(&self, a: &str, b: &str) -> bool {
+        let (x, y) = (self.keys(a).0, self.keys(b).0);
+        if x.is_empty() { full_lower(a.trim()) == full_lower(b.trim()) } else { x == y }
+    }
+
+    /// Whether the speech recognition could hear one for the other: «касметолог», «стришка», «рестница». Short words must
+    /// be the same.
+    fn sounds_like(&self, a: &str, b: &str) -> bool {
+        let (mut x, mut y) = (a.split(' '), b.split(' '));
+        loop {
+            match (x.next(), y.next()) {
+                (None, None) => return true,
+                (Some(a), Some(b)) if word_sounds_like(&self.alike, a, b) => (),
+                _ => return false,
+            }
         }
     }
 }
@@ -193,15 +206,17 @@ pub struct Examples {
     /// The examples that hold each piece, and how many pieces each example has.
     holders: Holders,
     n_pieces: Vec<u32>,
+    same: Same,
     keys: Vec<(String, String)>,
     /// How many entries came with the model file; those after them are the user's own.
     shipped: usize,
 }
 
 impl Examples {
-    pub fn empty(dim: usize, labels: &[String]) -> Examples {
+    pub fn empty(dim: usize, labels: &[String], same: &Same) -> Examples {
         Examples {
             dim,
+            same: same.clone(),
             labels: labels.to_vec(),
             entry_label: Vec::new(),
             texts: Vec::new(),
@@ -215,12 +230,12 @@ impl Examples {
         }
     }
 
-    pub(crate) fn read(r: &mut Reader, dim: usize, labels: &[String]) -> Result<Examples, Error> {
+    pub(crate) fn read(r: &mut Reader, dim: usize, labels: &[String], same: &Same) -> Result<Examples, Error> {
         if r.take(4)? != b"EXMP" {
             return Err(Error::Format("the model file has no examples"));
         }
         let n = r.u32()? as usize;
-        let mut e = Examples { shipped: n, ..Examples::empty(dim, labels) };
+        let mut e = Examples { shipped: n, ..Examples::empty(dim, labels, same) };
         (e.entry_label, e.texts, e.n_pieces, e.keys) = (r.room(n), r.room(n), r.room(n), r.room(n));
         for _ in 0..n {
             let label = r.u16()?;
@@ -230,7 +245,7 @@ impl Examples {
             let len = r.u16()? as usize;
             let text = r.str(len)?;
             e.add_pieces(&text);
-            e.keys.push(keys(&text));
+            e.keys.push(e.same.keys(&text));
             e.texts.push(text);
             e.entry_label.push(label);
         }
@@ -262,7 +277,7 @@ impl Examples {
         self.texts.push(String::from(text));
         self.own_vecs.extend_from_slice(vec);
         self.add_pieces(text);
-        self.keys.push(keys(text));
+        self.keys.push(self.same.keys(text));
     }
 
     fn add_pieces(&mut self, text: &str) {
@@ -276,9 +291,9 @@ impl Examples {
 
     /// The examples that name the same thing as the text: the very text, else the same words in any form, else those
     /// without the common verbs, else those that sound like them.
-    fn same(&self, text: &str, among: impl Iterator<Item = usize> + Clone) -> Vec<usize> {
+    fn same_thing(&self, text: &str, among: impl Iterator<Item = usize> + Clone) -> Vec<usize> {
         let lower = full_lower(text.trim());
-        let (all, content) = keys(text);
+        let (all, content) = self.same.keys(text);
         let pick = |f: &dyn Fn(usize) -> bool| among.clone().filter(|&i| f(i)).collect::<Vec<usize>>();
         let mut found = pick(&|i| lower_eq(self.texts[i].trim(), &lower));
         if found.is_empty() && !all.is_empty() {
@@ -287,7 +302,7 @@ impl Examples {
         if found.is_empty() && !content.is_empty() {
             found = pick(&|i| self.keys[i].1 == content);
             if found.is_empty() {
-                found = pick(&|i| sounds_like(&self.keys[i].1, &content));
+                found = pick(&|i| self.same.sounds_like(&self.keys[i].1, &content));
             }
         }
         found
@@ -295,7 +310,7 @@ impl Examples {
 
     /// The label the user last gave to this description, in any form of its words.
     pub fn own_label(&self, text: &str) -> Option<usize> {
-        self.same(text, self.shipped..self.len()).last().map(|&i| self.entry_label[i] as usize)
+        self.same_thing(text, self.shipped..self.len()).last().map(|&i| self.entry_label[i] as usize)
     }
 
     /// A category of the user's own whose name the description starts with («хобби краски»): its label and the other words.
@@ -308,7 +323,7 @@ impl Examples {
             let last = name.split_whitespace().count().checked_sub(1)?;
             let word = text.split_whitespace().nth(last)?;
             let end = word.as_ptr() as usize - text.as_ptr() as usize + word.len();
-            same_words(&text[..end], name).then(|| (label, &text[end..]))
+            self.same.words(&text[..end], name).then(|| (label, &text[end..]))
         })
     }
 
@@ -356,8 +371,11 @@ impl Examples {
         }
         // An example that names the same thing shares a piece with the text: the start of a word or, if the first
         // letters were misheard, a later part of it (such words have six letters or more).
-        let mut voters =
-            if p.is_empty() { self.same(text, 0..n) } else { self.same(text, (0..n).filter(|&i| common[i] > 0)) };
+        let mut voters = if p.is_empty() {
+            self.same_thing(text, 0..n)
+        } else {
+            self.same_thing(text, (0..n).filter(|&i| common[i] > 0))
+        };
         if voters.is_empty() {
             voters = (0..n).collect();
         }
@@ -405,7 +423,7 @@ mod tests {
     #[test]
     fn own_label_is_the_last_correction() {
         let labels = [String::from("a"), String::from("b")];
-        let mut ix = Examples::empty(1, &labels);
+        let mut ix = Examples::empty(1, &labels, &Same::russian());
         ix.push(0, "билеты", &[1.0]);
         ix.shipped = 1;
         assert_eq!(ix.own_label("билеты"), None); // a shipped example is not the user's word
@@ -420,7 +438,7 @@ mod tests {
     #[test]
     fn own_category_starts_the_description() {
         let labels = [String::from("a"), String::from("Дом и сад"), String::from("a/работа")];
-        let mut ix = Examples::empty(1, &labels);
+        let mut ix = Examples::empty(1, &labels, &Same::russian());
         for (label, text) in [(1, "Дом и сад"), (2, "работа"), (0, "a b")] {
             ix.push(label, text, &[1.0]);
         }
@@ -432,6 +450,7 @@ mod tests {
 
     #[test]
     fn forms_and_misheard_words_are_the_same() {
+        let ru = Same::russian();
         for (a, b) in [
             ("Ресница", "ресницы"),
             ("подстриглась", "Подстригся"),
@@ -439,12 +458,12 @@ mod tests {
             ("сделал причёску", "прическа"),
             ("была у врача", "врач"),
         ] {
-            assert!(sounds_like(&keys(a).1, &keys(b).1), "{a} {b}");
+            assert!(ru.sounds_like(&ru.keys(a).1, &ru.keys(b).1), "{a} {b}");
         }
         for (a, b) in
             [("рестницы", "ресницы"), ("касметолог", "косметолог"), ("стришка", "стрижка"), ("постригся", "подстригся")]
         {
-            assert!(sounds_like(&keys(a).1, &keys(b).1), "{a} {b}");
+            assert!(ru.sounds_like(&ru.keys(a).1, &ru.keys(b).1), "{a} {b}");
         }
         for (a, b) in [
             ("лестница", "ресница"),
@@ -453,12 +472,12 @@ mod tests {
             ("кот", "кит"),
             ("пиво", "пиво с рыбой"),
         ] {
-            assert!(!sounds_like(&keys(a).1, &keys(b).1), "{a} {b}");
+            assert!(!ru.sounds_like(&ru.keys(a).1, &ru.keys(b).1), "{a} {b}");
         }
-        assert_eq!(keys("купил").1, "");
+        assert_eq!(ru.keys("купил").1, "");
         for (a, b) in [("работа", "Работы"), ("парковка и гараж", "гараж и парковка"), ("налог", "налоги"), ("У", "у")]
         {
-            assert!(same_words(a, b), "{a} {b}");
+            assert!(ru.words(a, b), "{a} {b}");
         }
         for (a, b) in [
             ("гараж", "гараж и парковка"),
@@ -467,13 +486,31 @@ mod tests {
             ("у", "и"),
             ("рестницы", "ресницы"),
         ] {
-            assert!(!same_words(a, b), "{a} {b}");
+            assert!(!ru.words(a, b), "{a} {b}");
         }
     }
 
     #[test]
+    fn english_forms_are_the_same() {
+        let list = |s: &str| s.split(' ').map(String::from).collect::<Vec<_>>();
+        let en = Same::new(list("a the my this"), list("got bought"), list("ies ie es s y e"), list("aeiouy sz"));
+        for (a, b) in [
+            ("Groceries", "grocery"),
+            ("movie", "movies"),
+            ("two boxes", "two box"),
+            ("dress", "the dress"),
+            ("this", "a"),
+        ] {
+            assert_eq!(en.keys(a).0, en.keys(b).0, "{a} {b}");
+        }
+        assert_eq!(en.keys("got my nails").1, en.keys("nail").1);
+        assert!(en.sounds_like(&en.keys("dentest").1, &en.keys("dentist").1));
+        assert!(!en.words("gas", "gate"));
+    }
+
+    #[test]
     fn letters_decide_between_equal_vectors() {
-        let mut ix = Examples::empty(1, &[String::from("health"), String::from("care")]);
+        let mut ix = Examples::empty(1, &[String::from("health"), String::from("care")], &Same::russian());
         for (label, text) in [
             (0, "стоматолог"),
             (0, "терапевт"),
@@ -490,6 +527,7 @@ mod tests {
 
     #[test]
     fn the_same_thing_shares_a_piece() {
+        let ru = Same::russian();
         for (a, b) in [
             ("У", "у"),
             ("ТВ", "тв"),
@@ -500,7 +538,7 @@ mod tests {
             ("атопление", "отопление"),
             ("билеты кино", "кина билет"),
         ] {
-            assert!(same_words(a, b) || sounds_like(&keys(a).1, &keys(b).1), "{a} {b}");
+            assert!(ru.words(a, b) || ru.sounds_like(&ru.keys(a).1, &ru.keys(b).1), "{a} {b}");
             assert!(pieces(a).iter().any(|p| pieces(b).contains(p)), "{a} {b}");
         }
     }

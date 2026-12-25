@@ -3,7 +3,6 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use crate::examples::same_words;
 use crate::words::Words;
 
 /// Full Unicode lowercase.
@@ -83,7 +82,7 @@ pub fn nominative<'a>(w: &'a Words, spoken: &str) -> Option<&'a str> {
     names()
         .find(|n| n[0] == name)
         .or_else(|| names().find(|n| n.contains(&name)))
-        .or_else(|| names().find(|n| same_words(&n[0], &name)))
+        .or_else(|| names().find(|n| w.same.words(&n[0], &name)))
         .map(|n| n[0].as_str())
 }
 
