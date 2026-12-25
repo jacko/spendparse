@@ -1,5 +1,5 @@
-// spendparse in a worker, so that the page never waits for it.
-// In: {text, today}. Out: {progress} while the model loads, {version, bytes}, then {text, items, ms} for every phrase.
+// spendparse in a worker, so that the page never waits for it. The language is in the address: parser.js?en
+// In: {text, today}. Out: {progress, size} while the model loads, {version, bytes}, then {text, items, ms} for every phrase.
 let lib, parser;
 
 const memory = () => new Uint8Array(lib.memory.buffer);
@@ -38,18 +38,20 @@ async function get(url) {
 }
 
 async function load() {
-  const { ru } = await (await get("../models/models.json")).json();
+  const lang = location.search.slice(1);
+  const file = (await (await get("../models/models.json")).json())[lang];
+  if (!file) throw new Error(`no model for "${lang}"`);
   const wasm = await (await get("spendparse.wasm")).arrayBuffer();
   lib = (await WebAssembly.instantiate(wasm)).instance.exports;
-  if (lib.spendparse_format() !== ru.format) throw new Error("the model needs another version of the library");
+  if (lib.spendparse_format() !== file.format) throw new Error("the model needs another version of the library");
 
-  const model = new Uint8Array(ru.size);
-  const reader = (await get("../models/ru.model")).body.getReader();
+  const model = new Uint8Array(file.size);
+  const reader = (await get(`../models/${lang}.model`)).body.getReader();
   let size = 0;
   for (let part = await reader.read(); !part.done; part = await reader.read()) {
     model.set(part.value, size);
     size += part.value.length;
-    postMessage({ progress: size / ru.size });
+    postMessage({ progress: size / file.size, size: file.size });
   }
   const at = put(model.subarray(0, size));
   parser = lib.spendparse_new(at, size);

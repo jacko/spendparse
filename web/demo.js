@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const phrase = $("phrase"), state = $("state");
+const phrase = $("phrase"), state = $("state"), language = $("language");
 
 // label: name, colour in the light and in the dark theme
 const CATEGORIES = {
@@ -24,18 +24,30 @@ const CATEGORIES = {
   education: ["Education", "#414E85", "#5F6EA7"],
   gifts: ["Gifts and donations", "#EE7FAC", "#E97BA8"],
   finance: ["Finance", "#D02A56", "#DA365E"],
-  dacha: ["Dacha (summer house)", "#626524", "#737736"],
+  dacha: ["Garden and cottage", "#626524", "#737736"],
   other_misc: ["Other", "#B4B7BD", "#62666E"],
 };
 
-const EXAMPLES = [
-  ["вчера кофе 85 и такси 250", "Yesterday coffee 85 and a taxi 250"],
-  ["в пятницу ужинали в ресторане на 1400", "On Friday we had dinner at a restaurant for 1400"],
-  ["абонемент в зал полторы тысячи", "Gym membership, one and a half thousand"],
-  ["наушники 45 долларов и чехол 300", "Headphones 45 dollars and a case 300"],
-  ["корм коту 400 и ветеринар 900", "Cat food 400 and the vet 900"],
-  ["1 января 2025 года куртка 3500", "On 1 January 2025 a jacket for 3500"],
-];
+// phrase, translation
+const EXAMPLES = {
+  en: [
+    ["Yesterday coffee $4.50 and a taxi 18"],
+    ["Dinner with friends on Friday, 64 dollars"],
+    ["Paid the plumber 150 pounds last Monday"],
+    ["Headphones for 60 euros and a phone case 15"],
+    ["So I got the car washed, that was 12, and then lunch for 9.50, don't ask"],
+    ["Cat food 22 and the vet 90"],
+    ["January 1st 2025, a winter jacket for $120"],
+  ],
+  ru: [
+    ["вчера кофе 85 и такси 250", "Yesterday coffee 85 and a taxi 250"],
+    ["в пятницу ужинали в ресторане на 1400", "On Friday we had dinner at a restaurant for 1400"],
+    ["абонемент в зал полторы тысячи", "Gym membership, one and a half thousand"],
+    ["наушники 45 долларов и чехол 300", "Headphones 45 dollars and a case 300"],
+    ["корм коту 400 и ветеринар 900", "Cat food 400 and the vet 900"],
+    ["1 января 2025 года куртка 3500", "On 1 January 2025 a jacket for 3500"],
+  ],
+};
 
 const make = (tag, text = "", className = "") => Object.assign(document.createElement(tag), { textContent: text, className });
 
@@ -69,7 +81,7 @@ function row(item) {
   icon.firstChild.setAttribute("href", `icons.svg#${CATEGORIES[top(item.category)] ? top(item.category) : "other_misc"}`);
   const about = make("div");
   const title = item.desc ?? item.spoken ?? (item.category ? name(item.category) : "No description");
-  about.append(Object.assign(make("span", title), { lang: item.desc || item.spoken ? "ru" : "en" }));
+  about.append(Object.assign(make("span", title), { lang: item.desc || item.spoken ? language.value : "en" }));
   about.append(make("small", `${item.category ? name(item.category) : "No category"} · ${when(item.date)}`));
   if (item.category && item.confidence !== null && item.confidence < 0.75) {
     const others = item.top3.filter((label) => top(label) !== top(item.category)).map(name);
@@ -114,8 +126,7 @@ isDark.addEventListener("change", () => show(shown));
 
 // The parser: one phrase at a time, and after it only the latest one
 
-const parser = new Worker("parser.js");
-let isBusy = true, waiting = null, model = "";
+let parser, isBusy, waiting, model;
 
 function parse(text) {
   if (isBusy) return void (waiting = text);
@@ -123,10 +134,9 @@ function parse(text) {
   parser.postMessage({ text, today: day(new Date()) });
 }
 
-parser.onerror = () => (state.textContent = "This browser cannot run the model.");
-parser.onmessage = ({ data }) => {
+function answer({ data }) {
   if (data.error) return void (state.textContent = `The model did not load: ${data.error}. Reload the page to try again.`);
-  if (data.progress) return void (state.textContent = `Loading the model: ${Math.round(data.progress * 100)}% of 24 MB`);
+  if (data.progress) return void (state.textContent = `Loading the model: ${Math.round(data.progress * 100)}% of ${Math.round(data.size / 1e6)} MB`);
   if (data.version) model = `Model ${data.version}`;
   if (data.items) {
     show(data.items);
@@ -138,7 +148,7 @@ parser.onmessage = ({ data }) => {
     waiting = null;
     parse(text);
   }
-};
+}
 
 /** The field is as tall as its text. */
 function fit() {
@@ -156,14 +166,32 @@ function write(text, translation = "") {
 
 phrase.addEventListener("input", () => write(phrase.value));
 addEventListener("resize", fit);
-for (const [text, translation] of EXAMPLES) {
-  const button = Object.assign(make("button", text), { type: "button", lang: "ru", title: translation });
-  button.addEventListener("click", () => {
-    write(text, translation);
-    phrase.scrollIntoView({ block: "nearest" });
-  });
-  document.querySelector(".examples").append(button);
+
+/** Another language is another model: a new worker with it, and the memory of the old one is free. */
+function choose(lang) {
+  language.value = lang;
+  phrase.lang = lang;
+  parser?.terminate();
+  parser = new Worker(`parser.js?${lang}`);
+  parser.onerror = () => (state.textContent = "This browser cannot run the model.");
+  parser.onmessage = answer;
+  isBusy = true;
+  waiting = null;
+  state.textContent = "Loading the model…";
+  document.querySelector(".examples").replaceChildren(...EXAMPLES[lang].map(([text, translation = ""]) => {
+    const button = Object.assign(make("button", text), { type: "button", lang, title: translation });
+    button.addEventListener("click", () => {
+      write(text, translation);
+      phrase.scrollIntoView({ block: "nearest" });
+    });
+    return button;
+  }));
+  show([]);
+  write(...EXAMPLES[lang][0]);
 }
 
-show([]);
-write(...EXAMPLES[0]);
+language.addEventListener("change", () => {
+  history.replaceState(null, "", language.value === "en" ? location.pathname : `?lang=${language.value}`);
+  choose(language.value);
+});
+choose(new URLSearchParams(location.search).get("lang") === "ru" ? "ru" : "en");
