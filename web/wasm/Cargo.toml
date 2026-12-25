@@ -1,0 +1,20 @@
+[package]
+name = "spendparse-web"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+# spendparse for the demo page: its C API and memory for JavaScript. Built by ../build.sh.
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+spendparse = { path = "../..", features = ["c-api"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

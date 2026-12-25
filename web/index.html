@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spendparse: spoken expenses to data</title>
+<meta name="description" content="A small model that turns a spoken Russian expense into amount, currency, date and category. It runs in this page.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="demo.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<header>
+  <h1>spendparse</h1>
+  <a href="https://github.com/jacko/spendparse">Code on GitHub</a>
+</header>
+<main>
+  <p class="lead">Type what you spent, in Russian. The model runs in this page, so your words are not sent anywhere.</p>
+
+  <div class="phrase">
+    <textarea id="phrase" lang="ru" rows="1" maxlength="500" spellcheck="false" aria-label="What you spent, in Russian" aria-describedby="translation"></textarea>
+    <p id="translation"></p>
+  </div>
+
+  <section class="answer" aria-label="Answer of the model">
+    <div id="expenses" aria-live="polite"></div>
+    <details>
+      <summary>JSON</summary>
+      <pre id="json"></pre>
+    </details>
+    <p id="state" role="status">Loading the model…</p>
+  </section>
+
+  <h2>Examples</h2>
+  <div class="examples"></div>
+</main>
+<footer>
+  <p>The model is one 24 MB file. The same library runs offline inside a mobile app. <a href="https://github.com/jacko/spendparse#quality">How accurate is it?</a></p>
+  <p>Icons: <a href="https://phosphoricons.com">Phosphor</a>.</p>
+</footer>
+</body>
+</html>

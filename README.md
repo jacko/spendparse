@@ -21,6 +21,10 @@ The input is text. For speech, put a recognizer in front of it, for example [tin
 
 ## Try it
 
+In the browser: **[jacko.github.io/spendparse/web](https://jacko.github.io/spendparse/web/)**. The model runs in the page, your phrases stay there. (The code is in [`web/`](web), `web/build.sh` builds it.)
+
+In the terminal:
+
 ```bash
 cargo run --release --example parse -- models/ru.model "вчера кофе 85 и такси 250"
 ```
