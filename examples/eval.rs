@@ -1,6 +1,7 @@
 //! Quality of the model on tests/data, in the metrics usual for spoken language understanding.
 //!
-//!     cargo run --release --example eval
+//!     cargo run --release --example eval          # Russian
+//!     cargo run --release --example eval -- en    # English
 
 use std::collections::{BTreeMap, HashSet};
 
@@ -53,10 +54,12 @@ fn same_money_and_date(want: &[&str], got: &Item) -> bool {
 }
 
 fn main() {
-    let p = Parser::load(&read("models/ru.model")).unwrap();
+    let language = std::env::args().nth(1).unwrap_or("ru".into());
+    let data = |file: &str| rows(&format!("tests/data/{language}/{file}"));
+    let p = Parser::load(&read(&format!("models/{language}.model"))).unwrap();
     let today = Date::parse("2026-12-24").unwrap();
 
-    let phrases = rows("tests/data/phrases.tsv");
+    let phrases = data("phrases.tsv");
     let (mut money, mut whole, mut amounts) = (0, 0, Counts::default());
     for r in &phrases {
         let got = p.parse(&r[0], today).items;
@@ -82,7 +85,7 @@ fn main() {
     println!("Phrases");
     share("Exact match", whole, phrases.len());
     share("Exact match without the categories", money, phrases.len());
-    let dates = rows("tests/data/dates.tsv");
+    let dates = data("dates.tsv");
     let right = dates.iter().filter(|r| {
         let got = p.parse(&r[1], Date::parse(&r[0]).unwrap()).items;
         got.len() == r.len() - 2
@@ -94,8 +97,12 @@ fn main() {
     let known: HashSet<&str> = p.examples.texts.iter().map(String::as_str).collect();
     let (mut all, mut all_first, mut new, mut first, mut third) = (0, 0, 0, 0, 0);
     let mut by_category: BTreeMap<String, Counts> = BTreeMap::new();
-    for r in rows("tests/data/descriptions.tsv") {
-        let item = p.parse(&format!("{} 500 гривен.", r[1]), today).items.into_iter().next();
+    for r in data("descriptions.tsv") {
+        let item = p
+            .parse(&format!("{} {}.", r[1], if language == "ru" { "500 гривен" } else { "20 dollars" }), today)
+            .items
+            .into_iter()
+            .next();
         let got = item.as_ref().and_then(|i| i.category.as_deref()).map(top_of);
         let right = got == Some(r[0].as_str());
         all += 1;

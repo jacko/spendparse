@@ -1,0 +1,301 @@
+# phrase, then one column per expense: amount currency date category (several categories: any of them is right). Today is 2026-12-24.
+Groceries came to 84.37.	84.37 USD 2026-12-24 groceries
+I spent sixty two dollars at Trader Joe's.	62 USD 2026-12-24 groceries
+Did the big shop at Tesco, ninety four pounds.	94 GBP 2026-12-24 groceries
+Yesterday I picked up milk, eggs and cheese for 18 bucks.	18 USD 2026-12-23 groceries
+bananas and yoghurt 7.80	7.80 USD 2026-12-24 groceries
+Okay so, um, the Costco run was two hundred and thirteen dollars.	213 USD 2026-12-24 groceries
+$41 on chicken and vegetables.	41 USD 2026-12-24 groceries
+Went to the farmers market on Saturday and spent thirty five dollars.	35 USD 2026-12-19 groceries
+Popped into Aldi for a few bits, £27.60.	27.60 GBP 2026-12-24 groceries
+Twenty eight dollars for a turkey.	28 USD 2026-12-24 groceries
+The cupboards were empty, so that was 130 on the food shop.	130 USD 2026-12-24 groceries
+Two big bags of rice for 22 dollars.	22 USD 2026-12-24 groceries
+Instacart order, ninety six dollars.	96 USD 2026-12-24 groceries
+Got some mince and sausages from the butcher's, twenty two fifty.	22.50 USD 2026-12-24 groceries
+Walmart, 57 dollars.	57 USD 2026-12-24 groceries
+We needed potatoes, onions and a cauliflower, that was eleven.	11 USD 2026-12-24 groceries
+Butter is crazy now, I paid 8 bucks for two packs.	8 USD 2026-12-24 groceries
+Nine hundred and forty hryvnias on groceries.	940 UAH 2026-12-24 groceries
+Groceries 70, hang on, let me look, 78 dollars.	78 USD 2026-12-24 groceries
+Lidl on Monday, forty three euros.	43 EUR 2026-12-21 groceries
+Flat white and a muffin, nine seventy five.	9.75 USD 2026-12-24 dining_fastfood
+Lunch was 16 dollars.	16 USD 2026-12-24 dining_fastfood
+Grabbed a burrito for thirteen fifty.	13.50 USD 2026-12-24 dining_fastfood
+I had breakfast at the diner this morning, 21 bucks.	21 USD 2026-12-24 dining_fastfood
+We got pizza last night, thirty four dollars.	34 USD 2026-12-23 dining_fastfood
+I left the waitress a ten dollar tip.	10 USD 2026-12-24 dining_fastfood
+Uber Eats 28.90	28.90 USD 2026-12-24 dining_fastfood
+Dinner with Mike on Friday was a hundred and forty five dollars.	145 USD 2026-12-18 dining_fastfood
+Fish and chips, eleven pounds fifty.	11.50 GBP 2026-12-24 dining_fastfood
+Sandwich and a Coke at Subway, $13.20.	13.20 USD 2026-12-24 dining_fastfood
+Cappuccino, 4 euros.	4 EUR 2026-12-24 dining_fastfood
+Chinese takeaway, thirty eight quid.	38 GBP 2026-12-24 dining_fastfood
+I said I wouldn't, but, uh, sushi again, 52 dollars.	52 USD 2026-12-24 dining_fastfood
+Six dollars and forty cents at Starbucks.	6.40 USD 2026-12-24 dining_fastfood
+Put 18 dollars under eating out.	18 USD 2026-12-24 dining_fastfood
+Work lunch, my share was twenty three dollars.	23 USD 2026-12-24 dining_fastfood
+Brunch last Sunday set us back sixty eight dollars.	68 USD 2026-12-20 dining_fastfood
+Chipotle was 13, no wait, 15 dollars.	15 USD 2026-12-24 dining_fastfood
+Three coffees, fourteen dollars.	14 USD 2026-12-24 dining_fastfood
+Lunch in Kyiv, three hundred hryvnias.	300 UAH 2026-12-24 dining_fastfood
+Had a curry on Tuesday and it came to forty one.	41 USD 2026-12-22 dining_fastfood
+Twelve euros for cake and a tea at the café.	12 EUR 2026-12-24 dining_fastfood
+I grabbed a six-pack for twelve dollars.	12 USD 2026-12-24 alcohol_tobacco
+Two beers at the bar, 17 bucks.	17 USD 2026-12-24 alcohol_tobacco
+Two glasses of wine in Rome, eleven euros.	11 EUR 2026-12-24 alcohol_tobacco
+Pack of cigarettes, eleven dollars.	11 USD 2026-12-24 alcohol_tobacco
+My round at the pub on Friday, twenty six pounds.	26 GBP 2026-12-18 alcohol_tobacco
+bought a new vape for 25	25 USD 2026-12-24 alcohol_tobacco
+We went out for cocktails last Saturday, seventy two dollars.	72 USD 2026-12-19 alcohol_tobacco
+Spent 40 at the off-licence.	40 USD 2026-12-24 alcohol_tobacco
+Uber to work, 19.40.	19.40 USD 2026-12-24 transport_taxi
+I took a cab home, it was twenty seven dollars.	27 USD 2026-12-24 transport_taxi
+Subway fare, two dollars and ninety cents.	2.90 USD 2026-12-24 transport_taxi
+Topped up my Oyster card with twenty pounds.	20 GBP 2026-12-24 transport_taxi
+The Lyft last night was 33 bucks.	33 USD 2026-12-23 transport_taxi
+A hundred and thirty two dollars for my monthly subway pass.	132 USD 2026-12-24 transport_taxi
+Hired one of those electric scooters, 6 dollars.	6 USD 2026-12-24 transport_taxi
+Train into town for work, eleven fifty.	11.50 USD 2026-12-24 transport_taxi
+I put $30 on my transit card on Monday.	30 USD 2026-12-21 transport_taxi
+Taxi to the dentist, 18 dollars.	18 USD 2026-12-24 transport_taxi
+The Uber was 24, sorry, 26 dollars.	26 USD 2026-12-24 transport_taxi
+Tram tickets, 5 euros.	5 EUR 2026-12-24 transport_taxi
+It was chucking it down, so I got a cab, forty four.	44 USD 2026-12-24 transport_taxi
+180 hryvnias for a taxi.	180 UAH 2026-12-24 transport_taxi
+weekly bus pass twenty three	23 USD 2026-12-24 transport_taxi
+Filled up the tank on the way to my sister's, 52 dollars.	52 USD 2026-12-24 auto
+Gas, forty three bucks.	43 USD 2026-12-24 auto
+Put sixty five pounds of petrol in the car.	65 GBP 2026-12-24 auto
+Oil change this morning, seventy nine ninety five.	79.95 USD 2026-12-24 auto
+car wash 15 bucks	15 USD 2026-12-24 auto
+Parking downtown cost me twenty two dollars.	22 USD 2026-12-24 auto
+MOT on the 11th of December, £54.85.	54.85 GBP 2026-12-11 auto
+The garage charged me four hundred and ten for a new exhaust on Tuesday.	410 USD 2026-12-22 auto
+Charging the Tesla, eleven dollars and thirty cents.	11.30 USD 2026-12-24 auto
+A buck fifty for the toll bridge.	1.50 USD 2026-12-24 auto
+Had the brakes done, 385.	385 USD 2026-12-24 auto
+Renewed the registration on the car, a hundred and ninety six dollars.	196 USD 2026-12-24 auto
+The car died on the highway and the tow truck was 175 dollars.	175 USD 2026-12-24 auto
+So I finally bought the car, eighteen grand.	18000 USD 2026-12-24 auto
+14 gallons of gas, 47 dollars.	47 USD 2026-12-24 auto
+Left it in the car park all day, sixteen quid.	16 GBP 2026-12-24 auto
+Driving lesson on December 5th, thirty eight.	38 USD 2026-12-05 auto
+Rent, two thousand one hundred dollars.	2100 USD 2026-12-24 housing
+The electric bill was 143.28.	143.28 USD 2026-12-24 housing
+Paid the landlord 1,650 on the 1st of December.	1650 USD 2026-12-01 housing
+Sixty one dollars for the water bill.	61 USD 2026-12-24 housing
+HOA fees, three hundred and ten.	310 USD 2026-12-24 housing
+Council tax, £168.	168 GBP 2026-12-24 housing
+The removal men cost us $1,200.	1200 USD 2026-12-24 housing
+Security deposit on the new apartment, twenty four hundred dollars.	2400 USD 2026-12-24 housing
+I sent my roommate my half of the rent, 950.	950 USD 2026-12-24 housing
+Right, the heating bill, a hundred and sixty.	160 USD 2026-12-24 housing
+Log fifty five dollars for utilities.	55 USD 2026-12-24 housing
+The gas and electric came to eighty seven this time.	87 USD 2026-12-24 housing
+New kitchen cabinets, 5k.	5000 USD 2026-12-24 home
+Paper towels and dish soap, 16.50.	16.50 USD 2026-12-24 home
+We bought a couch at IKEA for seven hundred and forty nine dollars.	749 USD 2026-12-24 home
+New kettle, thirty five pounds.	35 GBP 2026-12-24 home
+Sixty eight on paint for the spare room.	68 USD 2026-12-24 home
+Paid the cleaner a hundred and twenty dollars yesterday.	120 USD 2026-12-23 home
+Got a drill at Home Depot for $89.	89 USD 2026-12-24 home
+washing powder 13 dollars	13 USD 2026-12-24 home
+Eleven hundred dollars for a new mattress.	1100 USD 2026-12-24 home
+Our washing machine packed in, so I ordered a new one, three hundred and eighty nine.	389 USD 2026-12-24 home
+A couple of plants for the windowsill, nineteen dollars.	19 USD 2026-12-24 home
+Um, what else, the phone bill, 65 dollars.	65 USD 2026-12-24 telecom
+Netflix went up again, 17.99.	17.99 USD 2026-12-24 telecom
+Wifi, eighty dollars.	80 USD 2026-12-24 telecom
+Spotify, eleven ninety nine.	11.99 USD 2026-12-24 telecom
+Topped up my phone with a tenner, I mean, fifteen pounds.	15 GBP 2026-12-24 telecom
+three bucks for iCloud	3 USD 2026-12-24 telecom
+Renewed my domain name on December 3rd, 14 dollars.	14 USD 2026-12-03 telecom
+Paid for ChatGPT yesterday, twenty dollars.	20 USD 2026-12-23 telecom
+Thirty dollar copay at the doctor's.	30 USD 2026-12-24 health_pharmacy
+Picked up my prescription, $12.	12 USD 2026-12-24 health_pharmacy
+Dentist on Monday, two hundred and sixty five dollars.	265 USD 2026-12-21 health_pharmacy
+Advil and cough syrup 21.30	21.30 USD 2026-12-24 health_pharmacy
+My new glasses were three hundred and forty bucks.	340 USD 2026-12-24 health_pharmacy
+CVS, 18 dollars.	18 USD 2026-12-24 health_pharmacy
+Popped to the chemist's, nineteen fifty.	19.50 USD 2026-12-24 health_pharmacy
+I spent twenty six dollars and fifty cents on vitamins.	26.50 USD 2026-12-24 health_pharmacy
+They charged me 85 for blood work.	85 USD 2026-12-24 health_pharmacy
+Urgent care last Saturday, 175 dollars.	175 USD 2026-12-19 health_pharmacy
+Paracetamol, 90p.	0.90 GBP 2026-12-24 health_pharmacy
+Root canal, don't even ask, thirteen hundred dollars.	1300 USD 2026-12-24 health_pharmacy
+265 hryvnias at the pharmacy.	265 UAH 2026-12-24 health_pharmacy
+Paid 40, actually 45, for a haircut.	45 USD 2026-12-24 personal_care
+Went to the barber's on Saturday, 28.	28 USD 2026-12-19 personal_care
+So, nails, that was fifty five dollars.	55 USD 2026-12-24 personal_care
+Mascara from Boots, £12.99.	12.99 GBP 2026-12-24 personal_care
+razors and shaving foam 22	22 USD 2026-12-24 personal_care
+Ninety five dollars for perfume.	95 USD 2026-12-24 personal_care
+Sephora, seventy six dollars, don't judge me.	76 USD 2026-12-24 personal_care
+Gym membership, forty five dollars.	45 USD 2026-12-24 sport
+Yoga class this morning, 20 bucks.	20 USD 2026-12-24 sport
+protein powder 54.99	54.99 USD 2026-12-24 sport
+My trainer, seventy dollars for the hour.	70 USD 2026-12-24 sport
+5.50 for a swim at the leisure centre.	5.50 USD 2026-12-24 sport
+I signed up for a half marathon two weeks ago, 110 dollars.	110 USD 2026-12-10 sport
+I bought jeans for 60 dollars.	60 USD 2026-12-24 clothing
+New boots, a hundred and thirty five.	135 USD 2026-12-24 clothing
+Winter coat in the sale on November 27th, 149.	149 USD 2026-11-27 clothing
+Picked up the dry cleaning, twenty four dollars.	24 USD 2026-12-24 clothing
+A pack of socks, eleven bucks.	11 USD 2026-12-24 clothing
+Got some new trainers, seventy five quid.	75 GBP 2026-12-24 clothing
+laundromat 9 dollars	9 USD 2026-12-24 clothing
+Eighty dollars on clothes.	80 USD 2026-12-24 clothing
+Had my trousers taken up, fifteen.	15 USD 2026-12-24 clothing
+My new phone was eight hundred and ninety nine dollars.	899 USD 2026-12-24 electronics
+Charging cable, 12 bucks.	12 USD 2026-12-24 electronics
+Headphones on Amazon, $79.	79 USD 2026-12-24 electronics
+A week ago I got my laptop screen fixed for a hundred and eighty.	180 USD 2026-12-17 electronics
+Printer ink yesterday, forty three dollars.	43 USD 2026-12-23 electronics
+We got a new telly on Friday, 650.	650 USD 2026-12-18 electronics
+mouse and keyboard 58	58 USD 2026-12-24 electronics
+Movie tickets, twenty six dollars.	26 USD 2026-12-24 leisure
+Concert last Tuesday, ninety bucks.	90 USD 2026-12-15 leisure
+We went bowling and it was 38 dollars.	38 USD 2026-12-24 leisure
+Eight ninety nine for a paperback.	8.99 USD 2026-12-24 leisure
+Five dollars on scratch-offs.	5 USD 2026-12-24 leisure
+Cinema on Sunday, nineteen pounds.	19 GBP 2026-12-20 leisure
+video game 69.99	69.99 USD 2026-12-24 leisure
+The museum was 25 euros.	25 EUR 2026-12-24 leisure
+Two seats at the Knicks game, 210 dollars.	210 USD 2026-12-24 leisure
+Yarn, 23 dollars.	23 USD 2026-12-24 hobby
+New guitar strings, twelve bucks.	12 USD 2026-12-24 hobby
+Sixty five dollars for the pottery class on Tuesday.	65 USD 2026-12-22 hobby
+bait and fish hooks 17 dollars	17 USD 2026-12-24 hobby
+Booked a flight to Denver on October 30th, three hundred and twenty eight dollars.	328 USD 2026-10-30 travel
+The hotel was 189 dollars for the night.	189 USD 2026-12-24 travel
+Airbnb in Austin, four hundred and sixty.	460 USD 2026-12-24 travel
+Coach to Manchester, fourteen quid.	14 GBP 2026-12-24 travel
+Needed a new suitcase, 120 dollars.	120 USD 2026-12-24 travel
+$74 for the Amtrak to Boston.	74 USD 2026-12-24 travel
+Three nights in a hotel in Lisbon, two hundred and ten euros.	210 EUR 2026-12-24 travel
+Booked our flights last Monday, nineteen hundred dollars.	1900 USD 2026-12-14 travel
+Diapers, 44 dollars.	44 USD 2026-12-24 children
+Daycare, twelve hundred and eighty dollars.	1280 USD 2026-12-24 children
+We had a babysitter last night, eighty bucks.	80 USD 2026-12-23 children
+Lego set for my son, $59.99.	59.99 USD 2026-12-24 children
+Nappies and wipes, nine fifty.	9.50 USD 2026-12-24 children
+school shoes for my daughter 38	38 USD 2026-12-24 children
+Gave the kids their pocket money, twenty.	20 USD 2026-12-24 children
+School supplies on the 9th, 63 dollars.	63 USD 2026-12-09 children
+Dog food, 58 dollars.	58 USD 2026-12-24 pets
+The vet was three hundred and fifteen dollars, but at least he's fine now.	315 USD 2026-12-24 pets
+Oh, and I forgot, cat litter, 19 bucks.	19 USD 2026-12-24 pets
+The dog got groomed on Wednesday, seventy dollars.	70 USD 2026-12-23 pets
+Flea treatment for the cat, £22.	22 GBP 2026-12-24 pets
+Kennels for the dog, 125.	125 USD 2026-12-24 pets
+Forty four dollars for two bags of kibble.	44 USD 2026-12-24 pets
+Spanish lessons, a hundred and forty dollars.	140 USD 2026-12-24 education
+A second-hand textbook for 32 dollars.	32 USD 2026-12-24 education
+Uni fees on September 15th, four thousand two hundred.	4200 USD 2026-09-15 education
+Maths tutor for my son, fifty five.	55 USD 2026-12-24 education
+Udemy course, 13.99.	13.99 USD 2026-12-24 education
+Flowers for my wife, forty dollars.	40 USD 2026-12-24 gifts
+Birthday present for Dan, 35 bucks.	35 USD 2026-12-24 gifts
+I gave fifty dollars to the Red Cross.	50 USD 2026-12-24 gifts
+Christmas presents two days ago, 265 dollars.	265 USD 2026-12-22 gifts
+Put twenty in the plate at church.	20 USD 2026-12-24 gifts
+A birthday card, £3.50.	3.50 GBP 2026-12-24 gifts
+Sent my mum two hundred to help her out.	200 USD 2026-12-24 gifts
+wedding gift 150	150 USD 2026-12-24 gifts
+Car insurance, a hundred and thirty eight dollars.	138 USD 2026-12-24 finance
+I got a speeding ticket, $210.	210 USD 2026-12-24 finance
+Mortgage payment on the 1st, twenty three hundred and fifty.	2350 USD 2026-12-01 finance
+atm fee 3.50	3.50 USD 2026-12-24 finance
+Paid six hundred dollars off my credit card.	600 USD 2026-12-24 finance
+Thirty five quid for a parking fine.	35 GBP 2026-12-24 finance
+My accountant, 275 dollars, April 10th.	275 USD 2026-04-10 finance
+Grass seed and lawn feed, 48.	48 USD 2026-12-24 dacha
+The guy who mows the lawn, forty five bucks.	45 USD 2026-12-24 dacha
+Compost and some tulip bulbs, eighteen quid.	18 GBP 2026-12-24 dacha
+We had a tree taken down a month ago, nine hundred dollars.	900 USD 2026-11-24 dacha
+Fourteen to post a parcel.	14 USD 2026-12-24 other_misc
+Amazon, 37 dollars.	37 USD 2026-12-24 other_misc
+Notary, 15 bucks.	15 USD 2026-12-24 other_misc
+I lost a twenty dollar bill somewhere.	20 USD 2026-12-24 other_misc
+Printed some documents at the library, 6.30.	6.30 USD 2026-12-24 other_misc
+Yesterday lunch was 14 dollars and parking was 9.	14 USD 2026-12-23 dining_fastfood	9 USD 2026-12-23 auto
+Gas 45, coffee 3.75.	45 USD 2026-12-24 auto	3.75 USD 2026-12-24 dining_fastfood
+Groceries, eighty dollars, and a bottle of wine, sixteen.	80 USD 2026-12-24 groceries	16 USD 2026-12-24 alcohol_tobacco
+Paid the rent, nineteen hundred, and the electric, ninety six.	1900 USD 2026-12-24 housing	96 USD 2026-12-24 housing
+On Saturday we went to the cinema for 32 and had dinner for 75.	32 USD 2026-12-19 leisure	75 USD 2026-12-19 dining_fastfood
+Haircut thirty bucks, hair gel nine.	30 USD 2026-12-24 personal_care	9 USD 2026-12-24 personal_care
+The Uber there was 17 and the Uber back was 21.	17 USD 2026-12-24 transport_taxi	21 USD 2026-12-24 transport_taxi
+£12 on lunch and £4.50 on the bus.	12 GBP 2026-12-24 dining_fastfood	4.50 GBP 2026-12-24 transport_taxi
+Dog food 52 dollars and cat litter 18.	52 USD 2026-12-24 pets	18 USD 2026-12-24 pets
+I got a jumper for twenty five and boots for eighty.	25 USD 2026-12-24 clothing	80 USD 2026-12-24 clothing
+prescription 10 dollars, cough sweets 4	10 USD 2026-12-24 health_pharmacy	4 USD 2026-12-24 health_pharmacy
+On Monday the vet was a hundred and ninety dollars and the dog's pills were thirty four.	190 USD 2026-12-21 pets	34 USD 2026-12-21 pets
+Phone bill 70, broadband 60.	70 USD 2026-12-24 telecom	60 USD 2026-12-24 telecom
+Pizza, twenty three dollars, beer, eleven.	23 USD 2026-12-24 dining_fastfood	11 USD 2026-12-24 alcohol_tobacco
+A loaf of bread, four, and some cheddar, nine.	4 USD 2026-12-24 groceries	9 USD 2026-12-24 groceries
+Last night drinks were fifty five dollars and the cab home was nineteen.	55 USD 2026-12-23 alcohol_tobacco	19 USD 2026-12-23 transport_taxi
+Train to Leeds, thirty one pounds, and a sandwich, five pounds twenty.	31 GBP 2026-12-24 travel	5.20 GBP 2026-12-24 dining_fastfood
+Mortgage two thousand and eighty, home insurance a hundred and twelve.	2080 USD 2026-12-24 finance	112 USD 2026-12-24 finance
+Shower gel 8 and lipstick 17.	8 USD 2026-12-24 personal_care	17 USD 2026-12-24 personal_care
+We paid the babysitter 60 dollars, and dinner out was a hundred and eighteen.	60 USD 2026-12-24 children	118 USD 2026-12-24 dining_fastfood
+Museum, eighteen euros, gelato, five euros.	18 EUR 2026-12-24 leisure	5 EUR 2026-12-24 dining_fastfood
+Car wash 12, petrol 48.	12 USD 2026-12-24 auto	48 USD 2026-12-24 auto
+Flights two hundred and ninety, hotel four hundred and five.	290 USD 2026-12-24 travel	405 USD 2026-12-24 travel
+Gym 50, and I bought running shoes for 110.	50 USD 2026-12-24 sport	110 USD 2026-12-24 clothing
+flowers for mom 35 dollars and a card 6	35 USD 2026-12-24 gifts	6 USD 2026-12-24 gifts
+Paint for the hallway, forty two, and a roller, nine.	42 USD 2026-12-24 home	9 USD 2026-12-24 home
+Sent a parcel for eleven dollars and picked up some lunch for thirteen.	11 USD 2026-12-24 other_misc	13 USD 2026-12-24 dining_fastfood
+Petrol, fifty quid, and a coffee, three pounds forty.	50 GBP 2026-12-24 auto	3.40 GBP 2026-12-24 dining_fastfood
+Kids' swimming lessons 85 dollars, and goggles for my son 14.	85 USD 2026-12-24 children	14 USD 2026-12-24 children
+Taxi 150 hryvnias, coffee 65 hryvnias.	150 UAH 2026-12-24 transport_taxi	65 UAH 2026-12-24 dining_fastfood
+On Sunday the food shop was ninety seven and a takeaway was 36.	97 USD 2026-12-20 groceries	36 USD 2026-12-20 dining_fastfood
+Eggs six dollars, bacon nine.	6 USD 2026-12-24 groceries	9 USD 2026-12-24 groceries
+Drill bits 24, screws 7.	24 USD 2026-12-24 home	7 USD 2026-12-24 home
+Dentist 140, then a smoothie for eight fifty.	140 USD 2026-12-24 health_pharmacy	8.50 USD 2026-12-24 dining_fastfood
+I paid the gardener seventy and bought some turf for thirty.	70 USD 2026-12-24 dacha	30 USD 2026-12-24 dacha
+Two teas at the café for 9 and a toasted teacake for 4.	9 USD 2026-12-24 dining_fastfood	4 USD 2026-12-24 dining_fastfood
+cigarettes 12 dollars, lager 10	12 USD 2026-12-24 alcohol_tobacco	10 USD 2026-12-24 alcohol_tobacco
+Put fifty on groceries and thirty on gas.	50 USD 2026-12-24 groceries	30 USD 2026-12-24 auto
+Concert ticket sixty five dollars, and a T-shirt there, forty.	65 USD 2026-12-24 leisure	40 USD 2026-12-24 clothing
+Last Friday I got new headphones for 99 dollars and a phone case for 20.	99 USD 2026-12-18 electronics	20 USD 2026-12-18 electronics
+The plumber was two hundred dollars and the new faucet was eighty five.	200 USD 2026-12-24 home	85 USD 2026-12-24 home
+tutor 60, textbooks 110	60 USD 2026-12-24 education	110 USD 2026-12-24 education
+A speeding fine for 180 and a new tyre for 130, not my day.	180 USD 2026-12-24 finance	130 USD 2026-12-24 auto
+Yarn nineteen dollars, knitting needles twelve.	19 USD 2026-12-24 hobby	12 USD 2026-12-24 hobby
+Three days ago I bought sneakers for 55 and a belt for 25.	55 USD 2026-12-21 clothing	25 USD 2026-12-21 clothing
+Forty dollars for the checked bag and fourteen fifty for a sandwich at the gate.	40 USD 2026-12-24 travel	14.50 USD 2026-12-24 dining_fastfood
+Donated a hundred dollars to the food bank, and then my own groceries were 74.	100 USD 2026-12-24 gifts	74 USD 2026-12-24 groceries
+Toys for the baby 30, nappies 27.	30 USD 2026-12-24 children	27 USD 2026-12-24 children
+Yesterday my wife got her nails done for 60 dollars and I got a haircut for 25.	60 USD 2026-12-23 personal_care	25 USD 2026-12-23 personal_care
+Bus tour, thirty euros, and lunch, twenty two euros.	30 EUR 2026-12-24 travel	22 EUR 2026-12-24 dining_fastfood
+A monitor for 240 dollars and an HDMI cable for fifteen.	240 USD 2026-12-24 electronics	15 USD 2026-12-24 electronics
+loo roll 12, sponges 4	12 USD 2026-12-24 home	4 USD 2026-12-24 home
+On the 12th the car insurance was 128 and the MOT was 55.	128 USD 2026-12-12 finance	55 USD 2026-12-12 auto
+I took the subway for 3 dollars and then a cab for 26.	3 USD 2026-12-24 transport_taxi	26 USD 2026-12-24 transport_taxi
+Four for parking and seventeen for lunch.	4 USD 2026-12-24 auto	17 USD 2026-12-24 dining_fastfood
+Broadband, thirty pounds, and my mobile, fifteen pounds.	30 GBP 2026-12-24 telecom	15 GBP 2026-12-24 telecom
+Bowling 44 dollars, nachos 13.	44 USD 2026-12-24 leisure	13 USD 2026-12-24 dining_fastfood
+A birthday present for my sister, 45 dollars, and wrapping paper, 6.	45 USD 2026-12-24 gifts	6 USD 2026-12-24 gifts
+Fifteen bucks on lottery tickets and eight on a coffee and a donut.	15 USD 2026-12-24 leisure	8 USD 2026-12-24 dining_fastfood
+Loan payment 400 dollars, credit card 250.	400 USD 2026-12-24 finance	250 USD 2026-12-24 finance
+Groceries 64 dollars, gas 38, car wash 10.	64 USD 2026-12-24 groceries	38 USD 2026-12-24 auto	10 USD 2026-12-24 auto
+On Sunday brunch was 42 dollars, the museum was 30 and the parking was 18.	42 USD 2026-12-20 dining_fastfood	30 USD 2026-12-20 leisure	18 USD 2026-12-20 auto
+Okay, today: coffee four dollars, lunch thirteen dollars, bus three dollars.	4 USD 2026-12-24 dining_fastfood	13 USD 2026-12-24 dining_fastfood	3 USD 2026-12-24 transport_taxi
+Yesterday: rent 1,450, electricity 88, internet 55.	1450 USD 2026-12-23 housing	88 USD 2026-12-23 housing	55 USD 2026-12-23 telecom
+Pint of milk two, bread three fifty, and eggs five.	2 USD 2026-12-24 groceries	3.50 USD 2026-12-24 groceries	5 USD 2026-12-24 groceries
+Shampoo nine, washing-up liquid three, dog treats seven.	9 USD 2026-12-24 personal_care	3 USD 2026-12-24 home	7 USD 2026-12-24 pets
+Flight 310 dollars, hotel 540, travel insurance 45.	310 USD 2026-12-24 travel	540 USD 2026-12-24 travel	45 USD 2026-12-24 travel
+Breakfast £7, train to Bristol £36, hotel £95.	7 GBP 2026-12-24 dining_fastfood	36 GBP 2026-12-24 travel	95 GBP 2026-12-24 travel
+Haircut forty, new jumper thirty five, and dinner, ninety two.	40 USD 2026-12-24 personal_care	35 USD 2026-12-24 clothing	92 USD 2026-12-24 dining_fastfood
+On Friday I paid the babysitter 70, the movie was 28 and burgers were 33.	70 USD 2026-12-18 children	28 USD 2026-12-18 leisure	33 USD 2026-12-18 dining_fastfood
+Dentist two hundred dollars, antibiotics fourteen, and a cab home, twenty two.	200 USD 2026-12-24 health_pharmacy	14 USD 2026-12-24 health_pharmacy	22 USD 2026-12-24 transport_taxi
+Phone case 15, charger 20 and a memory card 25 dollars.	15 USD 2026-12-24 electronics	20 USD 2026-12-24 electronics	25 USD 2026-12-24 electronics
+Dress 80 dollars, heels 95, lipstick 22, and the taxi 16.	80 USD 2026-12-24 clothing	95 USD 2026-12-24 clothing	22 USD 2026-12-24 personal_care	16 USD 2026-12-24 transport_taxi
+Right, the food shop was fifty four quid, petrol was forty quid and a birthday card was three quid.	54 GBP 2026-12-24 groceries	40 GBP 2026-12-24 auto	3 GBP 2026-12-24 gifts
+Coffee 3 euros, metro 2 euros, museum 15 euros and dinner 34 euros.	3 EUR 2026-12-24 dining_fastfood	2 EUR 2026-12-24 transport_taxi	15 EUR 2026-12-24 leisure	34 EUR 2026-12-24 dining_fastfood
+Car payment 330 dollars, car insurance 145, gas 50.	330 USD 2026-12-24 finance	145 USD 2026-12-24 finance	50 USD 2026-12-24 auto
+Last Saturday bowling was forty dollars, pizza was thirty five and beers were twenty seven.	40 USD 2026-12-19 leisure	35 USD 2026-12-19 dining_fastfood	27 USD 2026-12-19 alcohol_tobacco
+Bag of compost twelve, tomato seeds four, gardening gloves eleven.	12 USD 2026-12-24 dacha	4 USD 2026-12-24 dacha	11 USD 2026-12-24 dacha
+Netflix 16 dollars, Spotify 11, iCloud 3, and ChatGPT 20.	16 USD 2026-12-24 telecom	11 USD 2026-12-24 telecom	3 USD 2026-12-24 telecom	20 USD 2026-12-24 telecom
+Cat food thirty, litter fourteen, and a scratching post forty five.	30 USD 2026-12-24 pets	14 USD 2026-12-24 pets	45 USD 2026-12-24 pets

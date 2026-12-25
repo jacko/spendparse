@@ -1,0 +1,61 @@
+# today, phrase, then one column per expense: amount currency date
+2026-12-24	On February 5th 2025 I spent 300 dollars on a jacket.	300 USD 2025-02-05
+2026-12-24	Last year on December 27th, a hundred dollars for groceries.	100 USD 2025-12-27
+2026-12-24	Groceries, 85 dollars, October 3rd.	85 USD 2026-10-03
+2026-12-24	December 30th, gas, forty dollars.	40 USD 2025-12-30
+2026-12-24	Third of May 2022, a sofa, 1,050 euros.	1050 EUR 2022-05-03
+2026-12-24	On 14 June last year, a tent, eighty nine pounds.	89 GBP 2025-06-14
+2026-12-24	3k euros for the kitchen on November 2nd.	3000 EUR 2026-11-02
+2026-12-24	October tenth twenty twenty five, shoes, seventy dollars.	70 USD 2025-10-10
+2026-12-24	The boiler in January 2024, on the 16th I think, was two grand.	2000 USD 2024-01-16
+2026-03-09	New tyres on the 14th of November, four hundred pounds.	400 GBP 2025-11-14
+2026-03-09	3/5 lunch 18 dollars	18 USD 2026-03-05
+2026-03-09	Paid 60 euros for dinner on Friday.	60 EUR 2026-03-06
+2026-03-09	Last Wednesday, haircut, thirty dollars.	30 USD 2026-03-04
+2026-03-09	On Monday I paid the dentist 150.	150 USD 2026-03-02
+2026-07-01	Rent yesterday, two thousand dollars.	2000 USD 2026-06-30
+2026-07-01	The day before yesterday, a cab for 17 bucks.	17 USD 2026-06-29
+2026-07-01	Last month, car insurance, ninety eight dollars.	98 USD 2026-06-01
+2026-07-01	A year ago I bought this laptop for twelve hundred.	1200 USD 2025-07-01
+2026-07-01	On Tuesday coffee was 4.25 and a sandwich was 11.	4.25 USD 2026-06-30	11 USD 2026-06-30
+2026-07-01	Bought a fan today, thirty nine quid.	39 GBP 2026-07-01
+2027-01-02	Fireworks on December 31st, 45 dollars.	45 USD 2026-12-31
+2027-01-02	On the 20th of December, train tickets, sixty two pounds.	62 GBP 2026-12-20
+2027-01-02	Last year on March 8th, flowers, fifty dollars.	50 USD 2026-03-08
+2027-01-02	Three days ago, toys, 39.99.	39.99 USD 2026-12-30
+2027-01-02	Last year, a used piano, eight hundred dollars.	800 USD 2026-01-02
+2026-02-28	January 31st, electricity, 120 dollars	120 USD 2026-01-31
+2026-02-28	Two weeks ago I paid 75 for a massage.	75 USD 2026-02-14
+2026-03-01	Yesterday, parking, eight dollars.	8 USD 2026-02-28
+2026-03-01	A week ago, shoes, ninety pounds.	90 GBP 2026-02-22
+2026-03-01	On Saturday we spent 64 quid on a takeaway.	64 GBP 2026-02-28
+2026-10-05	September 30th 2024, a washing machine for five hundred and twenty dollars.	520 USD 2024-09-30
+2026-10-05	On Sunday groceries were 96.15.	96.15 USD 2026-10-04
+2026-10-05	12/20, gifts, 140 dollars.	140 USD 2025-12-20
+2026-10-05	9/28 gas 51.30	51.30 USD 2026-09-28
+2026-05-17	Twenty four hundred hryvnias for a train on May 2nd.	2400 UAH 2026-05-02
+2026-05-17	Taxi, 220 hryvnias, yesterday.	220 UAH 2026-05-16
+2026-05-17	On August 11th 2023 I bought a bike for nine hundred dollars.	900 USD 2023-08-11
+2026-05-17	On the 9th I paid forty five euros for wine.	45 EUR 2026-05-09
+2027-03-15	Last Thursday, a concert, 80 bucks.	80 USD 2027-03-11
+2027-03-15	March 20th, snow boots, a hundred and ten dollars.	110 USD 2026-03-20
+2027-03-15	February 29th 2024, lunch, nineteen dollars.	19 USD 2024-02-29
+2027-03-15	Last year on July 4th, a barbecue, sixty dollars.	60 USD 2026-07-04
+2026-08-31	Last month I paid 1,300 for rent.	1300 USD 2026-07-31
+2026-08-31	On the 1st of August, council tax, £152.40.	152.40 GBP 2026-08-01
+2026-08-31	Four days ago, vet, 205 dollars.	205 USD 2026-08-27
+2026-08-31	Ice cream last Saturday, 12 euros.	12 EUR 2026-08-29
+2028-02-29	January 2nd 2028, flights, six hundred and seventy dollars.	670 USD 2028-01-02
+2028-02-29	Yesterday the gym was 40.	40 USD 2028-02-28
+2026-06-12	On Friday, sneakers, 95 dollars.	95 USD 2026-06-05
+2026-06-12	June 1st, rent 1,875 and internet 60.	1875 USD 2026-06-01	60 USD 2026-06-01
+2026-06-12	Two euros fifty for a coffee this morning.	2.50 EUR 2026-06-12
+2026-06-12	5 April, books, twenty seven quid.	27 GBP 2026-04-05
+2026-09-22	Last Monday, phone bill, 55 dollars.	55 USD 2026-09-14
+2026-09-22	November 8th 2025, a coat, one hundred and sixty five euros.	165 EUR 2025-11-08
+2026-09-22	Yesterday I paid 40 dollars for a cab and 15 euros for lunch.	40 USD 2026-09-21	15 EUR 2026-09-21
+2027-01-01	Yesterday, drinks, seventy bucks.	70 USD 2026-12-31
+2027-01-01	Bus pass on the 19th of December, 29 euros.	29 EUR 2026-12-19
+2026-04-15	Last Thursday a shirt for £18 and socks for £6.	18 GBP 2026-04-09	6 GBP 2026-04-09
+2026-04-15	75p for a banana.	0.75 GBP 2026-04-15
+2026-04-15	On March 31st, two tickets to the theater, 118 dollars.	118 USD 2026-03-31

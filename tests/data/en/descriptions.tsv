@@ -1,0 +1,1151 @@
+# category, description
+groceries	food for the week
+groceries	butter and a loaf of bread
+groceries	apples and oranges
+groceries	chicken thighs and rice
+groceries	stuff for dinner from the supermarket
+groceries	ran to Kroger for a few things
+groceries	did a big shop at Sainsbury's
+groceries	bacon and orange juice
+groceries	pasta and tomato sauce
+groceries	salad stuff and tomatoes
+groceries	a box of cereal and oat milk
+groceries	ground beef for burgers
+groceries	bottled water for the house
+groceries	cheese and crackers
+groceries	coffee beans for home
+groceries	potatoes and onions
+groceries	snacks from the corner shop
+groceries	some yogurt and berries
+groceries	sugar and flour
+groceries	jars of baby food
+dining_fastfood	lunch at work
+dining_fastfood	dinner out with friends
+dining_fastfood	a coffee and a croissant
+dining_fastfood	burger and fries
+dining_fastfood	ordered pizza
+dining_fastfood	had breakfast at a café
+dining_fastfood	got takeout because I didn't feel like cooking
+dining_fastfood	Indian takeaway
+dining_fastfood	tacos from the food truck
+dining_fastfood	a flat white to go
+dining_fastfood	grabbed a sandwich at lunchtime
+dining_fastfood	went out for sushi
+dining_fastfood	tip for the waiter
+dining_fastfood	Starbucks before work
+dining_fastfood	KFC on the way home
+dining_fastfood	brunch with my sister
+dining_fastfood	DoorDash
+dining_fastfood	a bowl of ramen
+dining_fastfood	a slice of pizza at the mall
+dining_fastfood	soup and salad at Panera
+alcohol_tobacco	beers after work
+alcohol_tobacco	a bottle of white wine
+alcohol_tobacco	a pack of smokes
+alcohol_tobacco	drinks with the guys from work
+alcohol_tobacco	a case of Bud Light
+alcohol_tobacco	pints down the pub
+alcohol_tobacco	a bottle of gin
+alcohol_tobacco	vape juice
+alcohol_tobacco	cigarettes
+alcohol_tobacco	cocktails with the girls
+alcohol_tobacco	a night at the bar
+alcohol_tobacco	champagne for the party
+alcohol_tobacco	a bottle of vodka
+alcohol_tobacco	cider and lager
+alcohol_tobacco	a cigar
+alcohol_tobacco	stopped at the liquor store
+alcohol_tobacco	red wine from the off-licence
+alcohol_tobacco	rolling tobacco and papers
+alcohol_tobacco	my tab at the bar
+alcohol_tobacco	a bottle of rum
+transport_taxi	cab home from the bar
+transport_taxi	Uber to the office
+transport_taxi	bus ticket
+transport_taxi	monthly travel card
+transport_taxi	took the subway
+transport_taxi	a taxi because it was raining
+transport_taxi	Lyft to my friend's place
+transport_taxi	tube fare
+transport_taxi	refilled my metro card
+transport_taxi	commuter rail pass
+transport_taxi	scooter ride across town
+transport_taxi	minicab home
+transport_taxi	train to work
+transport_taxi	rideshare downtown
+transport_taxi	city bike rental
+transport_taxi	split an Uber with a coworker
+transport_taxi	tram ticket
+transport_taxi	car share for the afternoon
+transport_taxi	light rail ticket
+transport_taxi	day pass for the bus
+auto	filled up the car
+auto	gas for the truck
+auto	petrol
+auto	got the car washed
+auto	oil change
+auto	new tires
+auto	parking at the mall
+auto	took the car to the mechanic
+auto	replaced the brake pads
+auto	a tank of diesel
+auto	road tolls
+auto	car inspection
+auto	MOT for the car
+auto	charged my electric car
+auto	a new car battery
+auto	paid for street parking
+auto	driving lessons
+auto	floor mats for the car
+auto	tow truck
+auto	engine repair
+housing	rent for the month
+housing	electricity bill
+housing	water bill
+housing	gas and electric
+housing	paid the landlord
+housing	heating
+housing	council tax
+housing	HOA dues
+housing	deposit for a rented flat
+housing	trash collection
+housing	my share of the rent
+housing	sewer bill
+housing	hired movers
+housing	estate agent fees
+housing	service charge for the building
+housing	utilities for the apartment
+housing	paid my flatmate for rent
+housing	condo fees
+housing	power bill
+housing	moving van for the new place
+home	new sofa
+home	paid the plumber
+home	toilet paper and bleach
+home	a vacuum cleaner
+home	curtains for the bedroom
+home	cleaning lady
+home	washing powder
+home	pots and pans
+home	a desk lamp
+home	paint for the walls
+home	electrician came to fix an outlet
+home	a new fridge
+home	towels and bed sheets
+home	coffee table
+home	stuff for the house from IKEA
+home	microwave
+home	screws and a hammer
+home	fixed the leaky tap
+home	a handyman to hang some shelves
+home	dishwasher tablets
+telecom	phone bill
+telecom	home internet
+telecom	Netflix
+telecom	Spotify subscription
+telecom	topped up my mobile
+telecom	iCloud storage
+telecom	cable and wifi
+telecom	new SIM card
+telecom	broadband bill
+telecom	YouTube Premium
+telecom	Disney Plus
+telecom	a domain name
+telecom	web hosting
+telecom	cell phone plan
+telecom	ChatGPT subscription
+telecom	roaming while I was abroad
+telecom	Hulu
+telecom	extra data for my phone
+telecom	monthly app subscription
+telecom	paid for Dropbox
+health_pharmacy	doctor's visit
+health_pharmacy	prescription from the pharmacy
+health_pharmacy	went to the dentist
+health_pharmacy	ibuprofen
+health_pharmacy	cold medicine
+health_pharmacy	vitamins
+health_pharmacy	new glasses
+health_pharmacy	blood test
+health_pharmacy	therapy session
+health_pharmacy	cough syrup and throat lozenges
+health_pharmacy	contact lenses
+health_pharmacy	eye exam
+health_pharmacy	copay at the clinic
+health_pharmacy	allergy pills
+health_pharmacy	painkillers from the chemist
+health_pharmacy	got a filling
+health_pharmacy	plasters and antiseptic cream
+health_pharmacy	physical therapy
+health_pharmacy	flu shot
+health_pharmacy	medicine for my mom
+personal_care	haircut
+personal_care	got my nails done
+personal_care	shampoo
+personal_care	lipstick and mascara
+personal_care	trip to the barber
+personal_care	face cream
+personal_care	had my eyebrows done
+personal_care	deodorant and body wash
+personal_care	razor blades
+personal_care	hair dye
+personal_care	a facial
+personal_care	perfume
+personal_care	day at the spa
+personal_care	leg waxing
+personal_care	shower gel
+personal_care	manicure and pedicure
+personal_care	highlights at the salon
+personal_care	moisturizer
+personal_care	a bar of soap
+personal_care	haircut for my husband
+sport	gym membership
+sport	yoga class
+sport	swimming pool
+sport	personal trainer
+sport	protein powder
+sport	dumbbells
+sport	a new bike
+sport	bike repair
+sport	entry fee for a running race
+sport	rented a tennis court
+sport	a yoga mat
+sport	pilates
+sport	spin class
+sport	a pair of skis
+sport	fitness club dues
+sport	a basketball
+sport	boxing gloves
+sport	resistance bands
+sport	CrossFit
+sport	treadmill for the basement
+clothing	pair of jeans
+clothing	winter jacket
+clothing	new shoes
+clothing	socks and underwear
+clothing	a dress for the party
+clothing	T-shirts from H&M
+clothing	dry cleaning
+clothing	work boots
+clothing	a handbag
+clothing	got my trousers hemmed
+clothing	running shoes
+clothing	a sweater
+clothing	bras
+clothing	a wool scarf and gloves
+clothing	laundromat
+clothing	a new watch
+clothing	earrings for myself
+clothing	a suit for work
+clothing	shoe repair
+clothing	leggings and a hoodie
+electronics	new laptop
+electronics	phone charger
+electronics	headphones
+electronics	a TV for the bedroom
+electronics	got my phone screen replaced
+electronics	HDMI cable
+electronics	iPad
+electronics	printer cartridges
+electronics	wireless mouse
+electronics	PlayStation
+electronics	USB stick
+electronics	a camera
+electronics	phone case
+electronics	bluetooth speaker
+electronics	computer repair
+electronics	a new iPhone
+electronics	keyboard for my computer
+electronics	graphics card
+electronics	external hard drive
+electronics	power bank
+leisure	movie tickets
+leisure	went to a concert
+leisure	a novel to read on the beach
+leisure	bowling with friends
+leisure	museum tickets
+leisure	a video game
+leisure	theme park
+leisure	lottery ticket
+leisure	tickets to the baseball game
+leisure	night at the theatre
+leisure	escape room
+leisure	a day at the zoo
+leisure	board game for game night
+leisure	comedy show
+leisure	cinema with my girlfriend
+leisure	nightclub entry
+leisure	mini golf
+leisure	a new game on Steam
+leisure	karaoke night
+leisure	football match tickets
+hobby	yarn for a sweater
+hobby	guitar strings
+hobby	acrylic paints and brushes
+hobby	fishing gear
+hobby	pottery class
+hobby	a jigsaw puzzle
+hobby	model airplane kit
+hobby	fabric for a quilt
+hobby	band practice room
+hobby	crochet hooks
+hobby	sketchbook and drawing pencils
+hobby	beads for making jewelry
+hobby	rolls of film for my old camera
+hobby	stamps for my collection
+hobby	drumsticks for my drum kit
+hobby	hunting gear
+hobby	a telescope
+hobby	embroidery thread
+hobby	watercolor set
+hobby	candle making kit
+travel	plane tickets
+travel	hotel for the weekend
+travel	Airbnb
+travel	train to Chicago
+travel	checked bag fee
+travel	a suitcase
+travel	coach to London
+travel	boat tour on holiday
+travel	visa fee
+travel	airport shuttle
+travel	guided tour of the old town
+travel	hostel
+travel	flights to Spain
+travel	travel insurance
+travel	a motel on the road trip
+travel	Eurostar to Paris
+travel	a cruise
+travel	seat upgrade on the flight
+travel	package holiday
+travel	hop-on hop-off bus
+children	diapers
+children	toys for the kids
+children	babysitter
+children	nursery fees
+children	a stroller
+children	shoes for my son
+children	daycare
+children	winter coat for my daughter
+children	baby wipes
+children	football club for my boy
+children	crayons and a backpack for school
+children	pocket money for the kids
+children	pushchair
+children	onesies for the baby
+children	pediatrician
+children	a doll for my daughter
+children	summer camp for the kids
+children	swimming lessons for the kids
+children	car seat for the baby
+children	after-school club
+pets	dog food
+pets	cat litter
+pets	vet visit
+pets	dog grooming
+pets	a toy for the cat
+pets	flea drops
+pets	treats for the dog
+pets	a new leash
+pets	fish tank filter
+pets	dog walker
+pets	cat food
+pets	kennel while we were away
+pets	shots for the puppy
+pets	hamster cage
+pets	seed for my parrot
+pets	worming tablets for the cat
+pets	puppy training classes
+pets	a collar with a name tag
+pets	scratching post
+pets	cat sitter
+education	college tuition
+education	math tutor
+education	English classes
+education	textbooks for my course
+education	online course
+education	exam fee
+education	Spanish lessons
+education	university fees
+education	coding bootcamp
+education	school fees
+education	a webinar
+education	conference ticket
+education	SAT prep
+education	private school for my daughter
+education	evening classes at the college
+education	a training course for work
+education	photography course
+education	public speaking workshop
+education	French tutor
+education	study guide for the exam
+gifts	birthday present for my sister
+gifts	flowers for my girlfriend
+gifts	donation to charity
+gifts	Christmas gifts
+gifts	wedding gift
+gifts	a card for my dad
+gifts	church offering
+gifts	sent money to my parents
+gifts	a toy as a gift for my nephew
+gifts	wrapping paper and a bow
+gifts	bouquet for my mom
+gifts	gift card for a friend
+gifts	baby shower gift
+gifts	gave some change to a homeless man
+gifts	anniversary present for my wife
+gifts	housewarming present
+gifts	donated to the animal shelter
+gifts	Mother's Day flowers
+gifts	helped my brother out with some cash
+gifts	thank-you gift for the teacher
+finance	car insurance
+finance	mortgage
+finance	credit card payment
+finance	parking ticket
+finance	income tax
+finance	student loan
+finance	bank fee
+finance	health insurance
+finance	speeding fine
+finance	overdraft charge
+finance	accountant for my taxes
+finance	property tax
+finance	life insurance
+finance	paid back my loan
+finance	late fee on my credit card
+finance	ATM fee
+finance	renters insurance
+finance	child support
+finance	currency exchange fee
+finance	paid off a debt
+dacha	seeds for the garden
+dacha	lawn mower
+dacha	guy who cuts the grass
+dacha	compost
+dacha	garden hose
+dacha	fence repair
+dacha	new shed
+dacha	fertilizer for the lawn
+dacha	a rake and a shovel
+dacha	tomato plants
+dacha	bags of topsoil
+dacha	gardener
+dacha	mulch for the flower beds
+dacha	greenhouse
+dacha	had a tree cut down
+dacha	rent for the allotment
+dacha	rose bushes for the yard
+dacha	paint for the garden fence
+dacha	hedge trimmer
+dacha	supplies for the summer house
+other_misc	mailed a package
+other_misc	notary
+other_misc	lost some cash
+other_misc	lawyer
+other_misc	printing some documents
+other_misc	ordered some stuff on Amazon
+other_misc	went shopping
+other_misc	postage for a letter
+other_misc	renewed my ID card
+other_misc	collection at the office for a coworker
+other_misc	bought something on eBay
+other_misc	photocopies
+other_misc	miscellaneous expenses
+other_misc	got pickpocketed
+other_misc	stuff from Target
+other_misc	courier delivery
+other_misc	legal advice
+other_misc	random things
+other_misc	don't remember what I bought
+other_misc	bits and pieces from Etsy
+groceries	a jar of ghee
+groceries	pancetta and pecorino
+groceries	tinned jackfruit
+groceries	miso paste and dashi
+groceries	napa cabbage for kimchi
+groceries	a bag of polenta
+groceries	buffalo mozzarella
+groceries	rhubarb and gooseberries
+groceries	venison steaks from the butcher
+groceries	oysters from the fishmonger
+groceries	rack of lamb
+groceries	collard greens and okra
+groceries	almond flour
+groceries	maple syrup
+groceries	a jar of Marmite
+groceries	clotted cream from the supermarket
+groceries	crumpets
+groceries	Velveeta and Ritz crackers
+groceries	sriracha
+groceries	plantains and yuca
+groceries	saffron threads
+groceries	vanilla extract
+groceries	halloumi
+groceries	pierogi from the Polish deli counter
+groceries	a crate of LaCroix
+groceries	swede and parsnips
+groceries	veg box from a local farm
+groceries	Ocado delivery
+groceries	tinned sardines
+groceries	nori and sushi rice
+dining_fastfood	dim sum
+dining_fastfood	pho with extra beef
+dining_fastfood	lamb shawarma
+dining_fastfood	bánh mì
+dining_fastfood	a poke bowl
+dining_fastfood	gyro from a street stand
+dining_fastfood	Grubhub
+dining_fastfood	Just Eat order
+dining_fastfood	doner and chips
+dining_fastfood	Waffle House
+dining_fastfood	In-N-Out
+dining_fastfood	sausage roll from Greggs
+dining_fastfood	Nando's with the lads
+dining_fastfood	omakase dinner
+dining_fastfood	tasting menu
+dining_fastfood	Korean barbecue with friends
+dining_fastfood	crab boil at a seafood place
+dining_fastfood	bubble tea
+dining_fastfood	a cortado
+dining_fastfood	afternoon tea at a hotel
+dining_fastfood	fry-up at a greasy spoon
+dining_fastfood	the canteen at work
+dining_fastfood	cafeteria food at the hospital
+dining_fastfood	all-you-can-eat buffet
+dining_fastfood	tapas
+dining_fastfood	falafel wrap
+dining_fastfood	lobster roll on the pier
+dining_fastfood	gratuity for the server
+dining_fastfood	churros from a stand
+dining_fastfood	Popeyes
+alcohol_tobacco	a bottle of mezcal
+alcohol_tobacco	a growler of IPA
+alcohol_tobacco	Prosecco
+alcohol_tobacco	sake
+alcohol_tobacco	soju
+alcohol_tobacco	absinthe
+alcohol_tobacco	beer flight at a brewery
+alcohol_tobacco	JUUL pods
+alcohol_tobacco	nicotine pouches
+alcohol_tobacco	a tin of snus
+alcohol_tobacco	shisha at a lounge
+alcohol_tobacco	hookah with friends
+alcohol_tobacco	cigarillos
+alcohol_tobacco	pipe tobacco
+alcohol_tobacco	a keg for the party
+alcohol_tobacco	a magnum of Moët
+alcohol_tobacco	a bottle of port
+alcohol_tobacco	sherry
+alcohol_tobacco	Baileys
+alcohol_tobacco	Aperol
+alcohol_tobacco	White Claws
+alcohol_tobacco	Jägerbombs
+alcohol_tobacco	single malt
+alcohol_tobacco	Guinness on draught
+alcohol_tobacco	happy hour margaritas
+alcohol_tobacco	Marlboro Lights
+alcohol_tobacco	an Elf Bar
+alcohol_tobacco	chewing tobacco
+alcohol_tobacco	Negronis at a rooftop bar
+alcohol_tobacco	vermouth
+transport_taxi	rickshaw ride
+transport_taxi	BART ticket
+transport_taxi	Clipper card
+transport_taxi	SEPTA fare
+transport_taxi	water taxi across the harbor
+transport_taxi	Lime scooter
+transport_taxi	Bird ride
+transport_taxi	Santander bike
+transport_taxi	Waymo ride
+transport_taxi	FreeNow
+transport_taxi	Long Island Rail Road ticket
+transport_taxi	Caltrain
+transport_taxi	park and ride bus
+transport_taxi	night bus
+transport_taxi	DLR to Canary Wharf
+transport_taxi	the Overground
+transport_taxi	Metrolink ticket
+transport_taxi	Addison Lee
+transport_taxi	jitney
+transport_taxi	season ticket for my commute
+transport_taxi	MARTA pass
+transport_taxi	streetcar fare
+transport_taxi	surge pricing on the ride home
+transport_taxi	Citi Bike membership
+transport_taxi	moped share
+transport_taxi	hailed a hackney carriage
+transport_taxi	e-bike hire around town
+transport_taxi	monorail ticket
+transport_taxi	commuter ferry
+transport_taxi	replacement OMNY card
+auto	AdBlue for the diesel
+auto	jumper cables
+auto	wheel alignment
+auto	catalytic converter
+auto	timing belt
+auto	spark plugs
+auto	blown head gasket
+auto	transmission fluid
+auto	coolant flush
+auto	smog check
+auto	E-ZPass refill
+auto	congestion charge
+auto	Dartford Crossing
+auto	dash cam
+auto	roof rack
+auto	tow bar
+auto	windshield chip repair
+auto	replacement wing mirror
+auto	alternator
+auto	Supercharger session
+auto	autogas
+auto	dent removal
+auto	window tint for the car
+auto	snow chains
+auto	driving theory test
+auto	valet parking
+auto	residents' parking permit
+auto	full detailing for the SUV
+auto	clutch replacement
+auto	Jiffy Lube
+housing	ground rent
+housing	lease renewal fee
+housing	broker's fee for the apartment
+housing	holding deposit on a flat
+housing	U-Haul for the move
+housing	removal men
+housing	packing boxes for the move
+housing	concierge fee
+housing	letting agent fees
+housing	heating oil delivery
+housing	propane for the furnace
+housing	PG&E
+housing	Con Edison
+housing	British Gas
+housing	Octopus Energy
+housing	Thames Water
+housing	top-up for the prepay electric meter
+housing	recycling pickup
+housing	strata fee
+housing	maintenance fee for the co-op
+housing	caretaker for our building
+housing	gated community fee
+housing	home alarm monitoring
+housing	lift maintenance in our block
+housing	special assessment from the condo board
+housing	stormwater fee
+housing	communal cleaning charge
+housing	room in a shared house
+housing	rent for a bedsit
+housing	arrears to my landlord
+home	grout and tiles
+home	caulk
+home	plywood and timber
+home	sandpaper
+home	spirit level
+home	a stepladder
+home	a duvet
+home	mattress topper
+home	air fryer
+home	Instant Pot
+home	Roomba
+home	dehumidifier
+home	space heater
+home	smoke detector
+home	chimney sweep
+home	exterminator for the cockroaches
+home	window cleaner
+home	carpet fitter
+home	drywall
+home	loft insulation
+home	Swiffer refills
+home	limescale remover
+home	Tupperware
+home	a colander
+home	throw pillows
+home	futon
+home	venetian blinds
+home	boiler service
+home	a monstera
+home	ironing board
+telecom	AWS bill
+telecom	DigitalOcean droplet
+telecom	Cloudflare
+telecom	Squarespace site
+telecom	GoDaddy renewal
+telecom	Paramount Plus
+telecom	HBO Max
+telecom	Peacock
+telecom	Crunchyroll
+telecom	NordVPN
+telecom	password manager subscription
+telecom	Adobe Creative Cloud
+telecom	Google Workspace
+telecom	Google Fi
+telecom	LinkedIn Premium
+telecom	Xfinity
+telecom	Virgin Media
+telecom	T-Mobile
+telecom	Mint Mobile
+telecom	giffgaff
+telecom	Vodafone
+telecom	eSIM for my trip
+telecom	the landline
+telecom	Starlink
+telecom	pay-as-you-go credit
+telecom	a virtual private server
+telecom	SSL certificate
+telecom	Tinder Gold
+telecom	Canva Pro
+telecom	SiriusXM
+health_pharmacy	crown on a molar
+health_pharmacy	wisdom tooth extraction
+health_pharmacy	Invisalign
+health_pharmacy	an MRI
+health_pharmacy	ultrasound scan
+health_pharmacy	colonoscopy
+health_pharmacy	dermatologist
+health_pharmacy	podiatrist
+health_pharmacy	chiropractor
+health_pharmacy	osteopath
+health_pharmacy	acupuncture for my back
+health_pharmacy	antihistamines
+health_pharmacy	melatonin
+health_pharmacy	Imodium
+health_pharmacy	Pepto-Bismol
+health_pharmacy	EpiPen refill
+health_pharmacy	insulin
+health_pharmacy	an inhaler
+health_pharmacy	amoxicillin
+health_pharmacy	blood pressure monitor
+health_pharmacy	COVID tests
+health_pharmacy	hearing aid batteries
+health_pharmacy	crutches
+health_pharmacy	knee brace
+health_pharmacy	physio for my shoulder
+health_pharmacy	Specsavers
+health_pharmacy	fish oil capsules
+health_pharmacy	cold sore cream
+health_pharmacy	psychiatrist
+health_pharmacy	orthotic insoles
+personal_care	balayage
+personal_care	keratin treatment
+personal_care	hair extensions
+personal_care	eyebrow threading
+personal_care	microblading
+personal_care	lash extensions
+personal_care	laser hair removal
+personal_care	lip fillers
+personal_care	chemical peel
+personal_care	microdermabrasion
+personal_care	acrylic nails
+personal_care	beard oil
+personal_care	hot towel shave
+personal_care	dry shampoo
+personal_care	micellar water
+personal_care	retinol serum
+personal_care	concealer
+personal_care	setting spray
+personal_care	bronzer
+personal_care	tweezers and a nail file
+personal_care	bath bombs
+personal_care	a loofah
+personal_care	aftershave
+personal_care	spray tan
+personal_care	cuticle oil
+personal_care	box braids
+personal_care	a blowout before the wedding
+personal_care	pomade
+personal_care	sheet masks
+personal_care	Fenty lip gloss
+sport	a kettlebell
+sport	foam roller
+sport	squash court
+sport	pickleball paddle
+sport	shuttlecocks
+sport	green fees
+sport	a set of golf clubs
+sport	bucket of balls at the driving range
+sport	hockey stick
+sport	ice skates
+sport	a snowboard
+sport	climbing rope and carabiners
+sport	bouldering session
+sport	a kayak
+sport	paddleboard
+sport	surfboard
+sport	jiu-jitsu classes
+sport	karate lessons for myself
+sport	rowing machine
+sport	barre class
+sport	Planet Fitness
+sport	PureGym
+sport	whey isolate
+sport	creatine
+sport	triathlon registration
+sport	inner tube for my bike
+sport	new chain for my road bike
+sport	jump rope
+sport	tennis racket restringing
+sport	shin pads
+clothing	brogues
+clothing	loafers
+clothing	Doc Martens
+clothing	Crocs
+clothing	Birkenstocks
+clothing	chinos
+clothing	a cardigan
+clothing	dungarees
+clothing	corduroys
+clothing	a parka
+clothing	fleece gilet
+clothing	tuxedo rental
+clothing	cufflinks
+clothing	bow tie and a pocket square
+clothing	a beanie
+clothing	thermal long johns
+clothing	tights
+clothing	lingerie
+clothing	Spanx
+clothing	a sari
+clothing	kilt hire
+clothing	flannel shirt
+clothing	canvas tote bag
+clothing	signet ring
+clothing	new strap for my watch
+clothing	broken zipper on my coat
+clothing	Uniqlo
+clothing	Old Navy
+clothing	cobbler
+clothing	service wash at the launderette
+electronics	an SSD
+electronics	motherboard
+electronics	RAM sticks
+electronics	Raspberry Pi
+electronics	GoPro
+electronics	a drone
+electronics	Kindle
+electronics	Chromebook
+electronics	a webcam
+electronics	USB microphone
+electronics	ethernet cable
+electronics	surge protector for my computer
+electronics	SD card
+electronics	tripod for the camera
+electronics	telephoto lens
+electronics	Nintendo Switch
+electronics	spare Joy-Con
+electronics	Steam Deck
+electronics	VR headset
+electronics	soundbar
+electronics	turntable
+electronics	home cinema projector
+electronics	Roku stick
+electronics	tempered glass screen protector
+electronics	toner for the laser printer
+electronics	docking station
+electronics	CPU cooler
+electronics	data recovery from a dead drive
+electronics	refurbished Pixel
+electronics	AirTags
+leisure	the opera
+leisure	tickets to the Nutcracker
+leisure	the symphony
+leisure	planetarium
+leisure	IMAX screening
+leisure	matinee on Broadway
+leisure	West End show
+leisure	the panto
+leisure	Renaissance fair
+leisure	haunted house
+leisure	corn maze
+leisure	water park
+leisure	Alton Towers
+leisure	laser tag
+leisure	go-karting
+leisure	axe throwing
+leisure	pool hall
+leisure	the casino
+leisure	Powerball
+leisure	bingo night
+leisure	a bet on the Grand National
+leisure	UFC pay-per-view
+leisure	expansion pack for a game
+leisure	in-game skins
+leisure	Dungeons and Dragons rulebook
+leisure	a hardback thriller
+leisure	botanical gardens entry
+leisure	stately home entry
+leisure	music festival wristband
+leisure	the circus
+hobby	macramé cord
+hobby	lino cutting tools
+hobby	epoxy resin for casting
+hobby	an airbrush for my miniatures
+hobby	Warhammer figures
+hobby	diecast cars for my collection
+hobby	track for my model railway
+hobby	an old coin for my collection
+hobby	metal detector
+hobby	binoculars for birdwatching
+hobby	fly fishing lures
+hobby	tackle box
+hobby	arrows for bow hunting
+hobby	guitar pedal
+hobby	clarinet reeds
+hobby	a ukulele
+hobby	rosin for my violin bow
+hobby	sheet music
+hobby	kiln firing
+hobby	pottery glazes
+hobby	calligraphy pens
+hobby	origami paper
+hobby	cross-stitch kit
+hobby	weaving loom
+hobby	quilt batting
+hobby	leatherworking tools
+hobby	wood carving knives
+hobby	scrapbooking supplies
+hobby	darkroom chemicals
+hobby	oil paints and an easel
+travel	Ryanair
+travel	Southwest tickets
+travel	Greyhound to Philly
+travel	Megabus to Washington
+travel	National Express to Birmingham
+travel	sleeper train to Edinburgh
+travel	ESTA application
+travel	Schengen visa
+travel	TSA PreCheck
+travel	airport lounge
+travel	resort fee
+travel	city tourist tax at the hotel
+travel	late checkout
+travel	bed and breakfast in the Cotswolds
+travel	a ryokan in Kyoto
+travel	glamping pod
+travel	safari
+travel	snorkeling trip on vacation
+travel	whale watching
+travel	ski holiday in the Alps
+travel	Inca Trail permit
+travel	cabin on the ferry to France
+travel	Interrail pass
+travel	packing cubes
+travel	neck pillow for the flight
+travel	Vrbo
+travel	excess baggage
+travel	priority boarding
+travel	Heathrow Express
+travel	gondola ride in Venice
+children	bottle steriliser
+children	baby monitor
+children	high chair
+children	bassinet
+children	pacifiers
+children	teething ring
+children	sippy cup
+children	bibs and burp cloths
+children	a swaddle blanket
+children	Pampers
+children	Pull-Ups
+children	the au pair
+children	childminder
+children	tooth fairy money
+children	Cub Scouts dues
+children	Little League fees
+children	toddler gymnastics
+children	soft play
+children	Play-Doh
+children	a Barbie
+children	Hot Wheels for my boy
+children	PE kit for my son
+children	school photos
+children	prom dress for my daughter
+children	a tricycle
+children	bouncy castle for my son's party
+children	Moses basket
+children	potty for the toddler
+children	playpen
+children	Halloween costume for my little girl
+pets	aquarium heater
+pets	crickets for the gecko
+pets	heat lamp for the bearded dragon
+pets	hay for the rabbit
+pets	guinea pig bedding
+pets	getting the cat spayed
+pets	microchipping the puppy
+pets	teeth cleaning for the dog
+pets	heartworm pills
+pets	catnip
+pets	cat flap
+pets	poop bags
+pets	doggy daycare
+pets	a goldfish
+pets	a budgie
+pets	kitten from a breeder
+pets	puppy pads
+pets	chew bones
+pets	Purina
+pets	Royal Canin
+pets	Whiskas
+pets	PetSmart
+pets	Pets at Home
+pets	dog harness
+pets	tick collar
+pets	hamster wheel
+pets	obedience classes
+pets	boarding for the cats
+pets	a sweater for the pug
+pets	cuttlebone for the canary
+education	GRE registration
+education	LSAT prep
+education	GMAT fee
+education	TOEFL
+education	bar exam review
+education	Open University module
+education	Coursera certificate
+education	CPR class
+education	welding course
+education	Mandarin lessons
+education	sign language class
+education	A-level resits
+education	GCSE tutor
+education	boarding school
+education	PhD application fee
+education	lab fee for chemistry class
+education	calculus textbook
+education	anatomy atlas for med school
+education	tech conference pass
+education	leadership seminar
+education	AWS certification exam
+education	community college credits
+education	vocational school
+education	cosmetology school
+education	culinary school
+education	real estate licensing course
+education	bartending course
+education	Kumon
+education	diploma in bookkeeping
+education	night school
+gifts	bar mitzvah money
+gifts	christening present
+gifts	quinceañera gift
+gifts	red envelopes for Lunar New Year
+gifts	Hanukkah presents
+gifts	stocking stuffers
+gifts	funeral wreath
+gifts	sympathy flowers
+gifts	a headstone for my grandfather
+gifts	tithe
+gifts	GoFundMe for a neighbor
+gifts	Oxfam
+gifts	Unicef
+gifts	Comic Relief
+gifts	Salvation Army kettle
+gifts	poppy appeal
+gifts	sponsoring a child in Africa
+gifts	food bank donation
+gifts	gift hamper
+gifts	engraved pen for a retirement gift
+gifts	Interflora
+gifts	Moonpig card
+gifts	engagement gift
+gifts	Western Union to my family back home
+gifts	sponsored my friend's charity run
+gifts	donated to Wikipedia
+gifts	graduation gift for my cousin
+gifts	wine as a thank-you gift for the neighbors
+gifts	flowers for the grave
+gifts	zakat
+finance	HELOC payment
+finance	remortgage fee
+finance	balance transfer fee
+finance	foreign transaction fee
+finance	wire transfer fee
+finance	bounced check fee
+finance	safe deposit box
+finance	stamp duty
+finance	capital gains tax
+finance	VAT return
+finance	self assessment bill
+finance	the IRS
+finance	estimated taxes
+finance	H&R Block
+finance	LLC filing fee with the state
+finance	dental insurance
+finance	contents insurance
+finance	umbrella policy
+finance	motorcycle insurance
+finance	Geico
+finance	State Farm
+finance	Klarna instalment
+finance	payday loan
+finance	jaywalking ticket
+finance	overdue library book
+finance	HMRC penalty
+finance	court fine
+finance	red light camera ticket
+finance	annual fee on my Amex
+finance	bookkeeper
+dacha	secateurs
+dacha	garden trowel and dibber
+dacha	wheelbarrow
+dacha	leaf blower
+dacha	strimmer
+dacha	sprinkler heads
+dacha	drip irrigation
+dacha	pond liner
+dacha	raised beds for vegetables
+dacha	trellis for the climbing roses
+dacha	cold frame
+dacha	polytunnel
+dacha	water butt
+dacha	well-rotted manure
+dacha	bone meal
+dacha	peat moss
+dacha	sod for the back yard
+dacha	daffodil bulbs
+dacha	apple saplings
+dacha	lavender for the borders
+dacha	slug pellets
+dacha	deer fencing
+dacha	gravel for the garden path
+dacha	pergola
+dacha	garden gnome
+dacha	tree surgeon
+dacha	stump grinding
+dacha	landscaper
+dacha	seed potatoes
+dacha	wood stain for the shed
+other_misc	apostille
+other_misc	certified translation of my diploma
+other_misc	power of attorney
+other_misc	marriage license
+other_misc	copy of my birth certificate
+other_misc	name change paperwork
+other_misc	divorce attorney
+other_misc	solicitor for my will
+other_misc	FedEx
+other_misc	UPS drop-off
+other_misc	Royal Mail special delivery
+other_misc	PO box rental
+other_misc	certified mail
+other_misc	shipping a box overseas
+other_misc	laminating
+other_misc	sending a fax
+other_misc	fell for a scam
+other_misc	cash stolen from my bag
+other_misc	whip-round for a colleague who's leaving
+other_misc	office coffee fund
+other_misc	Mercari
+other_misc	Facebook Marketplace
+other_misc	AliExpress
+other_misc	flea market finds
+other_misc	odds and ends from a garage sale
+other_misc	car boot sale
+other_misc	no idea what this charge was
+other_misc	mystery charge on my statement
+other_misc	certified copy of a court record
+other_misc	patent attorney
