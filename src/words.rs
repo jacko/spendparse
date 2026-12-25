@@ -54,6 +54,8 @@ pub struct Words {
     pub units: Map,
     pub thousand: Set,
     pub million: Set,
+    /// Before a number: «тысяч пять» is about 5000.
+    pub thousand_first: Set,
     pub hundred_slang: Set,
     pub fixed: Map,
     pub half: Set,
@@ -213,6 +215,7 @@ impl Words {
             units: l.map("units")?,
             thousand: l.set("thousand")?,
             million: l.set("million")?,
+            thousand_first: l.set("thousand_first").unwrap_or_default(),
             hundred_slang: l.set("hundred_slang")?,
             fixed: l.map("fixed")?,
             half: l.set("half")?,

@@ -73,6 +73,12 @@ pub fn parse_amount(ws: &Words, tokens: &[&str]) -> Option<f64> {
         let v = round2(whole + parse_amount(ws, &tokens[k..i]).unwrap_or(0.0) / 100.0);
         return if v > 0.0 { Some(v) } else { None };
     }
+    if let [first, rest @ ..] = tokens
+        && ws.thousand_first.has(&lower(first))
+        && rest.first().is_some_and(|t| !ws.thousand_first.has(&lower(t)))
+    {
+        return parse_amount(ws, &[rest, &[*first]].concat());
+    }
     let mut total = 0.0f64;
     let mut cur: Option<f64> = None; // the group being built (before a multiplier)
     let mut last_plain_digits = false;
@@ -325,6 +331,18 @@ pub fn parse_date(words: &Words, tokens: &[&str], today: Date) -> Option<Date> {
             }
             let back = (today.weekday() - wd).rem_euclid(7);
             return Some(today.add_days(-(if back == 0 { 7 } else { back })));
+        }
+    }
+
+    let is_prev = |w: &String| words.prev_prefixes.iter().any(|p| w.starts_with(p));
+    let has_day = ws.iter().any(|w| words.ordinal.get(w).is_some() || w.starts_with(is_digit));
+    for p in ws.windows(2).filter(|p| is_prev(&p[0])) {
+        if words.week.has(&p[1]) {
+            return Some(today.add_days(-7));
+        }
+        if words.month.has(&p[1]) && !has_day {
+            let (y, m) = prev_month(today.y, today.m);
+            return same_day(y, m, today.d);
         }
     }
 
