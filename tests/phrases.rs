@@ -40,3 +40,30 @@ fn own_examples() {
     assert_eq!(items(&p, "глина 300")[0].3, "Керамика");
     assert_eq!(items(&p, "купил глину 300")[0].3, "Керамика");
 }
+
+/// The model file with one more word list.
+fn with_list(model: &[u8], name: &str, word: &str) -> Vec<u8> {
+    let at = model.windows(4).position(|w| w == b"WORD").unwrap() + 4;
+    let n = u32::from_le_bytes(model[at..at + 4].try_into().unwrap()) + 1;
+    let mut list = n.to_le_bytes().to_vec();
+    list.extend((name.len() as u16).to_le_bytes());
+    list.extend(name.as_bytes());
+    list.push(0);
+    list.extend(1u32.to_le_bytes());
+    list.extend((word.len() as u16).to_le_bytes());
+    list.extend(word.as_bytes());
+    [&model[..at], &list, &model[at + 4..]].concat()
+}
+
+#[test]
+fn default_currency() {
+    let model = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/models/ru.model")).unwrap();
+    let today = Date::parse("2026-12-24").unwrap();
+    let currencies = |model: &[u8]| {
+        let items = Parser::load(model).unwrap().parse("кофе 85 и такси 20 евро", today).items;
+        items.iter().map(|i| i.currency).collect::<Vec<_>>()
+    };
+    assert_eq!(currencies(&model), ["UAH", "EUR"]);
+    assert_eq!(currencies(&with_list(&model, "default_currency", "USD")), ["USD", "EUR"]);
+    assert!(Parser::load(&with_list(&model, "default_currency", "XXX")).is_err());
+}

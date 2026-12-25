@@ -213,7 +213,7 @@ pub fn assemble(
         };
         out.push(RawItem {
             amount,
-            currency: currency.unwrap_or("UAH"),
+            currency: currency.unwrap_or(w.default_currency),
             date: date.unwrap_or(today),
             desc,
             needs_review: amount.is_none() || (named.is_none() && desc_idx.is_empty()),

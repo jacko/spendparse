@@ -15,6 +15,8 @@ pub fn currency_of(ws: &Words, word: &str) -> Option<&'static str> {
         Some("USD")
     } else if ws.eur.has(&w) {
         Some("EUR")
+    } else if ws.gbp.has(&w) {
+        Some("GBP")
     } else {
         None
     }

@@ -77,7 +77,7 @@ impl std::error::Error for Error {}
 #[derive(Clone, Debug)]
 pub struct Item {
     pub amount: Option<f64>,
-    /// "UAH", "USD" or "EUR"; UAH when none was said.
+    /// "UAH", "USD", "EUR" or "GBP"; the default of the model's language when none was said.
     pub currency: &'static str,
     pub date: Date,
     /// The description as said (None if there is none).

@@ -59,6 +59,10 @@ pub struct Words {
     pub uah: Set,
     pub usd: Set,
     pub eur: Set,
+    /// Empty in a model that does not know pounds.
+    pub gbp: Set,
+    /// The currency of an amount said without one.
+    pub default_currency: &'static str,
     // dates
     pub month_num: Map,
     pub weekday_num: Map,
@@ -201,6 +205,14 @@ impl Words {
             uah: l.set("uah")?,
             usd: l.set("usd")?,
             eur: l.set("eur")?,
+            gbp: l.set("gbp").unwrap_or_default(),
+            default_currency: match l.ordered("default_currency").ok().and_then(|v| v.into_iter().next()).as_deref() {
+                None | Some("UAH") => "UAH",
+                Some("USD") => "USD",
+                Some("EUR") => "EUR",
+                Some("GBP") => "GBP",
+                Some(_) => return Err(Error::Format("unknown default currency")),
+            },
             month_num: l.map("month_num")?,
             weekday_num: l.map("weekday_num")?,
             ordinal: l.map("ordinal")?,
