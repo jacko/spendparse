@@ -1,11 +1,11 @@
 {
   "ru": {
     "version": "ru-1",
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "format": 3,
     "url": "https://github.com/jacko/spendparse/releases/download/ru-1/ru.model",
-    "size": 23795586,
-    "sha256": "edcda73bab0e4b9903f579e9c0c772146f417cd822f8b116f55902f2c956a32e"
+    "size": 23795600,
+    "sha256": "7d32f670bb56f33802818125229b4e059b6fc2fd3163cd37a82fc739d37c117f"
   },
   "en": {
     "version": "en-1",

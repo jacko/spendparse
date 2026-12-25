@@ -77,18 +77,18 @@ Measured with the metrics usual for spoken language understanding, as in [MASSIV
 
 | Metric | English | Range | Russian | Range |
 |---|---|---|---|---|
-| Exact match: every amount, currency, date and category is right | 97.3% | 94.8–98.6 | 90.0% | 86.1–92.9 |
-| Exact match without the categories | 98.0% | 95.7–99.1 | 95.0% | 91.9–96.9 |
-| F1 of the amounts | 99.3 | | 97.9 | |
+| Exact match: every amount, currency, date and category is right | 97.7% | 95.3–98.9 | 91.7% | 88.0–94.3 |
+| Exact match without the categories | 98.3% | 96.2–99.3 | 97.3% | 94.8–98.6 |
+| F1 of the amounts | 99.4 | | 98.8 | |
 | Category accuracy | 97.3% | 95.8–98.3 | 94.7% | 93.2–95.9 |
-| Category accuracy, first three guesses | 99.2% | 98.2–99.7 | 97.3% | 96.1–98.1 |
-| Category macro F1, 23 categories | 97.4 | | 94.7 | |
+| Category accuracy, first three guesses | 99.2% | 98.2–99.7 | 97.5% | 96.4–98.3 |
+| Category macro F1, 23 categories | 97.4 | | 94.6 | |
 
 The first three rows: 300 phrases in each language, with 403 expenses in English and 369 in Russian. The category rows: descriptions that are not among the examples in the model, 637 in English and 1,094 in Russian. Every language has its own tests, so do not compare the two columns.
 
 What these numbers do not show:
 
-- The phrases are written, not recorded, and an AI assistant helped to write both them and the training data. Expect lower results on real speech: on 300 looser phrases, with side remarks, slang and half-sentences, `en-1` gets 85% exactly right and `ru-1` 81%.
+- The phrases are written, not recorded, and an AI assistant helped to write both them and the training data. Expect lower results on real speech: on 300 looser phrases, with side remarks, slang and half-sentences, `en-1` gets 85% exactly right and `ru-1` 80%.
 - Every phrase has an expense in it. How often the model finds one in other talk is not measured.
 - With 300 phrases, a difference of a point or two between models means nothing.
 
@@ -98,8 +98,8 @@ Every language has its own count: `ru-1`, `ru-2`, `en-1`. The file in `models/` 
 
 | Model | Date | Exact match | What changed |
 |---|---|---|---|
-| `en-1` | 2026-12-25 | 97.3% | First English model |
-| `ru-1` | 2026-12-25 | 90.0% | First release |
+| `en-1` | 2026-12-25 | 97.7% | First English model |
+| `ru-1` | 2026-12-26 | 91.7% | First release |
 
 An app can learn about a new model from one small file:
 
@@ -124,11 +124,12 @@ Some have subcategories, such as `auto/fuel_gasoline` or `housing/rent`.
 - Currencies: US dollar, pound, euro and hryvnia. If none is named, it is dollars in English and hryvnias in Russian, unless you set another one.
 - It expects expenses. Income and debts come out as expenses too.
 - A side remark, or a number that is not a price, is sometimes taken for one more expense.
+- Russian: in a list typed without commas ("тетради 14 вино 23") an amount is sometimes lost. With commas this is rare.
 - English: "two fifty" is always 2.50, "3/5" is March 5, and holidays ("on Christmas") are not understood as dates.
 
 ## How it was trained
 
-On 300,000 generated phrases, built from the descriptions in the examples and 5,900 (Russian) or 6,500 (English) sentence patterns, both written with the help of an AI assistant. No recordings were used. To learn which words are close in meaning, the model copied the vectors of a large one, [Harrier 27B](https://huggingface.co/microsoft/harrier-oss-v1-27b) (MIT), on the descriptions and on common nouns from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0). The training data is not part of this repository.
+On 300,000 generated phrases, built from the descriptions in the examples and 6,000 (Russian) or 6,500 (English) sentence patterns, both written with the help of an AI assistant. No recordings were used. To learn which words are close in meaning, the model copied the vectors of a large one, [Harrier 27B](https://huggingface.co/microsoft/harrier-oss-v1-27b) (MIT), on the descriptions and on common nouns from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0). The training data is not part of this repository.
 
 ## License
 

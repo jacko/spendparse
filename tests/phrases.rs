@@ -15,7 +15,7 @@ fn items(p: &Parser, text: &str) -> Vec<(f64, &'static str, String, String)> {
 fn phrases() {
     let p = parser();
     type Want = (f64, &'static str, &'static str, &'static str);
-    let cases: [(&str, &[Want]); 13] = [
+    let cases: [(&str, &[Want]); 18] = [
         ("вчера кофе восемьдесят пять гривен", &[(85.0, "UAH", "2026-12-24", "dining_fastfood")]),
         (
             "вчера кофе 85 и такси 250",
@@ -38,6 +38,11 @@ fn phrases() {
         ("на прошлой неделе бензин 1200", &[(1200.0, "UAH", "2026-12-18", "auto/fuel_gasoline")]),
         ("в прошлом месяце стоматолог тысяч пять", &[(5000.0, "UAH", "2026-11-25", "health_pharmacy")]),
         ("сигареты сотню", &[(100.0, "UAH", "2026-12-25", "alcohol_tobacco")]),
+        ("Такси 250 гривен домой.", &[(250.0, "UAH", "2026-12-25", "transport_taxi")]),
+        ("Цветы 95 жене.", &[(95.0, "UAH", "2026-12-25", "gifts")]),
+        ("2 кофе 170", &[(170.0, "UAH", "2026-12-25", "dining_fastfood")]),
+        ("яблоки 2 кг 90", &[(90.0, "UAH", "2026-12-25", "groceries")]),
+        ("обед 180грн", &[(180.0, "UAH", "2026-12-25", "dining_fastfood")]),
     ];
     for (text, want) in cases {
         let want: Vec<_> = want.iter().map(|&(a, c, d, l)| (a, c, d.to_string(), l.to_string())).collect();
