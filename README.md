@@ -74,18 +74,18 @@ Measured with the metrics usual for spoken language understanding, as in [MASSIV
 
 | Metric | English | Range | Russian | Range |
 |---|---|---|---|---|
-| Exact match: every amount, currency, date and category is right | 97.3% | 94.8–98.6 | 91.3% | 87.6–94.0 |
-| Exact match without the categories | 98.0% | 95.7–99.1 | 95.3% | 92.3–97.2 |
-| F1 of the amounts | 99.3 | | 97.6 | |
-| Category accuracy | 97.3% | 95.8–98.3 | 92.8% | 91.1–94.2 |
-| Category accuracy, first three guesses | 99.2% | 98.2–99.7 | 96.4% | 95.1–97.3 |
-| Category macro F1, 23 categories | 97.4 | | 92.5 | |
+| Exact match: every amount, currency, date and category is right | 97.3% | 94.8–98.6 | 90.0% | 86.1–92.9 |
+| Exact match without the categories | 98.0% | 95.7–99.1 | 95.0% | 91.9–96.9 |
+| F1 of the amounts | 99.3 | | 97.9 | |
+| Category accuracy | 97.3% | 95.8–98.3 | 94.7% | 93.2–95.9 |
+| Category accuracy, first three guesses | 99.2% | 98.2–99.7 | 97.3% | 96.1–98.1 |
+| Category macro F1, 23 categories | 97.4 | | 94.7 | |
 
-The first three rows: 300 phrases in each language, with 403 expenses in English and 369 in Russian. The category rows: descriptions that are not among the examples in the model, 637 in English and 1,100 in Russian. Every language has its own tests, so do not compare the two columns.
+The first three rows: 300 phrases in each language, with 403 expenses in English and 369 in Russian. The category rows: descriptions that are not among the examples in the model, 637 in English and 1,094 in Russian. Every language has its own tests, so do not compare the two columns.
 
 What these numbers do not show:
 
-- The phrases are written, not recorded, and an AI assistant helped to write both them and the training data. Expect lower results on real speech: on 300 looser English phrases, with side remarks, slang and half-sentences, `en-1` gets 85% exactly right.
+- The phrases are written, not recorded, and an AI assistant helped to write both them and the training data. Expect lower results on real speech: on 300 looser phrases, with side remarks, slang and half-sentences, `en-1` gets 85% exactly right and `ru-1` 81%.
 - Every phrase has an expense in it. How often the model finds one in other talk is not measured.
 - With 300 phrases, a difference of a point or two between models means nothing.
 
@@ -96,7 +96,7 @@ Every language has its own count: `ru-1`, `ru-2`, `en-1`. The file in `models/` 
 | Model | Date | Exact match | What changed |
 |---|---|---|---|
 | `en-1` | 2026-12-25 | 97.3% | First English model |
-| `ru-1` | 2026-12-25 | 91.3% | First release |
+| `ru-1` | 2026-12-25 | 90.0% | First release |
 
 An app can learn about a new model from one small file:
 
@@ -125,7 +125,7 @@ Some have subcategories, such as `auto/fuel_gasoline` or `housing/rent`.
 
 ## How it was trained
 
-On 300,000 generated phrases, built from the descriptions in the examples and 4,400 (Russian) or 6,500 (English) sentence patterns, both written with the help of an AI assistant. No recordings were used. To learn which words are close in meaning, the model copied the vectors of a large one, [Harrier 27B](https://huggingface.co/microsoft/harrier-oss-v1-27b) (MIT), on the descriptions and on common nouns from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0). The training data is not part of this repository.
+On 300,000 generated phrases, built from the descriptions in the examples and 5,900 (Russian) or 6,500 (English) sentence patterns, both written with the help of an AI assistant. No recordings were used. To learn which words are close in meaning, the model copied the vectors of a large one, [Harrier 27B](https://huggingface.co/microsoft/harrier-oss-v1-27b) (MIT), on the descriptions and on common nouns from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0). The training data is not part of this repository.
 
 ## License
 
