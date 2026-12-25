@@ -15,10 +15,14 @@ fn items(p: &Parser, text: &str) -> Vec<(f64, &'static str, String, String)> {
 fn phrases() {
     let p = parser();
     type Want = (f64, &'static str, &'static str, &'static str);
-    let cases: [(&str, &[Want]); 7] = [
+    let cases: [(&str, &[Want]); 8] = [
         ("вчера кофе восемьдесят пять гривен", &[(85.0, "UAH", "2026-12-24", "dining_fastfood")]),
         (
             "вчера кофе 85 и такси 250",
+            &[(85.0, "UAH", "2026-12-24", "dining_fastfood"), (250.0, "UAH", "2026-12-24", "transport_taxi")],
+        ),
+        (
+            "кофе вчера 85, потом такси 250",
             &[(85.0, "UAH", "2026-12-24", "dining_fastfood"), (250.0, "UAH", "2026-12-24", "transport_taxi")],
         ),
         ("на продукты хлеб 50", &[(50.0, "UAH", "2026-12-25", "groceries")]),

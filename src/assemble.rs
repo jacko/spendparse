@@ -170,7 +170,9 @@ pub fn assemble(
     // «в кафе 700, аптека 200»: the name has an amount of its own, so it is not about what follows;
     // «на продукты: хлеб 50, молоко 40»: it is
     let is_spent = items.first().is_some_and(|it| it.amount.is_some() && it.cat.is_none() && it.desc.is_empty());
+    let mut said = shared; // a date said once holds for the expenses after it
     for it in items {
+        said = it.date.or(said);
         let amount = it.amount.and_then(|s| parse_amount(w, &strs(tokens, s)));
         let mut currency = it.cur.and_then(|s| parse_currency(w, &strs(tokens, s)));
         if currency.is_none()
@@ -178,7 +180,7 @@ pub fn assemble(
         {
             currency = parse_currency(w, &strs(tokens, s));
         }
-        let date = it.date.or(shared).and_then(|s| parse_date(w, &strs(tokens, s), today));
+        let date = said.and_then(|s| parse_date(w, &strs(tokens, s), today));
         let cspan = it.cat.or(shared_cat.filter(|_| !is_spent || it.desc.is_empty()));
         let mut named = cspan.and_then(|(a, b)| category_of(w, &lowers(tokens, a, b)));
         let words = |a: usize, b: usize| chars[spans[a].0..spans[b - 1].1].iter().collect::<String>();
