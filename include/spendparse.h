@@ -16,8 +16,8 @@ extern "C" {
 /* Several threads may call spendparse_parse on one object at once; no other call may run beside it. */
 typedef struct SpendParse SpendParse;
 
-/* Bytes of models/ru.model, and of models/ru.index or NULL. NULL on error. The bytes may be freed after the call. */
-SpendParse *spendparse_new(const uint8_t *model, size_t model_len, const uint8_t *index, size_t index_len);
+/* The bytes of a model file, like models/ru.model. NULL on error. The bytes may be freed after the call. */
+SpendParse *spendparse_new(const uint8_t *model, size_t model_len);
 
 /* The version of the loaded model, like "ru-1". Free it with spendparse_string_free. */
 char *spendparse_version(const SpendParse *p);

@@ -18,7 +18,7 @@ fn rows(file: &str) -> Vec<Vec<String>> {
 }
 
 fn print(name: &str, right: usize, of: usize) {
-    println!("{name:<52} {:5.1}%  {right} of {of}", 100.0 * right as f64 / of as f64);
+    println!("{name:<55} {:5.1}%  {right} of {of}", 100.0 * right as f64 / of as f64);
 }
 
 /// "85 UAH 2026-12-24" against an item.
@@ -27,7 +27,7 @@ fn same_money_and_date(want: &[&str], got: &Item) -> bool {
 }
 
 fn main() {
-    let p = Parser::load(&read("models/ru.model"), Some(&read("models/ru.index"))).unwrap();
+    let p = Parser::load(&read("models/ru.model")).unwrap();
     let today = Date::parse("2026-12-24").unwrap();
 
     let phrases = rows("tests/data/phrases.tsv");
@@ -54,7 +54,7 @@ fn main() {
     });
     print("Phrases with years and foreign currencies", right.count(), dates.len());
 
-    let known: std::collections::HashSet<&str> = p.index.iter().flat_map(|i| &i.texts).map(String::as_str).collect();
+    let known: std::collections::HashSet<&str> = p.examples.texts.iter().map(String::as_str).collect();
     let (mut n, mut first, mut third, mut new, mut new_first) = (0, 0, 0, 0, 0);
     for r in rows("tests/data/descriptions.tsv") {
         let item = p.parse(&format!("{} 500 гривен.", r[1]), today).items.into_iter().next();
@@ -70,5 +70,5 @@ fn main() {
     }
     print("Category of a description", first, n);
     print("Category of a description, among the first three", third, n);
-    print("Category of a description that is not in the index", new_first, new);
+    print("Category of a description that is not in the examples", new_first, new);
 }

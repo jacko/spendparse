@@ -4,7 +4,7 @@
 //!     "ENLU" u32 version | u32 n_config, u32 config[n] | u32 n_tensors, then per tensor:
 //!     u16 name_len, name | u8 dtype (0 f32, 1 int8 rows) | u8 ndim, u32 dims[ndim] |
 //!     f32: data[prod(dims)]  /  int8: f32 scale[dims[0]], i8 data[prod(dims)]  (row r = q[r] * scale[r])
-//!     | "WORD" section: the word lists of the rules (words.rs)
+//!     | "WORD" section: the word lists of the rules (words.rs) | "EXMP" section: the examples (examples.rs)
 
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -14,8 +14,8 @@ use crate::features::{Features, N_FLAGS};
 use crate::math::{exp, gelu, sqrt};
 use crate::words::Words;
 
-/// The format of the model file. 2: the word lists follow the tensors.
-pub const FORMAT: u32 = 2;
+/// The format of the model file. 3: the examples are inside, before they were a file of their own.
+pub const FORMAT: u32 = 3;
 const LN_EPS: f64 = 1e-5;
 
 /// Model sizes, in the order of the file.
@@ -169,12 +169,9 @@ pub struct Model {
     ln: Norm,
     tags: Linear,
     vec: Linear,
-    /// Category centres [n_labels, vec], L2-normalised: a classifier that needs no index.
-    pub(crate) proto: Option<(usize, Vec<f32>)>,
 }
 
-fn read_file(bytes: &[u8]) -> Result<(Vec<u32>, Vec<Tensor>, Words), Error> {
-    let mut r = Reader { b: bytes, p: 0 };
+fn read_file(r: &mut Reader) -> Result<(Vec<u32>, Vec<Tensor>, Words), Error> {
     if r.take(4)? != b"ENLU" {
         return Err(Error::Format("not a spendparse model file"));
     }
@@ -209,7 +206,7 @@ fn read_file(bytes: &[u8]) -> Result<(Vec<u32>, Vec<Tensor>, Words), Error> {
         };
         ts.push(Tensor { name, dims, data });
     }
-    let words = Words::read(&mut r)?;
+    let words = Words::read(r)?;
     Ok((cfg, ts, words))
 }
 
@@ -254,8 +251,9 @@ impl Tensors {
 }
 
 impl Model {
-    pub fn load(bytes: &[u8]) -> Result<Model, Error> {
-        let (cfg, ts, words) = read_file(bytes)?;
+    /// Everything but the examples.
+    pub(crate) fn read(r: &mut Reader) -> Result<Model, Error> {
+        let (cfg, ts, words) = read_file(r)?;
         if cfg.len() < 11 {
             return Err(Error::Format("short config"));
         }
@@ -291,16 +289,6 @@ impl Model {
                 ff2: t.linear(&alloc::format!("{p}.ff2"), c.ffn, c.d)?,
             });
         }
-        let proto = match t.0.iter().flatten().find(|x| x.name == "proto").map(|x| x.dims.clone()) {
-            Some(dims) if dims.len() == 2 && dims[1] == c.vec && (1..=words.labels.len()).contains(&dims[0]) => {
-                let mut v = t.f32("proto", &dims)?;
-                for row in v.chunks_mut(c.vec) {
-                    normalize(row);
-                }
-                Some((dims[0], v))
-            }
-            _ => None,
-        };
         Ok(Model {
             word: t.table("word.weight", c.n_buckets, c.emb)?,
             tri: t.table("tri.weight", c.n_buckets, c.emb)?,
@@ -310,7 +298,6 @@ impl Model {
             ln: t.norm("ln", c.d)?,
             tags: t.linear("tags", c.d, c.n_tags)?,
             vec: t.linear("vec", c.d, c.vec)?,
-            proto,
             config: c,
             words,
         })

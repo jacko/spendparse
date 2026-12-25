@@ -2,11 +2,10 @@
 //!
 //! «вчера кофе 85 и такси 250» -> two items, each with amount, currency, date, description and category.
 //!
-//! Every model is a file the caller hands over as bytes:
-//! - `models/ru.model`: the tagger and description encoder (int8 weights) and the word lists of the rules (number words,
-//!   months, currencies, date words, spoken category names).
-//! - `models/ru.index` (optional): labelled example descriptions; a description's category is the k-NN vote among them.
-//!   Without it the category centres stored in the model are used. The app may add its own examples
+//! A model is one file the caller hands over as bytes, like `models/ru.model`. It holds
+//! - the tagger and description encoder (int8 weights),
+//! - the word lists of the rules (number words, months, currencies, date words, spoken category names),
+//! - labelled example descriptions: a description's category is the k-NN vote among them. The app may add its own
 //!   ([`Parser::add_example`]), also for categories the model never saw.
 //!
 //! The category: if the speaker named it («на продукты хлеб 50») it is taken as is (a named top category may only be
@@ -14,7 +13,7 @@
 //!
 //! ```no_run
 //! # let read = |p: &str| std::fs::read(p).unwrap();
-//! let p = spendparse::Parser::load(&read("models/ru.model"), Some(&read("models/ru.index"))).unwrap();
+//! let p = spendparse::Parser::load(&read("models/ru.model")).unwrap();
 //! let today = spendparse::Date::parse("2026-12-07").unwrap();
 //! println!("{}", p.parse("вчера кофе 85", today).to_json(&p, false));
 //! ```
@@ -28,10 +27,10 @@ extern crate alloc;
 
 pub mod assemble;
 pub mod categories;
+pub mod examples;
 pub mod features;
 #[cfg(feature = "c-api")]
 mod ffi;
-pub mod index;
 mod json;
 mod math;
 pub mod model;
@@ -43,12 +42,13 @@ pub mod words;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-pub use index::Index;
+pub use examples::Examples;
 pub use model::{FORMAT, Model};
 pub use normalize::Date;
 
 use categories::{resolve_label, top_of};
 use json::Json;
+use model::Reader;
 
 #[derive(Debug)]
 pub enum Error {
@@ -97,7 +97,7 @@ pub struct Item {
     pub needs_review: bool,
     /// Token indices of the description.
     pub desc_idx: Vec<usize>,
-    /// The description vector (for adding the item to the index once the user confirms its category).
+    /// The description vector (what the examples are compared with).
     pub vec: Option<Vec<f32>>,
 }
 
@@ -114,23 +114,18 @@ pub struct Parsed {
 
 pub struct Parser {
     pub model: Model,
-    pub index: Option<Index>,
+    pub examples: Examples,
 }
 
 impl Parser {
-    pub fn load(model: &[u8], index: Option<&[u8]>) -> Result<Parser, Error> {
-        let model = Model::load(model)?;
-        let index = match index {
-            Some(b) => Some(Index::load(b, &model.words.labels)?),
-            None => None,
-        };
-        if index.as_ref().is_some_and(|ix| ix.dim != model.config.vec) {
-            return Err(Error::Format("the vectors of the index do not match the model"));
+    pub fn load(model: &[u8]) -> Result<Parser, Error> {
+        let mut r = Reader { b: model, p: 0 };
+        let model = Model::read(&mut r)?;
+        let examples = Examples::read(&mut r, model.config.vec, &model.words.labels)?;
+        if r.p != r.b.len() {
+            return Err(Error::Format("something after the end of the model"));
         }
-        if index.as_ref().is_some_and(|ix| !ix.version.is_empty() && ix.version != model.words.version) {
-            return Err(Error::Format("the index was made for another version of the model"));
-        }
-        Ok(Parser { model, index })
+        Ok(Parser { model, examples })
     }
 
     /// The version of the model, like "ru-1".
@@ -140,13 +135,6 @@ impl Parser {
 
     pub fn tag_names(&self) -> &[String] {
         &self.model.words.tags
-    }
-
-    fn label_names(&self) -> &[String] {
-        match &self.index {
-            Some(ix) => &ix.labels,
-            None => &self.model.words.labels,
-        }
     }
 
     pub fn parse(&self, text: &str, today: Date) -> Parsed {
@@ -180,11 +168,11 @@ impl Parser {
             })
             .collect();
         let raw = assemble::assemble(w, &chars, &f.spans, &f.tokens, &tags, today);
-        let labels = self.label_names();
+        let labels = &self.examples.labels;
         let items = raw
             .into_iter()
             .map(|mut it| {
-                let own = |text: Option<&str>| text.and_then(|t| self.index.as_ref()?.own_label(t));
+                let own = |text: Option<&str>| text.and_then(|t| self.examples.own_label(t));
                 let title = |s: String| categories::nominative(w, &s).map(String::from).unwrap_or(s);
                 // the user's own word («аптека», if that is a subcategory now) goes before the category name we know
                 if let Some(l) = own(it.spoken.as_deref()) {
@@ -197,14 +185,17 @@ impl Parser {
                 let mut known = own(it.desc.as_deref());
                 if known.is_none()
                     && it.named.is_none()
-                    && let Some((l, rest)) = it.desc.as_deref().and_then(|d| self.index.as_ref()?.own_category(d))
+                    && let Some((l, rest)) = it.desc.as_deref().and_then(|d| self.examples.own_category(d))
                 {
                     it.named = Some(l);
                     known = own(Some(rest)).filter(|&r| top_of(&labels[r]) == labels[l]).or(Some(l));
                 }
                 let vec = m.desc_vector(&h, &it.desc_idx);
                 let (mut ranked, mut conf) = match &vec {
-                    Some(v) => self.rank(it.desc.as_deref().unwrap_or(""), v),
+                    Some(v) => {
+                        let (ranked, conf) = self.examples.knn(it.desc.as_deref().unwrap_or(""), v);
+                        (ranked, Some(conf))
+                    }
                     None => (Vec::new(), None),
                 };
                 if let Some(l) = known {
@@ -247,27 +238,7 @@ impl Parser {
         Parsed { text: String::from(text), tokens: f.tokens.clone(), tags, items, features: f, logits }
     }
 
-    /// Label ids ranked for a description and its vector, and the confidence of the first.
-    fn rank(&self, text: &str, v: &[f32]) -> (Vec<usize>, Option<f32>) {
-        if let Some(ix) = self.index.as_ref().filter(|ix| !ix.is_empty()) {
-            let (r, c) = ix.knn(text, v);
-            return (r, Some(c));
-        }
-        let Some((n, proto)) = &self.model.proto else {
-            return (Vec::new(), None);
-        };
-        let d = v.len();
-        let sims: Vec<f32> =
-            (0..*n).map(|l| proto[l * d..(l + 1) * d].iter().zip(v).map(|(a, b)| a * b).sum()).collect();
-        let mut ranked: Vec<usize> = (0..*n).collect();
-        ranked.sort_by(|&a, &b| sims[b].partial_cmp(&sims[a]).unwrap_or(core::cmp::Ordering::Equal));
-        // the softmax of the training classifier (scale 16)
-        let top = sims[ranked[0]] as f64;
-        let z: f64 = sims.iter().map(|&s| math::exp(16.0 * (s as f64 - top))).sum();
-        (ranked, Some((1.0 / z) as f32))
-    }
-
-    /// Description vector of a text read as a whole description (as the index entries are).
+    /// Description vector of a text read as a whole description (as the examples are).
     pub fn embed(&self, text: &str) -> Option<Vec<f32>> {
         let m = &self.model;
         let chars: Vec<char> = text.chars().collect();
@@ -277,15 +248,13 @@ impl Parser {
         m.desc_vector(&h, &idx)
     }
 
-    /// Adds a labelled example to the index (the user's confirmed expense, or an example of a new category).
+    /// Adds a labelled example (the user's confirmed expense, or an example of a new category).
     pub fn add_example(&mut self, text: &str, label: &str) -> bool {
         let Some(v) = self.embed(text) else {
             return false;
         };
-        let (dim, labels) = (self.model.config.vec, self.model.words.labels.clone());
-        let ix = self.index.get_or_insert_with(|| Index::empty(dim, &labels));
-        let l = ix.label_id(label);
-        ix.push(l, text, &v);
+        let label = self.examples.label_id(label);
+        self.examples.push(label, text, &v);
         true
     }
 }

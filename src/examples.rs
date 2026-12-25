@@ -1,9 +1,7 @@
-//! Category examples (the index file) and the k-NN guess.
+//! Labelled example descriptions and the category guess: the k-NN vote among them.
 //!
-//! The index file, little endian:
-//!     "ENLI" u32 version | u32 dim | u32 n_labels, (u16 len, utf8)[n] | u32 n_entries,
-//!     per entry: u16 label, u16 text_len, text, f32 vec[dim]
-//!     | u16 len, utf8: the version of the model that made the vectors (may be missing)
+//! The last section of the model file, little endian:
+//!     "EXMP" u32 n | n entries: u16 label, u16 text_len, text (utf8) | f32 scale | i8 vectors [n, vec]  (value = q * scale)
 
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -12,7 +10,6 @@ use crate::Error;
 use crate::categories::full_lower;
 use crate::model::Reader;
 
-const VERSION: u32 = 1;
 pub const K: usize = 5;
 /// What the likeness of the letters (0 to 1) adds to the likeness of the vectors. The model does not tell apart
 /// categories made after its training, nor rare words; the letters do.
@@ -139,85 +136,55 @@ fn sounds_like(a: &str, b: &str) -> bool {
     }
 }
 
-pub struct Index {
+pub struct Examples {
     pub dim: usize,
     /// Label names: the model's labels first, then any the app added.
     pub labels: Vec<String>,
     pub entry_label: Vec<u16>,
     pub texts: Vec<String>,
     pub vecs: Vec<f32>,
-    /// The version of the model that made the vectors. Empty if the file does not say.
-    pub version: String,
     pieces: Vec<Vec<u64>>,
     keys: Vec<(String, String)>,
-    /// How many entries came with the index file; those after them are the user's own.
+    /// How many entries came with the model file; those after them are the user's own.
     shipped: usize,
 }
 
-impl Index {
-    pub fn empty(dim: usize, labels: &[String]) -> Index {
-        Index {
+impl Examples {
+    pub fn empty(dim: usize, labels: &[String]) -> Examples {
+        Examples {
             dim,
             labels: labels.to_vec(),
             entry_label: Vec::new(),
             texts: Vec::new(),
             vecs: Vec::new(),
-            version: String::new(),
             pieces: Vec::new(),
             keys: Vec::new(),
             shipped: 0,
         }
     }
 
-    /// An index file; its labels must start with the model's.
-    pub fn load(bytes: &[u8], model_labels: &[String]) -> Result<Index, Error> {
-        let mut r = Reader { b: bytes, p: 0 };
-        if r.take(4)? != b"ENLI" {
-            return Err(Error::Format("not a spendparse index file"));
+    pub(crate) fn read(r: &mut Reader, dim: usize, labels: &[String]) -> Result<Examples, Error> {
+        if r.take(4)? != b"EXMP" {
+            return Err(Error::Format("the model file has no examples"));
         }
-        if r.u32()? != VERSION {
-            return Err(Error::Format("unsupported index file version"));
-        }
-        let dim = r.u32()? as usize;
-        let nl = r.u32()? as usize;
-        let mut labels = Vec::new();
-        for _ in 0..nl {
-            let n = r.u16()? as usize;
-            labels.push(r.str(n)?);
-        }
-        if labels.len() < model_labels.len() || labels.iter().zip(model_labels).any(|(a, b)| a != b) {
-            return Err(Error::Format("the labels of the index differ from the model's"));
-        }
-        let ne = r.u32()? as usize;
-        let mut ix = Index {
-            dim,
-            labels,
-            entry_label: r.room(ne),
-            texts: Vec::new(),
-            vecs: r.room(ne.saturating_mul(dim)),
-            version: String::new(),
-            pieces: Vec::new(),
-            keys: Vec::new(),
-            shipped: ne,
-        };
-        for _ in 0..ne {
-            let lab = r.u16()?;
-            if lab as usize >= ix.labels.len() {
-                return Err(Error::Format("index entry with an unknown label"));
+        let n = r.u32()? as usize;
+        let mut e = Examples { shipped: n, ..Examples::empty(dim, labels) };
+        for _ in 0..n {
+            let label = r.u16()?;
+            if label as usize >= labels.len() {
+                return Err(Error::Format("an example with an unknown label"));
             }
-            let n = r.u16()? as usize;
-            let text = r.str(n)?;
-            ix.pieces.push(pieces(&text));
-            ix.keys.push(keys(&text));
-            ix.texts.push(text);
-            ix.entry_label.push(lab);
-            ix.vecs.extend(r.f32s(dim)?);
+            let len = r.u16()? as usize;
+            let text = r.str(len)?;
+            e.pieces.push(pieces(&text));
+            e.keys.push(keys(&text));
+            e.texts.push(text);
+            e.entry_label.push(label);
         }
-        if r.p < bytes.len() {
-            let n = r.u16()? as usize;
-            ix.version = r.str(n)?;
-        }
-        Ok(ix)
+        let scale = r.f32s(1)?[0];
+        let q = r.take(n.checked_mul(dim).ok_or(Error::Format("bad size"))?)?;
+        e.vecs = q.iter().map(|&b| b as i8 as f32 * scale).collect();
+        Ok(e)
     }
 
     pub fn len(&self) -> usize {
@@ -346,7 +313,7 @@ mod tests {
     #[test]
     fn own_label_is_the_last_correction() {
         let labels = [String::from("a"), String::from("b")];
-        let mut ix = Index::empty(1, &labels);
+        let mut ix = Examples::empty(1, &labels);
         ix.push(0, "билеты", &[1.0]);
         ix.shipped = 1;
         assert_eq!(ix.own_label("билеты"), None); // a shipped example is not the user's word
@@ -361,7 +328,7 @@ mod tests {
     #[test]
     fn own_category_starts_the_description() {
         let labels = [String::from("a"), String::from("Дом и сад"), String::from("a/работа")];
-        let mut ix = Index::empty(1, &labels);
+        let mut ix = Examples::empty(1, &labels);
         for (label, text) in [(1, "Дом и сад"), (2, "работа"), (0, "a b")] {
             ix.push(label, text, &[1.0]);
         }
@@ -414,7 +381,7 @@ mod tests {
 
     #[test]
     fn letters_decide_between_equal_vectors() {
-        let mut ix = Index::empty(1, &[String::from("health"), String::from("care")]);
+        let mut ix = Examples::empty(1, &[String::from("health"), String::from("care")]);
         for (label, text) in [
             (0, "стоматолог"),
             (0, "терапевт"),

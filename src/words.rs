@@ -35,7 +35,7 @@ pub struct Words {
     pub version: String,
     /// Tag names; a tag id is its position.
     pub tags: Vec<String>,
-    /// Category labels; a label id is its position (also in the index file).
+    /// Category labels; a label id is its position (also in the examples).
     pub labels: Vec<String>,
     pub hash_space: u32,
     pub stem_len: usize,

@@ -2,7 +2,7 @@ use spendparse::{Date, Parser};
 
 fn parser() -> Parser {
     let read = |f: &str| std::fs::read(format!("{}/models/{f}", env!("CARGO_MANIFEST_DIR"))).unwrap();
-    Parser::load(&read("ru.model"), Some(&read("ru.index"))).unwrap()
+    Parser::load(&read("ru.model")).unwrap()
 }
 
 /// Amount, currency, date and category of every item, with today = 2026-12-25 (a Friday).

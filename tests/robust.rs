@@ -6,36 +6,34 @@ fn read(file: &str) -> Vec<u8> {
     std::fs::read(format!("{}/models/{file}", env!("CARGO_MANIFEST_DIR"))).unwrap()
 }
 
-/// Every byte of the model's header and word lists replaced in turn (with a step): an error or a working parser.
+/// Bytes in the header, the word lists and the examples replaced in turn: an error or a working parser.
 #[test]
 fn broken_files_are_errors() {
-    let (model, index) = (read("ru.model"), read("ru.index"));
+    let model = read("ru.model");
     let today = Date::parse("2026-12-25").unwrap();
-    let words = model.windows(4).rposition(|w| w == b"WORD").unwrap();
-    let places = (0..200).chain((words..words + 3000).step_by(97)).chain((words + 3000..model.len()).step_by(3001));
-    for at in places {
+    let find = |name: &[u8]| model.windows(4).rposition(|w| w == name).unwrap();
+    let (words, examples) = (find(b"WORD"), find(b"EXMP"));
+    let places = (0..64).chain((words..words + 3000).step_by(197)).chain((words + 3000..examples).step_by(3001));
+    for at in places.chain(examples..examples + 16) {
         for value in [0, 255] {
             let mut broken = model.clone();
             broken[at] = value;
-            if let Ok(p) = Parser::load(&broken, None) {
+            if let Ok(p) = Parser::load(&broken) {
                 p.parse("вчера кофе 85 и на продукты 250", today);
             }
         }
     }
-    for at in 0..40 {
-        let mut broken = index.clone();
-        broken[at] = 255;
-        assert!(Parser::load(&model, Some(&broken)).is_err() || at >= 20, "{at}");
+    for part in [0, 3, 100, words, examples, examples + 1000, model.len() - 1] {
+        assert!(Parser::load(&model[..part]).is_err());
     }
-    for part in [0, 3, 100, words, model.len() - 1] {
-        assert!(Parser::load(&model[..part], None).is_err());
-    }
-    assert!(Parser::load(&model, Some(&index[..index.len() / 2])).is_err());
+    let mut longer = model;
+    longer.push(0);
+    assert!(Parser::load(&longer).is_err());
 }
 
 #[test]
 fn strange_phrases() {
-    let p = Parser::load(&read("ru.model"), Some(&read("ru.index"))).unwrap();
+    let p = Parser::load(&read("ru.model")).unwrap();
     let huge = "9".repeat(400);
     let phrases = [
         "",

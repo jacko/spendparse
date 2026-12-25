@@ -1,4 +1,4 @@
-//! models.json tells the apps about new models, so it must match the files next to it.
+//! models.json tells the apps about new models, so it must match the file next to it.
 
 use spendparse::{FORMAT, Parser};
 
@@ -51,26 +51,18 @@ fn sha256(data: &[u8]) -> String {
 }
 
 #[test]
-fn models_json_matches_the_files() {
+fn models_json_matches_the_file() {
     let json = String::from_utf8(read("models.json")).unwrap();
-    let (model, index) = (read("ru.model"), read("ru.index"));
-    let version = Parser::load(&model, Some(&index)).unwrap().version().to_string();
+    let model = read("ru.model");
+    let version = Parser::load(&model).unwrap().version().to_string();
     assert!(version.starts_with("ru-"), "{version}");
-    let mut want = vec![format!("\"version\": \"{version}\""), format!("\"format\": {FORMAT},")];
-    for (file, data) in [("ru.model", &model), ("ru.index", &index)] {
-        want.push(format!("releases/download/{version}/{file}\""));
-        want.push(format!("\"size\": {},", data.len()));
-        want.push(format!("\"sha256\": \"{}\"", sha256(data)));
+    for want in [
+        format!("\"version\": \"{version}\""),
+        format!("\"format\": {FORMAT},"),
+        format!("releases/download/{version}/ru.model\""),
+        format!("\"size\": {},", model.len()),
+        format!("\"sha256\": \"{}\"", sha256(&model)),
+    ] {
+        assert!(json.contains(&want), "models.json has no {want}");
     }
-    for w in want {
-        assert!(json.contains(&w), "models.json has no {w}");
-    }
-}
-
-#[test]
-fn index_of_another_model_is_refused() {
-    let mut index = read("ru.index");
-    index.pop();
-    index.push(b'0');
-    assert!(Parser::load(&read("ru.model"), Some(&index)).is_err());
 }

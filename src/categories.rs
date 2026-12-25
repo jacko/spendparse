@@ -3,7 +3,7 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use crate::index::same_words;
+use crate::examples::same_words;
 use crate::words::Words;
 
 /// Full Unicode lowercase.

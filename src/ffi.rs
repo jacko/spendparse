@@ -16,18 +16,13 @@ unsafe fn text<'a>(s: *const c_char) -> Option<&'a str> {
     if s.is_null() { None } else { unsafe { CStr::from_ptr(s) }.to_str().ok() }
 }
 
-/// Loads a model and (optionally, index may be NULL) its index. NULL on error.
+/// Loads a model file. NULL on error.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn spendparse_new(
-    model: *const u8,
-    model_len: usize,
-    index: *const u8,
-    index_len: usize,
-) -> *mut Parser {
+pub unsafe extern "C" fn spendparse_new(model: *const u8, model_len: usize) -> *mut Parser {
     let Some(m) = (unsafe { bytes(model, model_len) }) else {
         return ptr::null_mut();
     };
-    match Parser::load(m, unsafe { bytes(index, index_len) }) {
+    match Parser::load(m) {
         Ok(p) => Box::into_raw(Box::new(p)),
         Err(_) => ptr::null_mut(),
     }
@@ -67,7 +62,7 @@ pub unsafe extern "C" fn spendparse_parse(
     }
 }
 
-/// Adds a labelled example to the index (a confirmed expense, or an example of a new category). 1 if added.
+/// Adds a labelled example (a confirmed expense, or an example of a new category). 1 if added.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn spendparse_add_example(p: *mut Parser, phrase: *const c_char, label: *const c_char) -> i32 {
     let (Some(p), Some(t), Some(l)) = (unsafe { p.as_mut() }, unsafe { text(phrase) }, unsafe { text(label) }) else {
@@ -80,7 +75,7 @@ pub unsafe extern "C" fn spendparse_add_example(p: *mut Parser, phrase: *const c
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn spendparse_same_words(a: *const c_char, b: *const c_char) -> i32 {
     match (unsafe { text(a) }, unsafe { text(b) }) {
-        (Some(a), Some(b)) => crate::index::same_words(a, b) as i32,
+        (Some(a), Some(b)) => crate::examples::same_words(a, b) as i32,
         _ => 0,
     }
 }
