@@ -89,7 +89,8 @@ fn group(w: &Words, tags: &[usize]) -> (Vec<Group>, Option<Span>, Option<Span>) 
         }
     }
 
-    for (kind, a, b) in spans_of(w, tags) {
+    let spans = spans_of(w, tags);
+    for (k, &(kind, a, b)) in spans.iter().enumerate() {
         match kind {
             Kind::Sep => push(&mut items, &mut cur),
             Kind::Date => {
@@ -122,7 +123,10 @@ fn group(w: &Words, tags: &[usize]) -> (Vec<Group>, Option<Span>, Option<Span>) 
                 }
             }
             Kind::Desc => {
-                if !cur.desc.is_empty() && cur.amount.is_some() {
+                // «такси 250 домой»: an I- after the amount goes on with the description, unless it has a price too
+                let priced = matches!(spans.get(k + 1), Some((Kind::Amount | Kind::Cur, ..)));
+                let goes_on = w.tags[tags[a]].starts_with("I-") && !priced;
+                if !cur.desc.is_empty() && cur.amount.is_some() && !goes_on {
                     push(&mut items, &mut cur);
                 }
                 cur.desc.push((a, b));
