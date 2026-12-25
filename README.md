@@ -2,16 +2,16 @@
 
 A small model for mobile apps that turns a spoken expense into data. You say what you spent, it finds the amount, currency, date and category.
 
-It runs on the phone itself: no server, no internet, and nothing leaves the device. The model is one 24 MB file, the library is written in Rust with no dependencies.
+It runs on the phone itself: no server, no internet, and nothing leaves the device. The model of a language is one file of about 24 MB, the library is written in Rust with no dependencies.
 
-It works with **Russian** for now.
+It works with **English** and **Russian**.
 
-> вчера кофе восемьдесят пять и такси двести пятьдесят
+> Yesterday coffee four fifty and a taxi eighteen dollars
 
 ```json
 [
-  {"amount": 85,  "currency": "UAH", "date": "2026-12-24", "desc": "кофе", "category": "dining_fastfood"},
-  {"amount": 250, "currency": "UAH", "date": "2026-12-24", "spoken": "такси", "category": "transport_taxi"}
+  {"amount": 4.5, "currency": "USD", "date": "2026-12-24", "desc": "coffee", "category": "dining_fastfood"},
+  {"amount": 18,  "currency": "USD", "date": "2026-12-24", "spoken": "taxi", "category": "transport_taxi"}
 ]
 ```
 
@@ -26,7 +26,7 @@ In the browser: **[jacko.github.io/spendparse/web](https://jacko.github.io/spend
 In the terminal:
 
 ```bash
-cargo run --release --example parse -- models/ru.model "вчера кофе 85 и такси 250"
+cargo run --release --example parse -- models/en.model "yesterday coffee 4.50 and a taxi 18"
 ```
 
 ## Use it
@@ -42,12 +42,12 @@ spendparse = { git = "https://github.com/jacko/spendparse" }
 let mut parser = spendparse::Parser::load(&model_bytes)?;
 let today = spendparse::Date::parse("2026-12-25").unwrap();
 
-for item in parser.parse("корм коту 400", today).items {
+for item in parser.parse("cat food 22", today).items {
     println!("{:?} {} {:?}", item.amount, item.currency, item.category);
 }
 
 // Teach it a category of your own. No training needed.
-parser.add_example("глина", "Pottery");
+parser.add_example("glazing clay", "Pottery");
 ```
 
 C, Swift and others, through [`include/spendparse.h`](include/spendparse.h):
@@ -63,29 +63,29 @@ cargo rustc --release --lib --features c-api --crate-type staticlib
 | Type | Transformer encoder that tags words, plus a nearest-neighbour search for the category |
 | Size | 19 M parameters, 4 layers |
 | Weights | INT8 |
-| File | `ru.model`, 24 MB |
+| Files | `en.model`, 23 MB; `ru.model`, 24 MB |
 | Speed | about 5 ms per phrase on an Apple M1 Pro, one thread |
 
-The transformer finds the amounts, dates and descriptions in a phrase. The file also holds 41,556 examples: short descriptions with their categories. A new description gets the category of the closest ones. That is why a new category needs only examples, not training.
+The transformer finds the amounts, dates and descriptions in a phrase. The file also holds about 40,000 examples: short descriptions with their categories. A new description gets the category of the closest ones. That is why a new category needs only examples, not training.
 
 ## Quality
 
-Measured with the metrics usual for spoken language understanding, as in [MASSIVE](https://arxiv.org/abs/2204.08582) and [MTOP](https://arxiv.org/abs/2008.09335). The range is the 95% confidence interval. Run it yourself: `cargo run --release --example eval`.
+Measured with the metrics usual for spoken language understanding, as in [MASSIVE](https://arxiv.org/abs/2204.08582) and [MTOP](https://arxiv.org/abs/2008.09335). The range is the 95% confidence interval. Run it yourself: `cargo run --release --example eval -- en` (or `ru`).
 
-| Metric | Result | Range | Tested on |
-|---|---|---|---|
-| Exact match: every amount, currency, date and category is right | 91.3% | 87.6–94.0 | 300 phrases |
-| Exact match without the categories | 95.3% | 92.3–97.2 | 300 phrases |
-| F1 of the amounts | 97.6 | | 369 expenses |
-| Category accuracy | 92.8% | 91.1–94.2 | 1,100 new descriptions |
-| Category accuracy, first three guesses | 96.4% | 95.1–97.3 | 1,100 new descriptions |
-| Category macro F1, 23 categories | 92.5 | | 1,100 new descriptions |
+| Metric | English | Range | Russian | Range |
+|---|---|---|---|---|
+| Exact match: every amount, currency, date and category is right | 97.0% | 94.4–98.4 | 91.3% | 87.6–94.0 |
+| Exact match without the categories | 98.7% | 96.6–99.5 | 95.3% | 92.3–97.2 |
+| F1 of the amounts | 99.5 | | 97.6 | |
+| Category accuracy | 97.5% | 96.0–98.5 | 92.8% | 91.1–94.2 |
+| Category accuracy, first three guesses | 98.9% | 97.8–99.5 | 96.4% | 95.1–97.3 |
+| Category macro F1, 23 categories | 97.5 | | 92.5 | |
 
-"New" means the description is not among the examples in the model. In the 300 phrases the model never missed an expense, but in 10 of them it added one that was not there.
+The first three rows: 300 phrases in each language, with 300 expenses in English and 369 in Russian. The category rows: descriptions that are not among the examples in the model, 638 in English and 1,100 in Russian. Every language has its own tests, so do not compare the two columns.
 
 What these numbers do not show:
 
-- The phrases are written, not recorded, and an AI assistant helped to write both them and the training data. Expect lower results on real speech.
+- The phrases are written, not recorded, and an AI assistant helped to write both them and the training data. Expect lower results on real speech: on 300 looser English phrases, with side remarks, slang and half-sentences, `en-1` gets 83% exactly right.
 - Every phrase has an expense in it. How often the model finds one in other talk is not measured.
 - With 300 phrases, a difference of a point or two between models means nothing.
 
@@ -95,6 +95,7 @@ Every language has its own count: `ru-1`, `ru-2`, `en-1`. The file in `models/` 
 
 | Model | Date | Exact match | What changed |
 |---|---|---|---|
+| `en-1` | 2026-12-25 | 97.0% | First English model |
 | `ru-1` | 2026-12-25 | 91.3% | First release |
 
 An app can learn about a new model from one small file:
@@ -117,13 +118,14 @@ Some have subcategories, such as `auto/fuel_gasoline` or `housing/rent`.
 
 ## Limits
 
-- Currencies: hryvnia, US dollar and euro. If none is named, it is hryvnia.
+- Currencies: US dollar, pound, euro and hryvnia. If none is named, it is dollars in English and hryvnias in Russian.
 - It expects expenses. Income and debts come out as expenses too.
 - A side remark, or a number that is not a price, is sometimes taken for one more expense.
+- English: "two fifty" is always 2.50, "3/5" is March 5, and holidays ("on Christmas") are not understood as dates.
 
 ## How it was trained
 
-On 300,000 generated phrases, built from the descriptions in the examples and about 4,400 sentence patterns, both written with the help of an AI assistant. No recordings were used. To learn which words are close in meaning, the model copied the vectors of a large one, [Harrier 27B](https://huggingface.co/microsoft/harrier-oss-v1-27b) (MIT), on the descriptions and on common nouns from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0). The training data is not part of this repository.
+On 300,000 generated phrases, built from the descriptions in the examples and 4,400 (Russian) or 5,100 (English) sentence patterns, both written with the help of an AI assistant. No recordings were used. To learn which words are close in meaning, the model copied the vectors of a large one, [Harrier 27B](https://huggingface.co/microsoft/harrier-oss-v1-27b) (MIT), on the descriptions and on common nouns from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0). The training data is not part of this repository.
 
 ## License
 

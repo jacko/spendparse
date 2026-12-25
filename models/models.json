@@ -6,5 +6,13 @@
     "url": "https://github.com/jacko/spendparse/releases/download/ru-1/ru.model",
     "size": 23671169,
     "sha256": "a74b315e1dd206fc2b0b0fab844b659f254548ab38f4005ba479a10f29b7b0de"
+  },
+  "en": {
+    "version": "en-1",
+    "date": "2026-12-25",
+    "format": 3,
+    "url": "https://github.com/jacko/spendparse/releases/download/en-1/en.model",
+    "size": 22959713,
+    "sha256": "a64507f804e8905a7954094ccb710405760fd5af20acf9bf39a79e86c6eaf2fb"
   }
 }
