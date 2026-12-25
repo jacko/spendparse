@@ -81,7 +81,7 @@ Measured with the metrics usual for spoken language understanding, as in [MASSIV
 | Category accuracy, first three guesses | 98.9% | 97.8–99.5 | 96.4% | 95.1–97.3 |
 | Category macro F1, 23 categories | 97.5 | | 92.5 | |
 
-The first three rows: 300 phrases in each language, with 300 expenses in English and 369 in Russian. The category rows: descriptions that are not among the examples in the model, 638 in English and 1,100 in Russian. Every language has its own tests, so do not compare the two columns.
+The first three rows: 300 phrases in each language, with 403 expenses in English and 369 in Russian. The category rows: descriptions that are not among the examples in the model, 638 in English and 1,100 in Russian. Every language has its own tests, so do not compare the two columns.
 
 What these numbers do not show:
 
